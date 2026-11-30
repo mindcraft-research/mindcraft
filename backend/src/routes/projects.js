@@ -2,6 +2,9 @@
 // Brouillons de préenregistrement dont l'étude disparaît (les verrouillés sont conservés).
 const { supprimerBrouillonsOrphelins } = require('./prereg')
 const { supprimerDonneesParticipants, etudesDuProjet } = require('../lib/donneesParticipants')
+const { createDemoStudy, NOM_PROJET_DEMO } = require('../lib/createDemoStudy')
+const { supprimerPreregsDemo } = require('../lib/demoStudyData')
+const MAX_DEMOS = 5
 // ─── SCHÉMAS DE VALIDATION ────────────────────────────────────────────────────
 
 const createProjectSchema = {
@@ -111,6 +114,34 @@ async function projectRoutes(fastify) {
     await logActivity(prisma, userId, project.id, 'PROJECT_CREATED', `Projet "${name}" créé`)
 
     return reply.status(201).send({ project })
+  })
+
+  // ── Remplacer (ou créer) l'étude de démonstration ──────────────────────────
+  // Pour les comptes créés avant la démo complète : nouveau projet « Démo
+  // MindCraft » avec l'étude de démonstration et ses données fictives.
+  // { remplacer: true } supprime d'abord les projets « Démo MindCraft » du
+  // compte (bouton de la carte du projet de démo, après confirmation), avec
+  // leurs études et données. Sans remplacement : au plus MAX_DEMOS projets
+  // de démonstration par compte.
+  fastify.post('/demo', async (req, reply) => {
+    const userId = req.user.id
+    const anciens = await prisma.project.findMany({ where: { ownerId: userId, name: NOM_PROJET_DEMO }, select: { id: true, metadata: true } })
+    if (req.body?.remplacer === true) {
+      for (const p of anciens) {
+        const studyIds = await etudesDuProjet(prisma, p.id)
+        await prisma.$transaction(async (tx) => {
+          await supprimerDonneesParticipants(tx, { studyIds })
+          await supprimerPreregsDemo(tx, { id: p.id })
+          await tx.project.delete({ where: { id: p.id } })
+        }, { timeout: 120000 })
+      }
+      await supprimerBrouillonsOrphelins(prisma)
+    } else if (anciens.length >= MAX_DEMOS) {
+      return reply.status(409).send({ error: `Vous avez déjà ${anciens.length} projets de démonstration. Supprimez-en un pour en recréer un.` })
+    }
+    const { project, study } = await createDemoStudy(prisma, userId, { log: { error: (...a) => fastify.log.error(a.join(' ')) } })
+    await logActivity(prisma, userId, project.id, 'PROJECT_CREATED', 'Projet de démonstration recréé')
+    return reply.status(201).send({ project, studyId: study.id })
   })
 
   // ── Récupérer un projet ────────────────────────────────────────────────────
@@ -223,7 +254,9 @@ async function projectRoutes(fastify) {
 
     // Données des participants de ses études d'abord (sans lien en cascade).
     await prisma.$transaction(async (tx) => {
-      await supprimerDonneesParticipants(tx, { studyIds: await etudesDuProjet(tx, id) })
+      const studyIds = await etudesDuProjet(tx, id)
+      await supprimerDonneesParticipants(tx, { studyIds })
+      await supprimerPreregsDemo(tx, { id })
       await tx.project.delete({ where: { id } })
     }, { timeout: 120000 })
     await supprimerBrouillonsOrphelins(prisma)

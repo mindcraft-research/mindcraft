@@ -13,6 +13,14 @@
 
 export const CHANGELOG = [
   {
+    id: '2026-11-30-demo-complete',
+    date: 'Novembre 2026',
+    items: [
+      'Étude de démonstration : elle fait maintenant tout le parcours d’une étude, avec des données fictives. Préenregistrement verrouillé, 32 participants simulés, cahier de labo, écarts et description des données sont remplis : « Préparer le dépôt » produit une archive complète.',
+      'Votre compte a l’ancienne démo ? Sur la carte « Démo MindCraft » du tableau de bord, cliquez sur « Remplacer la démo ». L’ancien projet de démo est supprimé, avec ce que vous y aviez ajouté ; vos autres projets ne sont pas touchés.',
+    ],
+  },
+  {
     id: '2026-11-19-notice-jspsych',
     date: 'Novembre 2026',
     items: [

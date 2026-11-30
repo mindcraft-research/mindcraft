@@ -469,7 +469,22 @@ export default function DocsPage() {
           <div className={styles.subsection} id="etude-demo">
             <h3 className={styles.subsectionTitle}>1.8 Explorer l'étude de démonstration</h3>
             <p className={styles.p}>
-              À la création de votre compte, MindCraft ajoute un projet <strong>« Démo MindCraft »</strong> à votre tableau de bord. Il contient une étude complète, l'<strong>« Étude de démonstration »</strong>, que vous pouvez ouvrir, modifier et prévisualiser sans risque : elle est en <em>Brouillon</em>, donc aucun participant n'y accède. Les captures d'écran de ce guide en sont tirées.
+              À la création de votre compte, MindCraft ajoute un projet <strong>« Démo MindCraft »</strong> à votre tableau de bord. Il contient une étude complète, l'<strong>« Étude de démonstration (données fictives) »</strong>, que vous pouvez ouvrir, modifier et prévisualiser sans risque : elle est <em>Archivée</em>, donc aucun participant n'y accède. Les captures d'écran de ce guide en sont tirées.
+            </p>
+            <p className={styles.p}>
+              L'étude a déjà fait tout le parcours d'une vraie étude, avec des <strong>données fictives</strong>, pour que vous puissiez tout voir rempli, jusqu'au dossier prêt à déposer :
+            </p>
+            <ul className={styles.list}>
+              <li>un <strong>préenregistrement verrouillé</strong>, avec son PDF et son lien pour relecture anonyme (<a href="#section-2" className={styles.link}>section 2</a>), et un tableau d'écarts rempli ;</li>
+              <li>une <strong>collecte terminée</strong> : 32 participants simulés (28 ont terminé, 3 abandons, 1 refus de consentement), répartis entre les deux groupes, avec leurs réponses et les essais de la tâche. Les exports fonctionnent comme pour une vraie étude ;</li>
+              <li>un <strong>cahier de labo</strong> : séances de passation, un incident, un écart, une décision, et une correction affichée sous l'entrée corrigée ;</li>
+              <li>la <strong>description des données</strong> de l'onglet Open Science, déjà remplie : « Préparer le dépôt » produit une archive complète (données, codebook, préenregistrement, écarts, README).</li>
+            </ul>
+            <p className={styles.p}>
+              Tout est fictif et l'indique : le titre de l'étude, le préenregistrement, le cahier de labo et le README de l'archive. Le préenregistrement de la démo est supprimé avec elle (un vrai préenregistrement verrouillé, lui, reste consultable).
+            </p>
+            <p className={styles.p}>
+              <strong>Compte créé avant cette démo complète ?</strong> Sur la carte du projet « Démo MindCraft » du tableau de bord, cliquez sur <strong>« Remplacer la démo »</strong>. L'ancien projet « Démo MindCraft » est supprimé, avec ce que vous y aviez ajouté, puis recréé avec la démo complète. Vos autres projets ne sont pas touchés.
             </p>
             <Capture fichier="demo-tableau-de-bord" hauteur={625} alt="Tableau de bord avec le projet Démo MindCraft">
               Le tableau de bord : cliquez sur le projet « Démo MindCraft », puis sur l'étude.

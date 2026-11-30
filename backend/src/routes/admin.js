@@ -254,6 +254,8 @@ module.exports = async function adminRoutes(fastify) {
     // Données des participants de ses études d'abord (sans lien en cascade).
     await prisma.$transaction(async (tx) => {
       await supprimerDonneesParticipants(tx, { studyIds: await etudesDuCompte(tx, userId) })
+      // Préenregistrement fictif de l'étude de démonstration : supprimé aussi.
+      await require('../lib/demoStudyData').supprimerPreregsDemo(tx, { ownerId: userId })
       await tx.user.delete({ where: { id: userId } })
     }, { timeout: 120000 })
     await supprimerBrouillonsOrphelins(prisma)

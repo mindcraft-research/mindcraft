@@ -8,6 +8,7 @@ import OnboardingTour from '../components/OnboardingTour'
 import WhatsNewPopup from '../components/WhatsNewPopup'
 import useAuthStore from '../lib/authStore'
 import api from '../lib/api'
+import { confirmDelete } from '../lib/confirm'
 import styles from './dashboard.module.css'
 
 // Palette de couleurs "pop" déterministe par initiale de projet
@@ -27,11 +28,22 @@ function projectColor(name) {
 
 // ─── CARTE PROJET ─────────────────────────────────────────────────────────────
 
-function ProjectCard({ project, myRole, onClick }) {
+// Projet de démonstration créé avant la démo complète (préenregistrement,
+// participants fictifs, cahier de labo…) : la carte propose de le remplacer.
+const NOM_PROJET_DEMO = 'Démo MindCraft'
+const estAncienneDemo = (p) => p.name === NOM_PROJET_DEMO && p.metadata?.demo !== 'complete'
+
+function ProjectCard({ project, myRole, onClick, onRemplacerDemo }) {
   const studyCount = project._count?.studies || 0
   const collabCount = project._count?.collaborators || 0
   const isOwner = !myRole || myRole === 'OWNER'
   const color = projectColor(project.name)
+  const [remplacement, setRemplacement] = useState(false)
+  const remplacer = async (e) => {
+    e.stopPropagation()
+    setRemplacement(true)
+    try { await onRemplacerDemo() } finally { setRemplacement(false) }
+  }
 
   return (
     <div className={styles.projectCard} style={{ '--card-color': color }} onClick={onClick}>
@@ -72,6 +84,14 @@ function ProjectCard({ project, myRole, onClick }) {
             {new Date(project.updatedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}
           </span>
         </div>
+        {isOwner && onRemplacerDemo && estAncienneDemo(project) && (
+          <div className={styles.demoUpdate}>
+            <span>Une démo plus complète existe : préenregistrement, participants et cahier de labo fictifs.</span>
+            <button type="button" className="btn btn-secondary btn-sm" onClick={remplacer} disabled={remplacement}>
+              {remplacement ? 'Remplacement…' : 'Remplacer la démo'}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   )
@@ -230,6 +250,26 @@ export default function DashboardPage() {
 
   const [dismissed2FA, setDismissed2FA] = useState(false)
 
+  // Remplace l'ancien projet « Démo MindCraft » par la démo complète.
+  const remplacerDemo = async () => {
+    const ok = await confirmDelete({
+      title: 'Remplacer la démo ?',
+      message: <>Le projet <strong>{NOM_PROJET_DEMO}</strong> sera supprimé, avec tout ce qu’il contient (y compris vos modifications et vos réponses de test), puis recréé avec la démo complète.</>,
+      detail: 'L’ancienne démo ne pourra pas être récupérée.',
+      confirmLabel: 'Remplacer',
+      ton: 'attention',
+    })
+    if (!ok) return
+    try {
+      const { data } = await api.post('/api/projects/demo', { remplacer: true })
+      await queryClient.invalidateQueries({ queryKey: ['projects'] })
+      toast.success('Démo remplacée')
+      router.push(`/projects/${data.project.id}`)
+    } catch (err) {
+      toast.error(err.response?.data?.error || 'La démo n’a pas pu être remplacée.')
+    }
+  }
+
   return (
     <Layout>
       <WhatsNewPopup />
@@ -315,7 +355,7 @@ export default function DashboardPage() {
           <h2 className={styles.sectionTitle}>Mes projets</h2>
           <div className={styles.projectsGrid}>
             {ownedProjects.map((p) => (
-              <ProjectCard key={p.id} project={p} myRole="OWNER" onClick={() => router.push(`/projects/${p.id}`)} />
+              <ProjectCard key={p.id} project={p} myRole="OWNER" onClick={() => router.push(`/projects/${p.id}`)} onRemplacerDemo={remplacerDemo} />
             ))}
           </div>
         </section>

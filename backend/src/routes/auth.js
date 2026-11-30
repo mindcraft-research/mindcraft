@@ -534,6 +534,8 @@ async function authRoutes(fastify) {
     // participants de ses études n'ont pas de lien : supprimées d'abord.
     await prisma.$transaction(async (tx) => {
       await supprimerDonneesParticipants(tx, { studyIds: await etudesDuCompte(tx, req.user.id) })
+      // Préenregistrement fictif de l'étude de démonstration : supprimé aussi.
+      await require('../lib/demoStudyData').supprimerPreregsDemo(tx, { ownerId: req.user.id })
       await tx.user.delete({ where: { id: req.user.id } })
     }, { timeout: 120000 })
     await supprimerBrouillonsOrphelins(prisma)
