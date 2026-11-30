@@ -251,7 +251,7 @@ export default function OpenSciencePanel({ study, onSave, onOuvrirPrereg }) {
             <circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>
           </svg>
           <p>Aucune métadonnée renseignée.</p>
-          <p style={{ fontSize: '12px' }}>Ajoutez le projet, les auteurs, la licence, la période de collecte… MindCraft research propose ce qu’il peut déduire de l’étude.</p>
+          <p style={{ fontSize: '12px' }}>Ajoutez le projet, les auteurs, la licence, la période de collecte… MindCraft research propose ce qu’elle peut déduire de l’étude.</p>
         </div>
       )}
 
@@ -308,7 +308,7 @@ export default function OpenSciencePanel({ study, onSave, onOuvrirPrereg }) {
       {editing && (
         <div className={styles.osFormPanel}>
           <div className={styles.osIntro}>
-            <span>Tous les champs sont facultatifs. Quand MindCraft research peut déduire une valeur de l’étude, il la propose sous le champ : cliquez sur « Utiliser » pour la reprendre, puis modifiez-la si besoin.</span>
+            <span>Tous les champs sont facultatifs. Quand MindCraft research peut déduire une valeur de l’étude, elle la propose sous le champ : cliquez sur « Utiliser » pour la reprendre, puis modifiez-la si besoin.</span>
             {aProposer.length > 0 && (
               <button type="button" className="btn btn-sm" onClick={toutReprendre}>Utiliser les propositions dans les champs vides ({aProposer.length})</button>
             )}

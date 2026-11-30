@@ -24,13 +24,13 @@ export default function TermsPage() {
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>Conception et crédits</h2>
           <p className={styles.p}>
-            MindCraft research a été conçu et développé par <strong>Dayle DAVID, PhD</strong>, MCF en psychologie sociale expérimentale.
+            MindCraft research a été conçue et développée par <strong>Dayle DAVID, PhD</strong>, Enseignante-Chercheure (MCF) en psychologie sociale.
           </p>
           <p className={styles.p}>
             Dayle DAVID remercie chaleureusement <strong>Arthur Gassen</strong> pour l'expertise et les conseils apportés tout au long du développement de la plateforme.
           </p>
           <p className={styles.p}>
-            Par souci de transparence, MindCraft research a été développé avec l'assistance de <strong>Claude Code</strong> (Anthropic), un outil d'intelligence artificielle pour le développement logiciel. L'architecture, les choix fonctionnels et le contenu scientifique relèvent de la seule responsabilité de Dayle DAVID.
+            Par souci de transparence, MindCraft research a été développée avec l'assistance de <strong>Claude Code</strong> (Anthropic), un outil d'intelligence artificielle pour le développement logiciel. L'architecture, les choix fonctionnels et le contenu scientifique relèvent de la seule responsabilité de Dayle DAVID.
           </p>
         </section>
 
@@ -44,7 +44,7 @@ export default function TermsPage() {
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>2. Usage acceptable — projets non commerciaux</h2>
           <p className={styles.p}>
-            MindCraft research est mis à disposition exclusivement pour des <strong>projets de recherche non commerciaux</strong>. Toute utilisation à des fins commerciales, lucratives ou de collecte de données pour le compte d'organisations privées est strictement interdite.
+            MindCraft research est mise à disposition exclusivement pour des <strong>projets de recherche non commerciaux</strong>. Toute utilisation à des fins commerciales, lucratives ou de collecte de données pour le compte d'organisations privées est strictement interdite.
           </p>
           <p className={styles.p}>Les utilisateur·rice·s s'engagent à :</p>
           <ul className={styles.list}>
@@ -73,7 +73,7 @@ export default function TermsPage() {
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>4. Disponibilité du service et performances</h2>
           <p className={styles.p}>
-            MindCraft research est fourni <strong>en l'état</strong> (<em>as is</em>), dans le cadre d'un projet à but non lucratif et sans garantie de service commercial. À l'instar d'autres plateformes non-commerciales telles que PsyToolkit, les points suivants s'appliquent :
+            MindCraft research est fournie <strong>en l'état</strong> (<em>as is</em>), dans le cadre d'un projet à but non lucratif et sans garantie de service commercial. À l'instar d'autres plateformes non-commerciales telles que PsyToolkit, les points suivants s'appliquent :
           </p>
           <ul className={styles.list}>
             <li>Nous ne garantissons pas une disponibilité continue ni ininterrompue du service</li>
@@ -83,7 +83,7 @@ export default function TermsPage() {
             <li>Il est fortement recommandé d'exporter régulièrement vos données de recherche</li>
           </ul>
           <div className={styles.warnBox}>
-            <strong>Recommandation :</strong> Exportez vos données régulièrement depuis l'onglet "Export" du builder. MindCraft research ne saurait être tenu responsable de pertes de données liées à des pannes techniques.
+            <strong>Recommandation :</strong> Exportez vos données régulièrement depuis l'onglet "Export" du builder. MindCraft research ne saurait être tenue responsable de pertes de données liées à des pannes techniques.
           </div>
         </section>
 

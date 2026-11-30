@@ -531,7 +531,7 @@ export default function DocsPage() {
             L'onglet <strong>« Préenregistrement »</strong>, le premier de chaque étude, sert à décrire vos hypothèses, votre plan et vos analyses <strong>avant la collecte</strong>, puis à les verrouiller. Le modèle utilisé est adapté de celui d'OSF (<em>OSF Preregistration</em>) : 25 questions en 6 parties (informations sur l'étude, plan, échantillonnage, variables, analyses, autre). Chaque question est affichée en français, avec l'intitulé anglais d'origine.
           </p>
           <p className={styles.p} style={{ fontSize: 13, color: 'var(--gray-500)' }}>
-            Source du modèle : Bowman, S. D., DeHaven, A. C., Errington, T. M., Hardwicke, T. E., Mellor, D. T., Nosek, B. A., &amp; Soderberg, C. K. (2020). <em>OSF Prereg Template</em>. MetaArXiv. <a href="https://doi.org/10.31219/osf.io/epgjd" target="_blank" rel="noopener noreferrer">doi.org/10.31219/osf.io/epgjd</a> — licence CC0 (domaine public). Les libellés et aides en français sont propres à MindCraft research. MindCraft research n'est pas affilié au Center for Open Science : les préenregistrements sont datés et conservés par MindCraft research, pas par OSF.
+            Source du modèle : Bowman, S. D., DeHaven, A. C., Errington, T. M., Hardwicke, T. E., Mellor, D. T., Nosek, B. A., &amp; Soderberg, C. K. (2020). <em>OSF Prereg Template</em>. MetaArXiv. <a href="https://doi.org/10.31219/osf.io/epgjd" target="_blank" rel="noopener noreferrer">doi.org/10.31219/osf.io/epgjd</a> — licence CC0 (domaine public). Les libellés et aides en français sont propres à MindCraft research. MindCraft research n'est pas affiliée au Center for Open Science : les préenregistrements sont datés et conservés par MindCraft research, pas par OSF.
           </p>
 
           <p className={styles.p}>
@@ -542,7 +542,7 @@ export default function DocsPage() {
           <ul style={{ margin: '6px 0 12px 0', paddingLeft: 18, fontSize: 14, lineHeight: 1.8 }}>
             <li><strong>Brouillon enregistré automatiquement</strong>, ou tout de suite avec le bouton <em>« Enregistrer le brouillon »</em> en bas de la page ; modifiable à volonté tant qu'il n'est pas verrouillé.</li>
             <li><strong>Langue :</strong> français ou anglais. Elle fixe les titres du PDF et la langue des textes pré-remplis ; rédigez vos réponses dans cette langue.</li>
-            <li><strong>Pré-remplir depuis la conception :</strong> MindCraft research propose un texte pour les questions qu'il peut déduire de l'étude (titre, plan expérimental, randomisation, taille d'échantillon, règle d'arrêt, variables manipulées et mesurées avec leurs codes). Ce ne sont que des propositions : relisez-les et complétez-les. Sous chaque question concernée, le bouton <em>« Proposition MindCraft research »</em> affiche la proposition, que vous pouvez utiliser ou ignorer.</li>
+            <li><strong>Pré-remplir depuis la conception :</strong> MindCraft research propose un texte pour les questions qu'elle peut déduire de l'étude (titre, plan expérimental, randomisation, taille d'échantillon, règle d'arrêt, variables manipulées et mesurées avec leurs codes). Ce ne sont que des propositions : relisez-les et complétez-les. Sous chaque question concernée, le bouton <em>« Proposition MindCraft research »</em> affiche la proposition, que vous pouvez utiliser ou ignorer.</li>
             <li><strong>Obligatoires</strong> pour verrouiller : le titre et les hypothèses. Les autres questions vides sont signalées au moment du verrouillage.</li>
           </ul>
 
@@ -574,7 +574,7 @@ export default function DocsPage() {
             Les liens s'ouvrent sans compte MindCraft research. Ils ne s'appliquent qu'à un préenregistrement verrouillé : un brouillon n'est jamais visible hors de l'étude. Pensez à ne pas citer de nom d'auteur dans le texte lui-même si vous utilisez le lien anonyme.
           </p>
           <div className={styles.infoBox}>
-            <strong>Un lien, pas un DOI.</strong> Le modèle se base sur celui d'OSF, mais MindCraft research fonctionne comme AsPredicted : il ne crée pas de DOI. Le préenregistrement est identifié par son <strong>lien</strong>, sa <strong>date de verrouillage</strong> et son <strong>empreinte</strong>, comme un préenregistrement AsPredicted, largement utilisé en psychologie. Le lien reste valide tant que MindCraft research existe, <strong>même si l'étude, le projet ou le compte de l'auteur est supprimé</strong> (voir « Conservation » ci-dessous). Si une revue exige un DOI, ou pour un archivage à long terme, déposez aussi le PDF dans un entrepôt de données sécurisé qui attribue un DOI (par exemple Recherche Data Gouv), avec le matériel, les données et les scripts de l'étude : l'empreinte imprimée dans le PDF permet de vérifier qu'il s'agit du même texte.
+            <strong>Un lien, pas un DOI.</strong> Le modèle se base sur celui d'OSF, mais MindCraft research fonctionne comme AsPredicted : elle ne crée pas de DOI. Le préenregistrement est identifié par son <strong>lien</strong>, sa <strong>date de verrouillage</strong> et son <strong>empreinte</strong>, comme un préenregistrement AsPredicted, largement utilisé en psychologie. Le lien reste valide tant que MindCraft research existe, <strong>même si l'étude, le projet ou le compte de l'auteur est supprimé</strong> (voir « Conservation » ci-dessous). Si une revue exige un DOI, ou pour un archivage à long terme, déposez aussi le PDF dans un entrepôt de données sécurisé qui attribue un DOI (par exemple Recherche Data Gouv), avec le matériel, les données et les scripts de l'étude : l'empreinte imprimée dans le PDF permet de vérifier qu'il s'agit du même texte.
           </div>
 
           <h3 className={styles.subsectionTitle}>Amendements</h3>
@@ -1685,7 +1685,7 @@ export default function DocsPage() {
             6. Mesures physiologiques
           </h2>
 
-          <EnBref>Cette section ne concerne que les études enregistrées avec un capteur (eye-tracker, EEG, ECG…). MindCraft research n'enregistre pas le signal du capteur : il envoie des repères datés, appelés <strong>marqueurs</strong>, à votre logiciel d'acquisition, pour savoir ce qui était à l'écran à chaque instant. Avant une passation, suivez la <a href="#checklist-capteurs" className={styles.link}>liste de vérification 6.9</a>.</EnBref>
+          <EnBref>Cette section ne concerne que les études enregistrées avec un capteur (eye-tracker, EEG, ECG…). MindCraft research n'enregistre pas le signal du capteur : elle envoie des repères datés, appelés <strong>marqueurs</strong>, à votre logiciel d'acquisition, pour savoir ce qui était à l'écran à chaque instant. Avant une passation, suivez la <a href="#checklist-capteurs" className={styles.link}>liste de vérification 6.9</a>.</EnBref>
 
           <Capture fichier="demo-mesures-physio" alt="Onglet Mesures physio de l'étude de démonstration">
             L'onglet Mesures physio, ici dans l'<a href="#etude-demo" className={styles.link}>étude de démonstration</a> : l'interrupteur d'activation, puis le type de capteur et le logiciel d'acquisition.
@@ -1790,10 +1790,10 @@ export default function DocsPage() {
               Certaines t{'\u00e2'}ches sont trop complexes ou trop {'\u00e9'}cologiques pour {'\u00ea'}tre construites avec l{"'\u00e9"}diteur trial-based de MindCraft research (par exemple : un client email r{'\u00e9'}aliste, un jeu vid{'\u00e9'}o, une simulation de r{'\u00e9'}seau social). Dans ce cas, vous h{'\u00e9'}bergez votre t{'\u00e2'}che en HTML et MindCraft research l{"'"}affiche <strong>dans une iframe</strong>.
             </p>
             <p className={styles.p}>
-              Le probl{'\u00e8'}me : MindCraft research ne contr{'\u00f4'}le pas votre t{'\u00e2'}che, donc il ne peut pas savoir quand un stimulus appara{'\u00ee'}t ou quand le participant r{'\u00e9'}pond. C{"'"}est votre t{'\u00e2'}che qui doit <strong>envoyer ses propres marqueurs</strong> via la fonction JavaScript <code>postMessage</code>.
+              Le probl{'\u00e8'}me : MindCraft research ne contr{'\u00f4'}le pas votre t{'\u00e2'}che, donc elle ne peut pas savoir quand un stimulus appara{'\u00ee'}t ou quand le participant r{'\u00e9'}pond. C{"'"}est votre t{'\u00e2'}che qui doit <strong>envoyer ses propres marqueurs</strong> via la fonction JavaScript <code>postMessage</code>.
             </p>
             <p className={styles.p}>
-              MindCraft research {'\u00e9'}coute ces messages et les relaie automatiquement vers le flux LSL, exactement comme s{"'"}il les avait envoy{'\u00e9'}s lui-m{'\u00ea'}me.
+              MindCraft research {'\u00e9'}coute ces messages et les relaie automatiquement vers le flux LSL, exactement comme si elle les avait envoy{'\u00e9'}s elle-m{'\u00ea'}me.
             </p>
 
             {/* Diagramme flux postMessage */}
@@ -2849,7 +2849,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
             14. Cahier de laboratoire
           </h2>
 
-          <EnBref>C'est le journal de bord de l'étude : vous y notez ce qui se passe, et MindCraft research y ajoute seul les événements importants. Comme sur un cahier papier, rien ne s'efface : une erreur se corrige par une nouvelle note. C'est utile pour un article, un comité d'éthique ou un DPO.</EnBref>
+          <EnBref>C'est le journal de bord de l'étude : vous y notez ce qui se passe, et MindCraft research y ajoute seule les événements importants. Comme sur un cahier papier, rien ne s'efface : une erreur se corrige par une nouvelle note. C'est utile pour un article, un comité d'éthique ou un DPO.</EnBref>
 
           <Capture fichier="demo-cahier-de-labo" alt="Onglet Cahier de labo de l'étude de démonstration">
             L'onglet Cahier de labo, ici dans l'<a href="#etude-demo" className={styles.link}>étude de démonstration</a> : la zone pour écrire une entrée, les filtres par type, puis les entrées datées et signées.
@@ -2876,7 +2876,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
           </p>
 
           <h3 className={styles.subsectionTitle}>Entrées automatiques</h3>
-          <p className={styles.p}>MindCraft research ajoute lui-même une entrée, signée par la personne qui a fait l'action, quand :</p>
+          <p className={styles.p}>MindCraft research ajoute elle-même une entrée, signée par la personne qui a fait l'action, quand :</p>
           <ul style={{ margin: '6px 0 12px', paddingLeft: 18, fontSize: 14, lineHeight: 1.8 }}>
             <li>le <strong>statut</strong> de l'étude change (par ex. Brouillon → En collecte) ;</li>
             <li>la <strong>structure de l'étude est modifiée pendant la collecte</strong> (blocs, questions) — une entrée au plus par demi-heure, la version de l'étude étant indiquée ; les participants déjà passés ont vu la version précédente ;</li>
@@ -3213,7 +3213,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
 
           <h3 className={styles.subsectionTitle}>Préparer le dépôt</h3>
           <p className={styles.p}>
-            En bas de l'onglet, <strong>« Préparer le dépôt »</strong> rassemble dans une archive (.zip) ce qu'il faut déposer dans un entrepôt de données. L'archive est fabriquée dans votre navigateur : les fichiers que vous ajoutez restent sur votre ordinateur, et MindCraft research ne dépose rien lui-même.
+            En bas de l'onglet, <strong>« Préparer le dépôt »</strong> rassemble dans une archive (.zip) ce qu'il faut déposer dans un entrepôt de données. L'archive est fabriquée dans votre navigateur : les fichiers que vous ajoutez restent sur votre ordinateur, et MindCraft research ne dépose rien elle-même.
           </p>
           <ol style={{ margin: '6px 0 12px 0', paddingLeft: 20, fontSize: 14, lineHeight: 1.8 }}>
             <li><strong>Fichiers</strong> : données (questionnaires, essais, tâches externes), codebook, structure de l'étude (JSON), préenregistrement verrouillé et tableau des écarts, cahier de labo (décoché au départ : relisez-le, il peut citer des participants). « Aperçu » montre chaque fichier tel qu'il sera dans l'archive ; « Remplacer » met votre propre version à la place (par exemple des données déjà nettoyées). Ajoutez vos fichiers (scripts R ou Python, résultats, matériel) avec une phrase de description.</li>

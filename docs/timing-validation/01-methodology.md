@@ -4,7 +4,7 @@
 Versions antérieures :
 - v1.0 — rédigée avant toute exécution du benchmark
 - v1.1 — patch mineur : précise le langage du script d'analyse (R au lieu de Python générique), sans modifier les seuils, métriques ou critères d'analyse.
-**Auteure :** Dayle David (MCF en psychologie sociale expérimentale, ORCID 0000-0002-4315-1058)
+**Auteure :** Dayle David, Enseignante-Chercheure (MCF) en psychologie sociale (ORCID 0000-0002-4315-1058)
 **Version de MindCraft testée :** à renseigner au moment du benchmark (suivra `lib/citation.js`)
 **Statut :** méthodologie pré-spécifiée — engagements pris **avant** d'observer les résultats.
 

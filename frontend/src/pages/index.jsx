@@ -307,7 +307,7 @@ export default function LandingPage() {
             <p className={styles.sectionLabel}>À propos</p>
             <h2 className={styles.sectionTitle} style={{ textAlign: 'left' }}>Née d'un besoin, conçue pour la communauté</h2>
             <p className={styles.aboutDesc}>
-              MindCraft research a été conçue par <strong>Dayle David</strong>, MCF en psychologie sociale expérimentale.
+              MindCraft research a été conçue par <strong>Dayle David</strong>, Enseignante-Chercheure (MCF) en psychologie sociale.
             </p>
             <p className={styles.aboutDesc}>
               Face aux outils existants — souvent coûteux ou réservés à celles et ceux qui maîtrisent un langage de programmation — l'objectif était simple : offrir une plateforme moderne, gratuite et accessible, pensée par et pour les chercheur(e)s.

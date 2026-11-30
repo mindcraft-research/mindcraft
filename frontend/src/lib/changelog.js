@@ -181,7 +181,7 @@ export const CHANGELOG = [
     id: '2026-10-17',
     date: 'Octobre 2026',
     items: [
-      'Onglet Open Science : décrivez aussi vos données (auteurs, contact, licence, accès, période de collecte, recrutement, anonymisation…), comme le demandent les entrepôts de données. MindCraft research propose ce qu’il peut déduire de l’étude ; vous validez et modifiez.',
+      'Onglet Open Science : décrivez aussi vos données (auteurs, contact, licence, accès, période de collecte, recrutement, anonymisation…), comme le demandent les entrepôts de données. MindCraft research propose ce qu’elle peut déduire de l’étude ; vous validez et modifiez.',
     ],
   },
   {

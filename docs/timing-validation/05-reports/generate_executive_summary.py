@@ -172,7 +172,7 @@ meta_data = [
         Paragraph("<b>Date :</b> 5 juin 2026", style_meta),
     ],
     [
-        Paragraph("MCF en psychologie sociale expérimentale — ORCID 0000-0002-4315-1058", style_meta),
+        Paragraph("Enseignante-Chercheure (MCF) en psychologie sociale — ORCID 0000-0002-4315-1058", style_meta),
         Paragraph("<b>Version testée :</b> MindCraft v0.1.0 (commit <font face='Courier'>414251a</font>)", style_meta),
     ],
 ]

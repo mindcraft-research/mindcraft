@@ -25,7 +25,7 @@ const MODELE_OSF = {
   id: 'OSF',
   nom: 'OSF Preregistration',
   source: {
-    fr: 'Adapté du modèle OSF Preregistration (Bowman et al., 2020, Center for Open Science, licence CC0). MindCraft research n’est pas affilié au Center for Open Science.',
+    fr: 'Adapté du modèle OSF Preregistration (Bowman et al., 2020, Center for Open Science, licence CC0). MindCraft research n’est pas affiliée au Center for Open Science.',
     en: 'Adapted from the OSF Preregistration template (Bowman et al., 2020, Center for Open Science, CC0 license). MindCraft research is not affiliated with the Center for Open Science.',
     reference: 'Bowman, S. D., DeHaven, A. C., Errington, T. M., Hardwicke, T. E., Mellor, D. T., Nosek, B. A., & Soderberg, C. K. (2020). OSF Prereg Template. MetaArXiv. https://doi.org/10.31219/osf.io/epgjd',
   },

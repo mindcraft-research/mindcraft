@@ -48,7 +48,7 @@ export default function AboutPage() {
             <li><strong>Praticien(ne)s</strong> en psychologie, sciences comportementales ou disciplines connexes, dans un cadre non lucratif</li>
           </ul>
           <div className={styles.warnBox}>
-            <strong>Usage exclusivement non commercial.</strong> MindCraft research est mis à disposition gratuitement pour des projets de recherche. Toute utilisation à des fins commerciales est interdite.
+            <strong>Usage exclusivement non commercial.</strong> MindCraft research est mise à disposition gratuitement pour des projets de recherche. Toute utilisation à des fins commerciales est interdite.
           </div>
         </section>
 
@@ -116,7 +116,7 @@ export default function AboutPage() {
                 <div className={styles.contribPersonText}>
                   <p className={styles.contribName}>Dayle David</p>
                   <p className={styles.contribRole}>Conception, développement et maintenance</p>
-                  <p className={styles.contribAffil}>MCF en psychologie sociale expérimentale</p>
+                  <p className={styles.contribAffil}>Enseignante-Chercheure (MCF) en psychologie sociale</p>
                 </div>
               </div>
             </div>

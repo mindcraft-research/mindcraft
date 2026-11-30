@@ -194,7 +194,7 @@ export default function EcartsPrereg({ studyId }) {
         <div>
           <h3 style={{ margin: 0, fontSize: 15.5 }}>
             Écarts au préenregistrement
-            <Tooltip text="MindCraft research compare l'étude au préenregistrement verrouillé et repère ce qu'il peut voir : conditions, mesures, effectif, matériel, amendements, écarts notés dans le cahier de labo. Pour chaque écart, vérifiez la catégorie et le moment, puis écrivez la raison et l'impact. Déclarez vous-même les autres écarts (analyses, hypothèses). Le tableau s'exporte pour l'article." />
+            <Tooltip text="MindCraft research compare l'étude au préenregistrement verrouillé et repère ce qu'elle peut voir : conditions, mesures, effectif, matériel, amendements, écarts notés dans le cahier de labo. Pour chaque écart, vérifiez la catégorie et le moment, puis écrivez la raison et l'impact. Déclarez vous-même les autres écarts (analyses, hypothèses). Le tableau s'exporte pour l'article." />
           </h3>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 6 }}>
             {CATEGORIES.map((c) => (

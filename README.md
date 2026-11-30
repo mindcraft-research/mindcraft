@@ -234,8 +234,7 @@ mindcraft/
 
 ## Conception
 
-MindCraft research a été conçue et développée par **Dayle DAVID, PhD**, MCF en
-psychologie sociale expérimentale.
+MindCraft research a été conçue et développée par **Dayle DAVID, PhD**, Enseignante-Chercheure (MCF) en psychologie sociale.
 
 Le développement a été assisté par **Claude Code** (Anthropic), qui a permis à
 une chercheuse en SHS sans formation initiale en informatique de produire un
@@ -281,7 +280,7 @@ dans la barre latérale.
 
 ## Contributeurs
 
-- **Dayle David** — Conception, développement et maintenance (MCF en psychologie sociale expérimentale)
+- **Dayle David** — Conception, développement et maintenance ; Enseignante-Chercheure (MCF) en psychologie sociale
 
 ## Remerciements
 

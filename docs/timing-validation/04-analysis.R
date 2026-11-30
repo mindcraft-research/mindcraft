@@ -21,7 +21,7 @@
 #   3. Sourcer le script : source("04-analysis.R")
 #   4. Le rapport est généré au même endroit que le CSV (suffixe -report.md).
 #
-# Auteure : Dayle David (MCF en psychologie sociale expérimentale)
+# Auteure : Dayle David, Enseignante-Chercheure (MCF) en psychologie sociale
 # Assistant IA : Claude Opus 4.7 (Anthropic), sous direction et validation.
 # =============================================================================
 
