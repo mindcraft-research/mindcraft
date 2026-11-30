@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef, useLayoutEffect } from 'react'
 import toast from 'react-hot-toast'
 import api from '../../lib/api'
 import { useCleApercu, useChangerCleApercu, lienApercu } from '../../lib/apercu'
@@ -11,6 +11,32 @@ const FRONTEND_URL = typeof window !== 'undefined'
 export default function ParticipationLinkPanel({ study, onStatusChange }) {
   const [open, setOpen] = useState(false)
   const [publishing, setPublishing] = useState(false)
+  const boutonRef = useRef(null)
+  const [position, setPosition] = useState(null)
+
+  // Le panneau est placé en position fixe sous son bouton : la zone principale
+  // de la page défile et coupait le panneau quand il débordait vers la gauche
+  // (écrans étroits). On le cale à droite sur le bouton, sans sortir de la zone
+  // principale.
+  useLayoutEffect(() => {
+    if (!open) return undefined
+    const placer = () => {
+      const r = boutonRef.current?.getBoundingClientRect()
+      if (!r) return
+      const largeur = Math.min(480, window.innerWidth - 32)
+      // Bord gauche de la zone principale (à droite de la colonne de navigation).
+      const gauche = (boutonRef.current.closest('main')?.getBoundingClientRect().left || 0) + 16
+      const left = Math.max(gauche, Math.min(r.right - largeur, window.innerWidth - largeur - 16))
+      setPosition({ top: r.bottom + 8, left, width: largeur, maxHeight: window.innerHeight - r.bottom - 24 })
+    }
+    placer()
+    window.addEventListener('resize', placer)
+    window.addEventListener('scroll', placer, true)
+    return () => {
+      window.removeEventListener('resize', placer)
+      window.removeEventListener('scroll', placer, true)
+    }
+  }, [open])
 
   const studyUrl = `${FRONTEND_URL}/run/${study.id}`
   const kioskUrl = `${studyUrl}?kiosk=1`
@@ -67,14 +93,14 @@ export default function ParticipationLinkPanel({ study, onStatusChange }) {
 
   return (
     <div className={styles.wrap}>
-      <button className={`btn btn-secondary btn-sm ${styles.triggerBtn}`} onClick={() => setOpen(!open)}>
+      <button ref={boutonRef} className={`btn btn-secondary btn-sm ${styles.triggerBtn}`} onClick={() => setOpen(!open)}>
         Lien participation
       </button>
 
       {open && (
         <>
           <div className={styles.overlay} onClick={() => setOpen(false)} />
-          <div className={styles.panel}>
+          <div className={styles.panel} style={position || { visibility: 'hidden' }}>
             <div className={styles.panelHeader}>
               <span className={styles.panelTitle}>Portail participant</span>
               <button className={styles.closeBtn} onClick={() => setOpen(false)}>✕</button>
