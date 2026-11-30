@@ -524,7 +524,7 @@ export default function DocsPage() {
           <EnBref>Préenregistrer, c'est écrire vos hypothèses et votre plan d'analyse <em>avant</em> de collecter, puis figer ce texte avec une date. Cela montre que vos choix n'ont pas été faits après avoir vu les résultats. C'est facultatif, et le verrouillage est définitif : relisez bien avant de verrouiller.</EnBref>
 
           <Capture fichier="demo-preenregistrement" alt="Onglet Préenregistrement de l'étude de démonstration">
-            L'onglet Préenregistrement, ici dans l'<a href="#etude-demo" className={styles.link}>étude de démonstration</a> : le choix du lieu du préenregistrement, puis les questions à remplir avant de verrouiller.
+            L'onglet Préenregistrement, ici dans l'<a href="#etude-demo" className={styles.link}>étude de démonstration</a> : un préenregistrement verrouillé, avec sa date, son empreinte et le lien pour relecture anonyme, puis le tableau des écarts.
           </Capture>
 
           <p className={styles.p}>
