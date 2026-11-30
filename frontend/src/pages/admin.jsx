@@ -605,7 +605,7 @@ export default function AdminPage() {
             </div>
 
             <label className={styles.replyLabel} htmlFor="admin-reply">
-              Votre réponse (envoyée par email à l'utilisateur depuis MindCraft)
+              Votre réponse (envoyée par email à l'utilisateur depuis MindCraft research)
             </label>
             <textarea
               id="admin-reply"
@@ -635,7 +635,7 @@ export default function AdminPage() {
 
             <p className={styles.replyHint}>
               Le statut du feedback passera automatiquement à <strong>Résolu</strong>.
-              L'utilisateur recevra un email depuis l'adresse officielle MindCraft et pourra y répondre directement.
+              L'utilisateur recevra un email depuis l'adresse officielle MindCraft research et pourra y répondre directement.
             </p>
           </div>
         </div>

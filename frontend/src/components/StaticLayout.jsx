@@ -21,7 +21,7 @@ export default function StaticLayout({ children, title }) {
           <span className={styles.sidebarLogoMark}>
             <FlaskLogo size={18} />
           </span>
-          <span className={styles.sidebarLogoText}>MindCraft</span>
+          <span className={styles.sidebarLogoText}>MindCraft<span className="mc-research">research</span></span>
         </Link>
 
         <nav className={styles.nav}>
@@ -43,7 +43,7 @@ export default function StaticLayout({ children, title }) {
         </nav>
 
         <div className={styles.sidebarFooter}>
-          <p className={styles.sidebarFooterText}>© 2026 MindCraft</p>
+          <p className={styles.sidebarFooterText}>© 2026 MindCraft research</p>
           <p className={styles.sidebarFooterText}>
             <a
               href="https://github.com/mindcraft-research/mindcraft/blob/main/LICENSE"

@@ -62,15 +62,15 @@ export default function RegisterPage() {
           <span className={styles.leftLogoMark}>
             <FlaskLogo size={16} />
           </span>
-          <span className={styles.leftLogoText}>MindCraft</span>
+          <span className={styles.leftLogoText}>MindCraft<span className="mc-research">research</span></span>
         </Link>
 
         <div className={styles.leftContent}>
           <h2 className={styles.leftTitle}>
-            Bienvenue dans la communauté MindCraft
+            Bienvenue dans la communauté MindCraft research
           </h2>
           <p className={styles.leftSubtitle}>
-            Rejoignez les chercheurs qui font confiance à MindCraft pour leurs études expérimentales.
+            Rejoignez les chercheurs qui font confiance à MindCraft research pour leurs études expérimentales.
           </p>
           <div className={styles.leftFeatures}>
             {[
@@ -88,7 +88,7 @@ export default function RegisterPage() {
         </div>
 
         <p className={styles.leftFooter}>
-          © 2026 MindCraft ·{' '}
+          © 2026 MindCraft research ·{' '}
           <a
             href="https://github.com/mindcraft-research/mindcraft/blob/main/LICENSE"
             target="_blank"

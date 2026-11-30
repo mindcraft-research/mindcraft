@@ -192,8 +192,8 @@ export default function DepotPanel({ study, dataPrereg, prereg }) {
     { cle: 'essais', nom: 'donnees_essais.csv', description: 'Essais des tâches (temps de réaction, réponses) : une ligne par essai.', type: 'csv' },
     { cle: 'taches', nom: 'donnees_taches_externes.csv', description: 'Données des tâches externes.', type: 'csv' },
     { cle: 'codebook', nom: 'codebook.pdf', description: 'Codebook : description de l’étude et de chaque variable.', type: 'pdf' },
-    { cle: 'structure', nom: 'structure_etude.json', description: 'Structure complète de l’étude (blocs, questions, plan), dans un format documenté, réimportable dans MindCraft.', type: 'json' },
-    { cle: 'preregPdf', nom: 'preenregistrement.pdf', description: 'Préenregistrement verrouillé sur MindCraft.', type: 'pdf' },
+    { cle: 'structure', nom: 'structure_etude.json', description: 'Structure complète de l’étude (blocs, questions, plan), dans un format documenté, réimportable dans MindCraft research.', type: 'json' },
+    { cle: 'preregPdf', nom: 'preenregistrement.pdf', description: 'Préenregistrement verrouillé sur MindCraft research.', type: 'pdf' },
     { cle: 'ecartsOdt', nom: 'ecarts_preenregistrement.odt', description: 'Écarts au préenregistrement (texte, ODT).', type: 'odt' },
     { cle: 'ecartsCsv', nom: 'ecarts_preenregistrement.csv', description: 'Écarts au préenregistrement (tableau, CSV).', type: 'csv-brut' },
     { cle: 'cahier', nom: 'cahier_de_labo.pdf', description: 'Cahier de laboratoire : historique daté de l’étude.', avertissement: 'Relisez-le avant de le déposer : il peut citer des identifiants de participants ou des détails de passation.', type: 'pdf' },
@@ -424,19 +424,19 @@ export default function DepotPanel({ study, dataPrereg, prereg }) {
           {(tables.questionnaires || tables.essais || tables.taches) && (
             <div style={carte}>
               <h4 style={titreEtape}>2. Données</h4>
-              <p style={aide}>Ces réglages s’appliquent aux fichiers de données produits par MindCraft (pas à ceux que vous avez remplacés).</p>
+              <p style={aide}>Ces réglages s’appliquent aux fichiers de données produits par MindCraft research (pas à ceux que vous avez remplacés).</p>
               <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: 13.5, marginBottom: 8 }}>
                 <input type="checkbox" checked={terminesSeulement} onChange={(e) => changerTermines(e.target.checked)} style={{ marginTop: 3 }} />
                 <span>Uniquement les participants ayant terminé</span>
               </label>
               <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: 13.5, marginBottom: 4 }}>
                 <input type="checkbox" checked={pseudonymiser} onChange={(e) => setPseudonymiser(e.target.checked)} style={{ marginTop: 3 }} />
-                <span>Remplacer les identifiants des participants par des numéros (P001, P002…), les mêmes dans tous les fichiers. Recommandé : l’identifiant MindCraft peut être l’identifiant Prolific du participant.</span>
+                <span>Remplacer les identifiants des participants par des numéros (P001, P002…), les mêmes dans tous les fichiers. Recommandé : l’identifiant MindCraft research peut être l’identifiant Prolific du participant.</span>
               </label>
               {pseudonymiser && correspondance.size > 0 && (
                 <p style={{ ...aide, margin: '0 0 10px 24px' }}>
                   <button type="button" style={{ border: 'none', background: 'none', padding: 0, color: 'var(--brand)', cursor: 'pointer', font: 'inherit' }} onClick={telechargerCorrespondance}>Télécharger la table de correspondance</button>
-                  {' '}(identifiant MindCraft → numéro), à garder pour vous : ne la déposez pas.
+                  {' '}(identifiant MindCraft research → numéro), à garder pour vous : ne la déposez pas.
                 </p>
               )}
 
@@ -461,7 +461,7 @@ export default function DepotPanel({ study, dataPrereg, prereg }) {
 
               <div style={{ marginTop: 14 }}>
                 <div style={{ fontSize: 13.5, fontWeight: 600, marginBottom: 4 }}>Exclure des participants</div>
-                <p style={{ ...aide, marginBottom: 8 }}>Ils sont retirés de tous les fichiers de données de l’archive (rien n’est supprimé dans MindCraft). La raison est notée dans le README et dans le cahier de labo.</p>
+                <p style={{ ...aide, marginBottom: 8 }}>Ils sont retirés de tous les fichiers de données de l’archive (rien n’est supprimé dans MindCraft research). La raison est notée dans le README et dans le cahier de labo.</p>
                 {exclusions.map((e) => (
                   <div key={e.participantId} style={{ display: 'flex', gap: 8, alignItems: 'center', fontSize: 13, marginBottom: 4 }}>
                     <code style={{ fontSize: 12.5 }}>{e.participantId}</code>

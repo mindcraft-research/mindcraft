@@ -1,4 +1,4 @@
-# MindCraft
+# MindCraft research
 
 **Plateforme web de conception et de collecte d'études expérimentales pour les sciences humaines et sociales.**
 
@@ -10,7 +10,7 @@
 
 ## Présentation
 
-MindCraft est une plateforme libre permettant à des chercheur·e·s, étudiant·e·s
+MindCraft research est une plateforme libre permettant à des chercheur·e·s, étudiant·e·s
 et praticien·ne·s en SHS et sciences expérimentales de concevoir des études en
 ligne et d'en collecter les données, sans qu'il soit nécessaire de savoir
 programmer. L'accès est gratuit et strictement non commercial.
@@ -33,7 +33,7 @@ programmer. L'accès est gratuit et strictement non commercial.
   laboratoire, métadonnées dédiées (DOI, avis éthique CER/CPP, mots-clés),
   codebook PDF généré automatiquement, préparation du dépôt des données, export
   JSON de la structure des études pour archivage et reproductibilité
-- **Import** — études MindCraft, questionnaires LimeSurvey et Qualtrics
+- **Import** — études MindCraft research, questionnaires LimeSurvey et Qualtrics
 - **Multilingue** — une même étude en plusieurs langues, un seul jeu de données
 - **RGPD** — données hébergées en France, consentement éclairé intégré, masquage
   des passages identifiants dans les réponses libres avant export, aucune
@@ -187,7 +187,7 @@ celle qui sert <https://www.mindcraft-research.fr>.
 
 ### Auto-héberger sa propre instance
 
-Toute institution peut auto-héberger MindCraft sur ses propres serveurs.
+Toute institution peut auto-héberger MindCraft research sur ses propres serveurs.
 La méthode la plus simple :
 
 1. Cloner le dépôt sur le serveur cible.
@@ -234,8 +234,8 @@ mindcraft/
 
 ## Conception
 
-MindCraft a été conçue et développée par **Dayle DAVID, PhD**, enseignante-chercheuse
-en psychologie sociale (Université Rennes 2 / LP3C).
+MindCraft research a été conçue et développée par **Dayle DAVID, PhD**, MCF en
+psychologie sociale expérimentale.
 
 Le développement a été assisté par **Claude Code** (Anthropic), qui a permis à
 une chercheuse en SHS sans formation initiale en informatique de produire un
@@ -255,10 +255,10 @@ sur <https://www.mindcraft-research.fr> est régi par ses propres
 qui en restreignent l'usage à des fins strictement non commerciales (recherche,
 enseignement, apprentissage).
 
-Si vous souhaitez forker MindCraft pour un usage commercial, vous devez :
+Si vous souhaitez forker MindCraft research pour un usage commercial, vous devez :
 1. Respecter intégralement les obligations de l'AGPL-3.0 (notamment publier
    votre code dérivé sous AGPL si vous l'hébergez en service)
-2. Ne pas réutiliser la marque « MindCraft » ni les contenus du site
+2. Ne pas réutiliser les marques « MindCraft » et « MindCraft research » ni les contenus du site
    officiel sans autorisation
 
 ## Contribuer
@@ -269,7 +269,7 @@ licence des contributeurs).
 
 ## Citer ce projet
 
-Si MindCraft a été utile à vos travaux de recherche, merci de bien vouloir
+Si MindCraft research a été utile à vos travaux de recherche, merci de bien vouloir
 citer le projet. Le fichier [`CITATION.cff`](./CITATION.cff) à la racine
 du dépôt fournit les informations bibliographiques au format Citation File
 Format. GitHub propose automatiquement un bouton **« Cite this repository »**
@@ -281,11 +281,11 @@ dans la barre latérale.
 
 ## Contributeurs
 
-- **Dayle David** — Conception, développement et maintenance (LP3C, Université Rennes 2)
+- **Dayle David** — Conception, développement et maintenance (MCF en psychologie sociale expérimentale)
 
 ## Remerciements
 
-MindCraft progresse grâce aux retours de sa communauté de test. Merci à toutes les
+MindCraft research progresse grâce aux retours de sa communauté de test. Merci à toutes les
 personnes qui prennent le temps de tester la plateforme, de signaler des bugs et de
 suggérer des améliorations.
 

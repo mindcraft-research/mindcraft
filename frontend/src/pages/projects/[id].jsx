@@ -139,7 +139,7 @@ function ImportStudyModal({ projectId, onClose, onImported }) {
         <h2 className={styles.modalTitle}>Importer une étude</h2>
         <div className={styles.modalForm}>
           <p className={styles.importIntro}>
-            Choisissez un fichier <strong>.json</strong> ou <strong>.zip</strong> exporté de MindCraft
+            Choisissez un fichier <strong>.json</strong> ou <strong>.zip</strong> exporté de MindCraft research
             (onglet Export : « Structure de l&apos;étude » ou « Structure + fichiers »), ou écrit
             selon le <a href="https://github.com/mindcraft-research/mindcraft/blob/main/docs/json-export-format.md" target="_blank" rel="noopener noreferrer">format documenté</a>.
             Ou un questionnaire <strong>LimeSurvey</strong> (.lss, archive .lsa, ou .zip avec le .lss et ses images) ou <strong>Qualtrics</strong> (.qsf) : il est converti automatiquement.
@@ -352,7 +352,7 @@ function OpenScienceCard({ project, canEdit, onSave }) {
         <div className={styles.osForm}>
           {[
             { key: 'doi',             label: 'DOI',                  placeholder: 'https://doi.org/10.xxxx/…' },
-            { key: 'preregistration', label: 'Préenregistrement',    placeholder: 'MindCraft, AsPredicted ou OSF' },
+            { key: 'preregistration', label: 'Préenregistrement',    placeholder: 'MindCraft research, AsPredicted ou OSF' },
             { key: 'materialsUrl',    label: 'Matériel en ligne',    placeholder: 'Entrepôt de données (ex. Recherche Data Gouv) ou GitHub' },
           ].map(({ key, label, placeholder }) => (
             <div key={key} className={styles.osField}>
@@ -592,7 +592,7 @@ export default function ProjectPage() {
             </button>
           )}
           {canEdit && (
-            <button className="btn btn-secondary" onClick={() => setShowImport(true)} title="Créer une étude à partir d'un fichier MindCraft (.json, .zip), LimeSurvey (.lss, .lsa) ou Qualtrics (.qsf)">
+            <button className="btn btn-secondary" onClick={() => setShowImport(true)} title="Créer une étude à partir d'un fichier MindCraft research (.json, .zip), LimeSurvey (.lss, .lsa) ou Qualtrics (.qsf)">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
                 <path d="M8 10V2M5 5l3-3 3 3M3 10v3h10v-3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>

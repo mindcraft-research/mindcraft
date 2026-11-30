@@ -92,7 +92,7 @@ export function genererReadme({ study, prereg, fichiers, donnees = {}, date = ne
     ]),
     ...bloc('Logiciel', versions.map((v) => `- ${buildAPA(v)}${v.doi ? '' : ' (DOI attribué par Zenodo à la publication de la version)'}`)),
     ...bloc('Mots-clés', [(m.keywords || []).join(', ')]),
-    `*README préparé avec MindCraft le ${dateFr(date)}. Relisez-le et complétez-le avant le dépôt.*`, '',
+    `*README préparé avec MindCraft research le ${dateFr(date)}. Relisez-le et complétez-le avant le dépôt.*`, '',
   ]
   return sections.join('\n')
 }

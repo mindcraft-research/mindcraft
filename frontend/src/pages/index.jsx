@@ -72,7 +72,7 @@ function CookieBanner() {
   return (
     <div className={styles.cookieBanner} role="dialog" aria-label="Information cookies">
       <p className={styles.cookieText}>
-        MindCraft n'utilise que des cookies essentiels à l'authentification. Aucune donnée n'est partagée avec des tiers.
+        MindCraft research n'utilise que des cookies essentiels à l'authentification. Aucune donnée n'est partagée avec des tiers.
       </p>
       <button className={styles.cookieBtn} onClick={accept}>
         J'ai compris
@@ -144,23 +144,23 @@ export default function LandingPage() {
   return (
     <>
       <Head>
-        <title>MindCraft — Plateforme de recherche expérimentale</title>
+        <title>MindCraft research — Plateforme de recherche expérimentale</title>
         <meta name="description" content="Plateforme collaborative, open source et gratuite pour mener une étude du préenregistrement au dépôt des données, en SHS et sciences expérimentales. Sans coder, sans payer." />
         <link rel="canonical" href="https://www.mindcraft-research.fr/" />
         {/* Open Graph (Facebook, LinkedIn, WhatsApp, Slack…) */}
         <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="MindCraft" />
+        <meta property="og:site_name" content="MindCraft research" />
         <meta property="og:locale" content="fr_FR" />
         <meta property="og:url" content="https://www.mindcraft-research.fr/" />
-        <meta property="og:title" content="MindCraft — Plateforme de recherche expérimentale" />
+        <meta property="og:title" content="MindCraft research — Plateforme de recherche expérimentale" />
         <meta property="og:description" content="Plateforme collaborative, open source et gratuite pour mener une étude du préenregistrement au dépôt des données, en SHS et sciences expérimentales. Sans coder." />
         <meta property="og:image" content="https://www.mindcraft-research.fr/og-image.svg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="MindCraft — plateforme open source pour la recherche expérimentale" />
+        <meta property="og:image:alt" content="MindCraft research — plateforme open source pour la recherche expérimentale" />
         {/* Twitter / X */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="MindCraft — Plateforme de recherche expérimentale" />
+        <meta name="twitter:title" content="MindCraft research — Plateforme de recherche expérimentale" />
         <meta name="twitter:description" content="Plateforme collaborative, open source et gratuite pour concevoir des études et collecter des données en SHS. Sans coder." />
         <meta name="twitter:image" content="https://www.mindcraft-research.fr/og-image.svg" />
       </Head>
@@ -169,7 +169,7 @@ export default function LandingPage() {
       <nav className={styles.nav}>
         <div className={styles.navLogo}>
           <span className={styles.navLogoMark}><FlaskLogo /></span>
-          <span className={styles.navLogoText}>MindCraft</span>
+          <span className={styles.navLogoText}>MindCraft<span className="mc-research">research</span></span>
         </div>
         <div className={styles.navLinks}>
           <Link href="/about" className={styles.navLink}>A propos</Link>
@@ -204,7 +204,7 @@ export default function LandingPage() {
             <div className={styles.bubble11} />
             <div className={styles.bubble12} />
           </div>
-          <span className={styles.heroLogoText}>MindCraft</span>
+          <span className={styles.heroLogoText}>MindCraft<span className="mc-research">research</span></span>
         </div>
 
         <h1 className={styles.heroTitle}>
@@ -252,7 +252,7 @@ export default function LandingPage() {
 
       {/* ── Features ────────────────────────────────────────────────────────── */}
       <section className={styles.features}>
-        <p className={styles.sectionLabel}>Pourquoi MindCraft</p>
+        <p className={styles.sectionLabel}>Pourquoi MindCraft research</p>
         <h2 className={styles.sectionTitle}>Quatre piliers</h2>
         <p className={styles.sectionSub}>
           Une plateforme conçue par des chercheur(e)s, pour des chercheur(e)s. Tout ce dont vous avez besoin pour vos études, centralisé et accessible.
@@ -276,7 +276,7 @@ export default function LandingPage() {
         <p className={styles.sectionLabel}>Du début à la fin</p>
         <h2 className={styles.sectionTitle}>Tout le cycle de recherche</h2>
         <p className={styles.sectionSub}>
-          Du préenregistrement au dépôt des données, chaque étape de votre étude au même endroit, et MindCraft en garde la trace.
+          Du préenregistrement au dépôt des données, chaque étape de votre étude au même endroit, et MindCraft research en garde la trace.
         </p>
         <ol className={styles.cycleGrid}>
           {etapes.map((e, i) => (
@@ -307,7 +307,7 @@ export default function LandingPage() {
             <p className={styles.sectionLabel}>À propos</p>
             <h2 className={styles.sectionTitle} style={{ textAlign: 'left' }}>Née d'un besoin, conçue pour la communauté</h2>
             <p className={styles.aboutDesc}>
-              MindCraft a été conçue par <strong>Dayle David</strong>, enseignante-chercheure en psychologie sociale.
+              MindCraft research a été conçue par <strong>Dayle David</strong>, MCF en psychologie sociale expérimentale.
             </p>
             <p className={styles.aboutDesc}>
               Face aux outils existants — souvent coûteux ou réservés à celles et ceux qui maîtrisent un langage de programmation — l'objectif était simple : offrir une plateforme moderne, gratuite et accessible, pensée par et pour les chercheur(e)s.
@@ -410,7 +410,7 @@ export default function LandingPage() {
             <FlaskLogo size={12} />
           </span>
           <span className={styles.footerText}>
-            © 2026 MindCraft ·{' '}
+            © 2026 MindCraft research ·{' '}
             <a
               href="https://github.com/mindcraft-research/mindcraft/blob/main/LICENSE"
               target="_blank"

@@ -174,7 +174,7 @@ function FenetreVerrouillage({ manquantsCourants, nbSessions, emailsAuteurs = []
           <>
             <p className={dlg.text}>Une fois verrouillé :</p>
             <ul style={{ margin: '0 0 10px', paddingLeft: 18, fontSize: 13.5, lineHeight: 1.6 }}>
-              <li>MindCraft enregistre la date et l’heure, et calcule une empreinte du texte ;</li>
+              <li>MindCraft research enregistre la date et l’heure, et calcule une empreinte du texte ;</li>
               <li>le texte ne peut <strong>plus jamais être modifié</strong> : les ajouts se font par amendements datés ;</li>
               <li>un PDF, un lien pour relecteur anonyme et un lien public (désactivé au départ) sont créés ;</li>
               <li>le préenregistrement est conservé même si l’étude ou votre compte est supprimé.</li>
@@ -213,9 +213,9 @@ function FenetreVerrouillage({ manquantsCourants, nbSessions, emailsAuteurs = []
 
 // ── Où se fait le préenregistrement ──────────────────────────────────────────
 const MODES = [
-  { value: 'mindcraft', label: 'Sur MindCraft', aide: 'Rédigez et verrouillez le préenregistrement ci-dessous.' },
+  { value: 'mindcraft', label: 'Sur MindCraft research', aide: 'Rédigez et verrouillez le préenregistrement ci-dessous.' },
   { value: 'ailleurs', label: 'Fait ailleurs', aide: 'AsPredicted, OSF… Indiquez le lien : il figurera dans le codebook et l’onglet Open Science.' },
-  { value: 'aucun', label: 'Pas de préenregistrement', aide: 'Par exemple une étude pilote ou exploratoire. MindCraft ne le signalera plus au passage « En collecte ».' },
+  { value: 'aucun', label: 'Pas de préenregistrement', aide: 'Par exemple une étude pilote ou exploratoire. MindCraft research ne le signalera plus au passage « En collecte ».' },
 ]
 
 function ChoixModePrereg({ mode, lien, modifiable, onChange }) {
@@ -418,7 +418,7 @@ export default function PreregPanel({ studyId, studyName, onLocked, modePrereg =
       <div style={{ maxWidth: 900 }}>
         <h2 style={{ margin: '0 0 14px', fontSize: 18 }}>Préenregistrement</h2>
         {choixMode}
-        {prereg && <p style={petit}>Le brouillon commencé sur MindCraft est conservé : choisissez « Sur MindCraft » pour le retrouver.</p>}
+        {prereg && <p style={petit}>Le brouillon commencé sur MindCraft research est conservé : choisissez « Sur MindCraft research » pour le retrouver.</p>}
       </div>
     )
   }
@@ -449,7 +449,7 @@ export default function PreregPanel({ studyId, studyName, onLocked, modePrereg =
             Préenregistrement
           </h2>
           <p style={{ margin: '6px 0 0', fontSize: 13.5, color: 'var(--gray-600)', lineHeight: 1.5, maxWidth: 640 }}>
-            Décrivez vos hypothèses, votre plan et vos analyses avant la collecte, puis verrouillez : MindCraft enregistre la date et l’heure, et le texte ne peut plus être modifié. Vous obtenez un PDF et des liens à donner aux revues (relecture anonyme) et à mettre dans l’article.
+            Décrivez vos hypothèses, votre plan et vos analyses avant la collecte, puis verrouillez : MindCraft research enregistre la date et l’heure, et le texte ne peut plus être modifié. Vous obtenez un PDF et des liens à donner aux revues (relecture anonyme) et à mettre dans l’article.
           </p>
           <p style={{ margin: '6px 0 0', fontSize: 13, color: 'var(--gray-500)' }}>
             Modèle adapté d’OSF Preregistration
@@ -579,7 +579,7 @@ export default function PreregPanel({ studyId, studyName, onLocked, modePrereg =
                   <span style={{ fontSize: 14, fontWeight: 600 }}>{q.fr}{q.obligatoire && !lecture && <span style={{ color: 'var(--red)' }}> *</span>}</span>
                   <span style={{ ...petit, fontStyle: 'italic' }}>{q.en}</span>
                   {!lecture && libProp && answers[q.cle] !== prop && !montrerProp && (
-                    <button type="button" className="btn btn-sm" style={{ marginLeft: 'auto', fontSize: 12 }} onClick={() => setOuvertes((o) => ({ ...o, [q.cle]: true }))}>Proposition MindCraft</button>
+                    <button type="button" className="btn btn-sm" style={{ marginLeft: 'auto', fontSize: 12 }} onClick={() => setOuvertes((o) => ({ ...o, [q.cle]: true }))}>Proposition MindCraft research</button>
                   )}
                 </div>
                 {q.aide && !lecture && <p style={{ margin: '2px 0 6px', ...petit }}>{q.aide}</p>}
@@ -591,7 +591,7 @@ export default function PreregPanel({ studyId, studyName, onLocked, modePrereg =
                 {montrerProp && (
                   <div style={{ marginTop: 6, background: 'var(--blue-pale, #eff6ff)', borderRadius: 8, padding: '8px 12px', fontSize: 13 }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'center' }}>
-                      <span style={{ fontWeight: 600, color: '#1d4ed8' }}>Proposition de MindCraft, d’après la conception de l’étude</span>
+                      <span style={{ fontWeight: 600, color: '#1d4ed8' }}>Proposition de MindCraft research, d’après la conception de l’étude</span>
                       <span style={{ display: 'flex', gap: 6 }}>
                         <button type="button" className="btn btn-sm" onClick={() => { modifier(q.cle, prop); setOuvertes((o) => ({ ...o, [q.cle]: false })) }}>{vide ? 'Utiliser' : 'Remplacer'}</button>
                         <button type="button" className="btn btn-sm" onClick={() => setOuvertes((o) => ({ ...o, [q.cle]: false }))}>Masquer</button>

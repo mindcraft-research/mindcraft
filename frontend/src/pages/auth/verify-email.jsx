@@ -49,14 +49,14 @@ export default function VerifyEmailPage() {
           <span className={styles.leftLogoMark}>
             <FlaskLogo size={16} />
           </span>
-          <span className={styles.leftLogoText}>MindCraft</span>
+          <span className={styles.leftLogoText}>MindCraft<span className="mc-research">research</span></span>
         </Link>
         <div className={styles.leftContent}>
           <h2 className={styles.leftTitle}>V&eacute;rification de votre e-mail</h2>
           <p className={styles.leftSubtitle}>Un instant, nous activons votre compte...</p>
         </div>
         <p className={styles.leftFooter}>
-          &copy; 2026 MindCraft &middot;{' '}
+          &copy; 2026 MindCraft research &middot;{' '}
           <a
             href="https://github.com/mindcraft-research/mindcraft/blob/main/LICENSE"
             target="_blank"
@@ -88,7 +88,7 @@ export default function VerifyEmailPage() {
               <h1 className={styles.title}>{changementEmail ? 'Nouvelle adresse confirmée !' : <>E-mail v&eacute;rifi&eacute; !</>}</h1>
               <p className={styles.subtitle} style={{ marginBottom: 24 }}>
                 {changementEmail
-                  ? 'Elle sert désormais à vous connecter et à recevoir les e-mails de MindCraft.'
+                  ? 'Elle sert désormais à vous connecter et à recevoir les e-mails de MindCraft research.'
                   : <>Votre compte est maintenant activ&eacute;. Vous pouvez vous connecter.</>}
               </p>
               <Link href={changementEmail ? '/settings' : '/auth/login'} className="btn btn-primary btn-lg" style={{ display: 'inline-block' }}>

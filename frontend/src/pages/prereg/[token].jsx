@@ -15,7 +15,7 @@ const TXT = {
   fr: {
     titre: 'Préenregistrement', sansTitre: 'Sans titre', chargement: 'Chargement…',
     introuvable: 'Ce préenregistrement est introuvable, ou son lien public a été désactivé.',
-    verrouille: (d) => `Verrouillé sur MindCraft le ${d} (heure de Paris).`,
+    verrouille: (d) => `Verrouillé sur MindCraft research le ${d} (heure de Paris).`,
     immuable: 'Ce texte ne peut plus être modifié. Les ajouts éventuels figurent dans les amendements, en bas de page.',
     empreinte: 'Empreinte du texte (SHA-256)', modele: 'Modèle', pdf: 'Télécharger le PDF',
     anonyme: 'Version pour relecture anonyme : les noms des auteurs sont masqués.',
@@ -24,12 +24,12 @@ const TXT = {
     categories: { PRECISION: 'Précision', MINEUR: 'Écart mineur', MAJEUR: 'Écart majeur' },
     retire: 'Préenregistrement retiré',
     retireLe: (d) => `Ce préenregistrement a été retiré le ${d} (heure de Paris), à la demande de ses auteurs. Son contenu a été effacé.`,
-    motif: 'Motif', verrouilleInitial: (d) => `Il avait été verrouillé sur MindCraft le ${d}.`,
+    motif: 'Motif', verrouilleInitial: (d) => `Il avait été verrouillé sur MindCraft research le ${d}.`,
   },
   en: {
     titre: 'Preregistration', sansTitre: 'Untitled', chargement: 'Loading…',
     introuvable: 'This preregistration cannot be found, or its public link has been disabled.',
-    verrouille: (d) => `Locked on MindCraft on ${d} (Paris time).`,
+    verrouille: (d) => `Locked on MindCraft research on ${d} (Paris time).`,
     immuable: 'This text can no longer be changed. Any additions are listed as amendments at the bottom of the page.',
     empreinte: 'Text fingerprint (SHA-256)', modele: 'Template', pdf: 'Download PDF',
     anonyme: 'Anonymized version for peer review: author names are hidden.',
@@ -38,7 +38,7 @@ const TXT = {
     categories: { PRECISION: 'Clarification', MINEUR: 'Minor deviation', MAJEUR: 'Major deviation' },
     retire: 'Preregistration withdrawn',
     retireLe: (d) => `This preregistration was withdrawn on ${d} (Paris time), at the request of its authors. Its content has been erased.`,
-    motif: 'Reason', verrouilleInitial: (d) => `It had been locked on MindCraft on ${d}.`,
+    motif: 'Reason', verrouilleInitial: (d) => `It had been locked on MindCraft research on ${d}.`,
   },
 }
 
@@ -77,11 +77,11 @@ export default function PreregPublic() {
   return (
     <div style={page}>
       <Head>
-        <title>{etat === 'ok' ? (p.withdrawn ? `${t.retire} · MindCraft` : `${t.titre} · ${titre}`) : 'MindCraft'}</title>
+        <title>{etat === 'ok' ? (p.withdrawn ? `${t.retire} · MindCraft research` : `${t.titre} · ${titre}`) : 'MindCraft research'}</title>
         <meta name="robots" content="noindex" />
       </Head>
       <div style={colonne}>
-        <div style={{ ...gris, marginBottom: 10 }}>MindCraft · {t.titre}</div>
+        <div style={{ ...gris, marginBottom: 10 }}>MindCraft research · {t.titre}</div>
 
         {etat === 'chargement' && <p style={gris}>{TXT.fr.chargement}</p>}
         {etat === 'introuvable' && (

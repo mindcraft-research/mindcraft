@@ -35,7 +35,7 @@ export default function WhatsNewPopup() {
   if (!open || !latest) return null
 
   return (
-    <div className={styles.card} role="dialog" aria-label="Nouveautés de MindCraft">
+    <div className={styles.card} role="dialog" aria-label="Nouveautés de MindCraft research">
       <div className={styles.head}>
         <span className={styles.title}>✨ Nouveautés</span>
         <button className={styles.close} onClick={close} title="Fermer" aria-label="Fermer">✕</button>

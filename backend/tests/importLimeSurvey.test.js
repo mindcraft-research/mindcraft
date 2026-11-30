@@ -57,7 +57,7 @@ describe('LimeSurvey 2.05 (textes dans les tables, une ligne par langue)', () =>
     expect(texte).toContain('question masquée : hidden1')
     expect(texte).toContain('tableau de nombres : qArrayNumbers')
     expect(texte).toContain('ageltym')
-    expect(texte).toMatch(/Tableaux \(qArray, qArrayDualScale\) : MindCraft enregistre le numéro de la colonne/)
+    expect(texte).toMatch(/Tableaux \(qArray, qArrayDualScale\) : MindCraft research enregistre le numéro de la colonne/)
   })
 
   it('conditions : celle du groupe s\'ajoute à celle de la question', () => {
@@ -221,7 +221,7 @@ describe('réponse-image réaffichée plus loin ({question.shown})', () => {
   it('choix sans image : le code s\'affiche, c\'est signalé', () => {
     const lu = lireFichierImport(archive)
     expect(questions(lu.dump).some((q) => (q.text || '').includes('Genre : ${qGender}'))).toBe(true)
-    expect(lu.avertissements.join(' ')).toMatch(/\{question\.shown\}\) de qGender : MindCraft affiche le code/)
+    expect(lu.avertissements.join(' ')).toMatch(/\{question\.shown\}\) de qGender : MindCraft research affiche le code/)
   })
 })
 

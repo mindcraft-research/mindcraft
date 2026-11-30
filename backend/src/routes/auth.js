@@ -327,7 +327,7 @@ async function authRoutes(fastify) {
         where: { id: user.id },
         data: { email: user.pendingEmail, emailVerified: true, pendingEmail: null, verificationToken: null, verificationTokenExp: null },
       })
-      return reply.send({ message: 'Nouvelle adresse e-mail confirmée. Elle sert désormais à vous connecter et à recevoir les e-mails de MindCraft.', changementEmail: true })
+      return reply.send({ message: 'Nouvelle adresse e-mail confirmée. Elle sert désormais à vous connecter et à recevoir les e-mails de MindCraft research.', changementEmail: true })
     }
 
     await prisma.user.update({

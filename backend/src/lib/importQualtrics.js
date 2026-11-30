@@ -380,12 +380,12 @@ function convertirQualtrics(texte) {
     const aVerifier = /tous présentés|à vérifier|Autre, précisez/.test(quoi)
     avertissements.push(`${aVerifier ? 'À vérifier' : 'Non repris'} — ${quoi} : ${liste(codes)}.`)
   }
-  if (conditionsNonConverties.length) avertissements.push(`Conditions trop complexes, non reprises ou reprises en partie : ${liste(conditionsNonConverties)}. À refaire dans MindCraft (sinon ces questions s'affichent plus souvent que prévu).`)
-  if (matricesRecodees.length) avertissements.push(`Matrices (${liste(matricesRecodees)}) : MindCraft enregistre le numéro de la colonne (1, 2, 3…), et non la valeur Qualtrics de la réponse.`)
+  if (conditionsNonConverties.length) avertissements.push(`Conditions trop complexes, non reprises ou reprises en partie : ${liste(conditionsNonConverties)}. À refaire dans MindCraft research (sinon ces questions s'affichent plus souvent que prévu).`)
+  if (matricesRecodees.length) avertissements.push(`Matrices (${liste(matricesRecodees)}) : MindCraft research enregistre le numéro de la colonne (1, 2, 3…), et non la valeur Qualtrics de la réponse.`)
   const nomsElements = { EmbeddedData: 'données intégrées (Embedded Data)', WebService: 'service web', Authenticator: 'authentification', Quota: 'quota', EndSurvey: 'fin du questionnaire', Conjoint: 'analyse conjointe', TableOfContent: 'table des matières' }
   for (const [t, n] of Object.entries(autresElements)) avertissements.push(`Non repris — ${nomsElements[t] || t} dans le déroulé (${n}).`)
   if (insertionsNonReprises) avertissements.push(`${insertionsNonReprises} insertion${insertionsNonReprises > 1 ? 's' : ''} Qualtrics (\${e://…}, \${lm://…}…) sans équivalent laissée${insertionsNonReprises > 1 ? 's' : ''} telle${insertionsNonReprises > 1 ? 's' : ''} quelle${insertionsNonReprises > 1 ? 's' : ''} dans les textes.`)
-  if (languesIgnorees.size) avertissements.push(`Traductions non reprises (langue absente de MindCraft ou en double) : ${[...languesIgnorees].join(', ')}.`)
+  if (languesIgnorees.size) avertissements.push(`Traductions non reprises (langue absente de MindCraft research ou en double) : ${[...languesIgnorees].join(', ')}.`)
 
   const metadata = {}
   if (langues.size) metadata.i18n = { defaultLang: langueBase, languages: [...langues.values()], translations: traductions }

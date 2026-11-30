@@ -15,7 +15,7 @@ export default function TermsPage() {
       <div className={styles.pageHeader}>
         <h1 className={styles.pageTitle}>Termes et Conditions d'utilisation</h1>
         <p className={styles.pageLead}>
-          Dernière mise à jour : novembre 2026. En utilisant MindCraft, vous acceptez les présentes conditions.
+          Dernière mise à jour : novembre 2026. En utilisant MindCraft research, vous acceptez les présentes conditions.
         </p>
       </div>
 
@@ -24,27 +24,27 @@ export default function TermsPage() {
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>Conception et crédits</h2>
           <p className={styles.p}>
-            MindCraft a été conçu et développé par <strong>Dayle DAVID, PhD</strong>, Enseignante-Chercheure en psychologie sociale (Université Rennes 2, LP3C).
+            MindCraft research a été conçu et développé par <strong>Dayle DAVID, PhD</strong>, MCF en psychologie sociale expérimentale.
           </p>
           <p className={styles.p}>
             Dayle DAVID remercie chaleureusement <strong>Arthur Gassen</strong> pour l'expertise et les conseils apportés tout au long du développement de la plateforme.
           </p>
           <p className={styles.p}>
-            Par souci de transparence, MindCraft a été développé avec l'assistance de <strong>Claude Code</strong> (Anthropic), un outil d'intelligence artificielle pour le développement logiciel. L'architecture, les choix fonctionnels et le contenu scientifique relèvent de la seule responsabilité de Dayle DAVID.
+            Par souci de transparence, MindCraft research a été développé avec l'assistance de <strong>Claude Code</strong> (Anthropic), un outil d'intelligence artificielle pour le développement logiciel. L'architecture, les choix fonctionnels et le contenu scientifique relèvent de la seule responsabilité de Dayle DAVID.
           </p>
         </section>
 
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>1. Objet et champ d'application</h2>
           <p className={styles.p}>
-            MindCraft est une plateforme en ligne destinée à la création, la gestion et la collecte de données pour des études en sciences humaines, sociales et comportementales. L'accès à la plateforme est gratuit et réservé à un usage strictement non commercial (recherche, enseignement, apprentissage).
+            MindCraft research est une plateforme en ligne destinée à la création, la gestion et la collecte de données pour des études en sciences humaines, sociales et comportementales. L'accès à la plateforme est gratuit et réservé à un usage strictement non commercial (recherche, enseignement, apprentissage).
           </p>
         </section>
 
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>2. Usage acceptable — projets non commerciaux</h2>
           <p className={styles.p}>
-            MindCraft est mis à disposition exclusivement pour des <strong>projets de recherche non commerciaux</strong>. Toute utilisation à des fins commerciales, lucratives ou de collecte de données pour le compte d'organisations privées est strictement interdite.
+            MindCraft research est mis à disposition exclusivement pour des <strong>projets de recherche non commerciaux</strong>. Toute utilisation à des fins commerciales, lucratives ou de collecte de données pour le compte d'organisations privées est strictement interdite.
           </p>
           <p className={styles.p}>Les utilisateur·rice·s s'engagent à :</p>
           <ul className={styles.list}>
@@ -59,7 +59,7 @@ export default function TermsPage() {
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>3. Responsabilité des chercheur·euse·s</h2>
           <p className={styles.p}>
-            En tant qu'utilisateur·rice de MindCraft, vous êtes seul·e responsable :
+            En tant qu'utilisateur·rice de MindCraft research, vous êtes seul·e responsable :
           </p>
           <ul className={styles.list}>
             <li>Du contenu des études que vous créez et diffusez</li>
@@ -73,7 +73,7 @@ export default function TermsPage() {
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>4. Disponibilité du service et performances</h2>
           <p className={styles.p}>
-            MindCraft est fourni <strong>en l'état</strong> (<em>as is</em>), dans le cadre d'un projet à but non lucratif et sans garantie de service commercial. À l'instar d'autres plateformes non-commerciales telles que PsyToolkit, les points suivants s'appliquent :
+            MindCraft research est fourni <strong>en l'état</strong> (<em>as is</em>), dans le cadre d'un projet à but non lucratif et sans garantie de service commercial. À l'instar d'autres plateformes non-commerciales telles que PsyToolkit, les points suivants s'appliquent :
           </p>
           <ul className={styles.list}>
             <li>Nous ne garantissons pas une disponibilité continue ni ininterrompue du service</li>
@@ -83,7 +83,7 @@ export default function TermsPage() {
             <li>Il est fortement recommandé d'exporter régulièrement vos données de recherche</li>
           </ul>
           <div className={styles.warnBox}>
-            <strong>Recommandation :</strong> Exportez vos données régulièrement depuis l'onglet "Export" du builder. MindCraft ne saurait être tenu responsable de pertes de données liées à des pannes techniques.
+            <strong>Recommandation :</strong> Exportez vos données régulièrement depuis l'onglet "Export" du builder. MindCraft research ne saurait être tenu responsable de pertes de données liées à des pannes techniques.
           </div>
         </section>
 
@@ -92,16 +92,16 @@ export default function TermsPage() {
 
           <h3 className={styles.subsectionTitle} style={{marginTop:16}}>5.1 Principes généraux</h3>
           <p className={styles.p}>
-            MindCraft traite les données conformément au Règlement Général sur la Protection des Données (RGPD, UE 2016/679). Les données des études sont hébergées en France, et aucune donnée personnelle n'est transférée hors de l'Union européenne (voir 5.7). La plateforme ne collecte aucune donnée d'identification des participant·e·s aux études (ni nom, ni adresse e-mail, ni adresse IP) : chaque participant·e est identifié·e par un identifiant aléatoire (UUID). Les données sont donc anonymes du point de vue de MindCraft ; l'anonymat du jeu de données final dépend de la conception de l'étude par le·la chercheur·euse (voir 5.4).
+            MindCraft research traite les données conformément au Règlement Général sur la Protection des Données (RGPD, UE 2016/679). Les données des études sont hébergées en France, et aucune donnée personnelle n'est transférée hors de l'Union européenne (voir 5.7). La plateforme ne collecte aucune donnée d'identification des participant·e·s aux études (ni nom, ni adresse e-mail, ni adresse IP) : chaque participant·e est identifié·e par un identifiant aléatoire (UUID). Les données sont donc anonymes du point de vue de MindCraft research ; l'anonymat du jeu de données final dépend de la conception de l'étude par le·la chercheur·euse (voir 5.4).
           </p>
 
           <h3 className={styles.subsectionTitle}>5.2 Responsabilité du traitement</h3>
           <p className={styles.p}>
-            En tant que chercheur·euse, vous êtes considéré·e comme <strong>responsable de traitement</strong> (au sens de l'article 4 du RGPD) des données collectées via vos études. MindCraft agit en qualité de <strong>sous-traitant</strong> (article 28 du RGPD). À ce titre, il vous appartient de :
+            En tant que chercheur·euse, vous êtes considéré·e comme <strong>responsable de traitement</strong> (au sens de l'article 4 du RGPD) des données collectées via vos études. MindCraft research agit en qualité de <strong>sous-traitant</strong> (article 28 du RGPD). À ce titre, il vous appartient de :
           </p>
           <ul className={styles.list}>
             <li>Informer vos participant·e·s de la collecte de leurs données (article 13)</li>
-            <li>Recueillir leur consentement libre, spécifique, éclairé et univoque via le bloc « Consentement » de MindCraft ou tout autre moyen approprié (article 7)</li>
+            <li>Recueillir leur consentement libre, spécifique, éclairé et univoque via le bloc « Consentement » de MindCraft research ou tout autre moyen approprié (article 7)</li>
             <li>Ne pas collecter de données à caractère particulièrement sensible sans autorisation éthique spécifique (article 9)</li>
             <li>Respecter le principe de minimisation des données : ne collecter que les données strictement nécessaires à votre recherche (article 5)</li>
             <li>Obtenir les autorisations éthiques nécessaires auprès de votre comité d'éthique avant toute collecte</li>
@@ -109,27 +109,27 @@ export default function TermsPage() {
 
           <h3 className={styles.subsectionTitle} id="sous-traitance">5.3 Accord de sous-traitance (article 28 du RGPD)</h3>
           <p className={styles.p}>
-            Cette section constitue l'acte juridique prévu à l'article 28.3 du RGPD. Il lie le·la chercheur·euse, ou l'établissement pour le compte duquel l'étude est menée (le « responsable de traitement »), et l'exploitante de MindCraft, Dayle DAVID (le « sous-traitant »). Il s'applique dès la création d'une étude, et pendant toute sa durée.
+            Cette section constitue l'acte juridique prévu à l'article 28.3 du RGPD. Il lie le·la chercheur·euse, ou l'établissement pour le compte duquel l'étude est menée (le « responsable de traitement »), et l'exploitante de MindCraft research, Dayle DAVID (le « sous-traitant »). Il s'applique dès la création d'une étude, et pendant toute sa durée.
           </p>
           <p className={styles.p}><strong>Description du traitement</strong></p>
           <ul className={styles.list}>
             <li><strong>Objet :</strong> héberger les études et recueillir les réponses des participant·e·s pour le compte du responsable de traitement</li>
-            <li><strong>Durée :</strong> tant que l'étude existe sur MindCraft</li>
+            <li><strong>Durée :</strong> tant que l'étude existe sur MindCraft research</li>
             <li><strong>Nature :</strong> collecte, stockage, export et suppression des données</li>
             <li><strong>Finalité :</strong> celle de l'étude, définie par le responsable de traitement</li>
-            <li><strong>Données :</strong> réponses, données de déroulement (condition, horodatages, statut), type d'appareil si le·la chercheur·euse le demande, et les données que l'étude demande elle-même. Les participant·e·s sont identifié·e·s par un identifiant aléatoire : MindCraft ne collecte ni leur nom, ni leur adresse e-mail</li>
+            <li><strong>Données :</strong> réponses, données de déroulement (condition, horodatages, statut), type d'appareil si le·la chercheur·euse le demande, et les données que l'étude demande elle-même. Les participant·e·s sont identifié·e·s par un identifiant aléatoire : MindCraft research ne collecte ni leur nom, ni leur adresse e-mail</li>
             <li><strong>Personnes concernées :</strong> les participant·e·s aux études</li>
           </ul>
-          <p className={styles.p}><strong>Engagements de MindCraft</strong></p>
+          <p className={styles.p}><strong>Engagements de MindCraft research</strong></p>
           <ol className={styles.list}>
-            <li><strong>Instructions.</strong> Les instructions du responsable de traitement sont la configuration de son étude dans MindCraft : questions, design, exports, suppressions. MindCraft ne traite les données que pour faire fonctionner l'étude. Il n'en fait ni analyse, ni revente, ni publicité, ni entraînement de modèles. MindCraft n'a pas accès au contenu des études dans l'application et n'en contrôle pas la conformité, qui relève du responsable de traitement. Si une obligation légale imposait de transmettre des données, MindCraft en informerait le responsable de traitement, sauf si la loi l'interdit. Si une instruction qui lui est adressée directement lui paraît contraire au RGPD, il le signale.</li>
-            <li><strong>Confidentialité.</strong> Seule l'exploitante de MindCraft a accès aux serveurs et à la base de données, et elle est tenue à la confidentialité. Dans l'application, seule l'équipe de l'étude voit les données.</li>
-            <li><strong>Sécurité.</strong> MindCraft applique les mesures décrites en 5.6 (hébergement en France, connexions chiffrées, mots de passe chiffrés, double authentification, accès par rôle) et les tient à jour.</li>
-            <li><strong>Sous-traitants ultérieurs.</strong> Ceux listés en 5.7 : Scaleway (hébergement, France) et Resend (e-mails aux chercheur·euse·s uniquement, Union européenne), liés par leurs propres accords aux mêmes obligations. Tout ajout ou changement est annoncé au moins 30 jours à l'avance dans les « Nouveautés » de MindCraft. Un·e chercheur·euse qui s'y oppose peut exporter puis supprimer ses données.</li>
-            <li><strong>Droits des participant·e·s.</strong> MindCraft n'identifie pas les participant·e·s. Le responsable de traitement peut exporter les données et supprimer lui-même celles d'un·e participant·e, à partir de son identifiant (« Réinitialiser les données » › « Un seul participant »). Il indique ses coordonnées aux participant·e·s dans sa note d'information. Une demande reçue directement par MindCraft est renvoyée vers ces coordonnées.</li>
-            <li><strong>Assistance.</strong> MindCraft fournit les informations utiles à une analyse d'impact. En cas de violation de données, il prévient le responsable de traitement dans les meilleurs délais après en avoir pris connaissance, avec les éléments nécessaires à la notification à la CNIL (voir 5.9).</li>
+            <li><strong>Instructions.</strong> Les instructions du responsable de traitement sont la configuration de son étude dans MindCraft research : questions, design, exports, suppressions. MindCraft research ne traite les données que pour faire fonctionner l'étude. Il n'en fait ni analyse, ni revente, ni publicité, ni entraînement de modèles. MindCraft research n'a pas accès au contenu des études dans l'application et n'en contrôle pas la conformité, qui relève du responsable de traitement. Si une obligation légale imposait de transmettre des données, MindCraft research en informerait le responsable de traitement, sauf si la loi l'interdit. Si une instruction qui lui est adressée directement lui paraît contraire au RGPD, il le signale.</li>
+            <li><strong>Confidentialité.</strong> Seule l'exploitante de MindCraft research a accès aux serveurs et à la base de données, et elle est tenue à la confidentialité. Dans l'application, seule l'équipe de l'étude voit les données.</li>
+            <li><strong>Sécurité.</strong> MindCraft research applique les mesures décrites en 5.6 (hébergement en France, connexions chiffrées, mots de passe chiffrés, double authentification, accès par rôle) et les tient à jour.</li>
+            <li><strong>Sous-traitants ultérieurs.</strong> Ceux listés en 5.7 : Scaleway (hébergement, France) et Resend (e-mails aux chercheur·euse·s uniquement, Union européenne), liés par leurs propres accords aux mêmes obligations. Tout ajout ou changement est annoncé au moins 30 jours à l'avance dans les « Nouveautés » de MindCraft research. Un·e chercheur·euse qui s'y oppose peut exporter puis supprimer ses données.</li>
+            <li><strong>Droits des participant·e·s.</strong> MindCraft research n'identifie pas les participant·e·s. Le responsable de traitement peut exporter les données et supprimer lui-même celles d'un·e participant·e, à partir de son identifiant (« Réinitialiser les données » › « Un seul participant »). Il indique ses coordonnées aux participant·e·s dans sa note d'information. Une demande reçue directement par MindCraft research est renvoyée vers ces coordonnées.</li>
+            <li><strong>Assistance.</strong> MindCraft research fournit les informations utiles à une analyse d'impact. En cas de violation de données, il prévient le responsable de traitement dans les meilleurs délais après en avoir pris connaissance, avec les éléments nécessaires à la notification à la CNIL (voir 5.9).</li>
             <li><strong>Fin du traitement.</strong> Le responsable de traitement peut exporter et supprimer ses données à tout moment. Elles sont supprimées avec l'étude ou le compte. Les sauvegardes de la base, quotidiennes, sont conservées 7 jours : les données supprimées en disparaissent au plus tard 7 jours après. Les préenregistrements verrouillés sont conservés (voir 5.8) ; ils ne contiennent aucune donnée de participant·e.</li>
-            <li><strong>Contrôle.</strong> MindCraft met à disposition les informations qui prouvent le respect de ces engagements : ces conditions, sa documentation et son code source, qui est public. Il répond aux questions et questionnaires du responsable de traitement ou de son DPO. Une inspection peut être organisée d'un commun accord, avec un préavis raisonnable et aux frais du demandeur.</li>
+            <li><strong>Contrôle.</strong> MindCraft research met à disposition les informations qui prouvent le respect de ces engagements : ces conditions, sa documentation et son code source, qui est public. Il répond aux questions et questionnaires du responsable de traitement ou de son DPO. Une inspection peut être organisée d'un commun accord, avec un préavis raisonnable et aux frais du demandeur.</li>
           </ol>
           <p className={styles.p}>
             <strong>Obligations du responsable de traitement :</strong> informer les participant·e·s et leur indiquer ses coordonnées, recueillir leur consentement, ne collecter que les données nécessaires, obtenir les autorisations éthiques et répondre aux demandes des participant·e·s (voir 5.2).
@@ -137,7 +137,7 @@ export default function TermsPage() {
 
           <h3 className={styles.subsectionTitle}>5.4 Données collectées par la plateforme</h3>
           <p className={styles.p}>
-            MindCraft collecte les données suivantes sur les <strong>utilisateur·rice·s inscrit·e·s</strong> (chercheur·euse·s) :
+            MindCraft research collecte les données suivantes sur les <strong>utilisateur·rice·s inscrit·e·s</strong> (chercheur·euse·s) :
           </p>
           <ul className={styles.list}>
             <li><strong>Données de compte :</strong> nom d'utilisateur, adresse e-mail, mot de passe (haché avec bcrypt, jamais stocké en clair)</li>
@@ -145,7 +145,7 @@ export default function TermsPage() {
             <li><strong>Données techniques :</strong> horodatage de connexion, logs d'activité</li>
           </ul>
           <p className={styles.p}>
-            Pour les <strong>participant·e·s aux études</strong>, MindCraft ne collecte aucune donnée d'identification (ni nom, ni adresse e-mail, ni adresse IP). Sont enregistrés, associés à un identifiant aléatoire (UUID) :
+            Pour les <strong>participant·e·s aux études</strong>, MindCraft research ne collecte aucune donnée d'identification (ni nom, ni adresse e-mail, ni adresse IP). Sont enregistrés, associés à un identifiant aléatoire (UUID) :
           </p>
           <ul className={styles.list}>
             <li><strong>Données de l'étude :</strong> réponses aux questions et données expérimentales (temps de réaction, essais, résultats de tâches)</li>
@@ -153,7 +153,7 @@ export default function TermsPage() {
             <li><strong>Type d'appareil :</strong> ordinateur, mobile ou tablette, déduit du navigateur — le texte complet d'identification du navigateur n'est pas conservé. Exporté uniquement si le·la chercheur·euse le demande</li>
           </ul>
           <p className={styles.p}>
-            Ces données sont anonymes du point de vue de MindCraft. L'anonymat du jeu de données final dépend en revanche de la conception de l'étude par le·la chercheur·euse, responsable de traitement (voir 5.2) : recours à une plateforme de recrutement (par exemple Prolific, dont l'identifiant remplace alors l'UUID), questions permettant d'identifier une personne, contenu des réponses libres.
+            Ces données sont anonymes du point de vue de MindCraft research. L'anonymat du jeu de données final dépend en revanche de la conception de l'étude par le·la chercheur·euse, responsable de traitement (voir 5.2) : recours à une plateforme de recrutement (par exemple Prolific, dont l'identifiant remplace alors l'UUID), questions permettant d'identifier une personne, contenu des réponses libres.
           </p>
 
           <h3 className={styles.subsectionTitle}>5.5 Droits des utilisateur·rice·s (articles 15 à 22)</h3>
@@ -182,7 +182,7 @@ export default function TermsPage() {
 
           <h3 className={styles.subsectionTitle}>5.7 Sous-traitants</h3>
           <p className={styles.p}>
-            MindCraft utilise les sous-traitants suivants pour le fonctionnement de la plateforme :
+            MindCraft research utilise les sous-traitants suivants pour le fonctionnement de la plateforme :
           </p>
           <ul className={styles.list}>
             <li><strong>Scaleway</strong> (scaleway.com) — hébergement de la plateforme et de la base de données, en France (région Paris)</li>
@@ -202,7 +202,7 @@ export default function TermsPage() {
 
           <h3 className={styles.subsectionTitle}>5.9 Notification de violation (articles 33-34)</h3>
           <p className={styles.p}>
-            En cas de violation de données à caractère personnel, les utilisateur·rice·s concerné·e·s sont prévenu·e·s dans les meilleurs délais après que MindCraft en a pris connaissance, par e-mail à l'adresse enregistrée sur le compte, avec les éléments nécessaires à leur propre notification à la CNIL.
+            En cas de violation de données à caractère personnel, les utilisateur·rice·s concerné·e·s sont prévenu·e·s dans les meilleurs délais après que MindCraft research en a pris connaissance, par e-mail à l'adresse enregistrée sur le compte, avec les éléments nécessaires à leur propre notification à la CNIL.
           </p>
 
           <h3 className={styles.subsectionTitle}>5.10 Contact — Protection des données</h3>
@@ -215,10 +215,10 @@ export default function TermsPage() {
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>6. Propriété intellectuelle</h2>
           <p className={styles.p}>
-            Les études, blocs, questions et données de recherche créés par les utilisateur·rice·s leur appartiennent intégralement. MindCraft ne revendique aucun droit sur les contenus scientifiques produits via la plateforme.
+            Les études, blocs, questions et données de recherche créés par les utilisateur·rice·s leur appartiennent intégralement. MindCraft research ne revendique aucun droit sur les contenus scientifiques produits via la plateforme.
           </p>
           <p className={styles.p}>
-            MindCraft est un <strong>logiciel open source</strong>. Le code source est librement accessible, consultable et contribuable sur{' '}
+            MindCraft research est un <strong>logiciel open source</strong>. Le code source est librement accessible, consultable et contribuable sur{' '}
             <a href="https://github.com/mindcraft-research/mindcraft" target="_blank" rel="noopener noreferrer" className={styles.link}>GitHub</a>.
             Toute réutilisation doit respecter la licence associée au projet.
           </p>
@@ -234,7 +234,7 @@ export default function TermsPage() {
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>8. Modifications des conditions</h2>
           <p className={styles.p}>
-            Ces conditions peuvent être mises à jour. En cas de modification substantielle, les utilisateur·rice·s en sont informé·e·s dans les « Nouveautés » de MindCraft, avec un préavis raisonnable. La poursuite de l'utilisation de la plateforme après cette annonce vaut acceptation des nouvelles conditions.
+            Ces conditions peuvent être mises à jour. En cas de modification substantielle, les utilisateur·rice·s en sont informé·e·s dans les « Nouveautés » de MindCraft research, avec un préavis raisonnable. La poursuite de l'utilisation de la plateforme après cette annonce vaut acceptation des nouvelles conditions.
           </p>
         </section>
 

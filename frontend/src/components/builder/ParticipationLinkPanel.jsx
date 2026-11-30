@@ -190,7 +190,7 @@ export default function ParticipationLinkPanel({ study, onStatusChange }) {
                 </div>
                 <div className={styles.linkNote}>
                   Montre l'étude, <strong>même en brouillon</strong>, sans enregistrer de réponses.
-                  À envoyer à des collègues, même sans compte MindCraft. Toute personne qui a
+                  À envoyer à des collègues, même sans compte MindCraft research. Toute personne qui a
                   ce lien peut voir l'étude : en cas de doute,{' '}
                   <button type="button" className={styles.inlineLinkBtn} onClick={handleNouveauLienApercu}>
                     créez un nouveau lien

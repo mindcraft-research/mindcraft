@@ -94,7 +94,7 @@ export default function LoginPage() {
           <span className={styles.leftLogoMark}>
             <FlaskLogo size={16} />
           </span>
-          <span className={styles.leftLogoText}>MindCraft</span>
+          <span className={styles.leftLogoText}>MindCraft<span className="mc-research">research</span></span>
         </Link>
 
         <div className={styles.leftContent}>
@@ -120,7 +120,7 @@ export default function LoginPage() {
         </div>
 
         <p className={styles.leftFooter}>
-          © 2026 MindCraft ·{' '}
+          © 2026 MindCraft research ·{' '}
           <a
             href="https://github.com/mindcraft-research/mindcraft/blob/main/LICENSE"
             target="_blank"

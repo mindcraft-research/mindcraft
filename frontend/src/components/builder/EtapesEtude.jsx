@@ -53,7 +53,7 @@ function etapes(study) {
   } else {
     conception = {
       etat: 'fait', texte: `Version enregistrée le ${date(gel.createdAt)}`, onglet: 'notebook',
-      aide: 'MindCraft a gardé une copie de l’étude telle que vue par le premier participant. Elle est téléchargeable depuis le cahier de labo.',
+      aide: 'MindCraft research a gardé une copie de l’étude telle que vue par le premier participant. Elle est téléchargeable depuis le cahier de labo.',
     }
   }
 

@@ -100,7 +100,7 @@ function lireFichierImport(buffer) {
   try {
     return { dump: JSON.parse(texte), zip, source: 'MindCraft', avertissements: [] }
   } catch {
-    throw new Error('Le fichier n\'est ni une structure MindCraft (JSON), ni un questionnaire LimeSurvey (.lss) ou Qualtrics (.qsf).')
+    throw new Error('Le fichier n\'est ni une structure MindCraft research (JSON), ni un questionnaire LimeSurvey (.lss) ou Qualtrics (.qsf).')
   }
 }
 
@@ -133,12 +133,12 @@ function preparerImport(dump, {
   const erreurs = []
   const avertissements = []
   const m0 = dump?.mindcraft
-  if (!estObjet(m0)) return { erreurs: ['Ce fichier n\'est pas une structure d\'étude MindCraft (objet « mindcraft » absent).'], avertissements, resume: null, donnees: null }
+  if (!estObjet(m0)) return { erreurs: ['Ce fichier n\'est pas une structure d\'étude MindCraft research (objet « mindcraft » absent).'], avertissements, resume: null, donnees: null }
   if (m0.export?.format != null && m0.export.format !== 'mindcraft.study.structure') erreurs.push(`Format « ${String(m0.export.format).slice(0, 60)} » inconnu.`)
   const version = String(m0.export?.schemaVersion ?? '1.0')
   const [majeure, mineure] = version.split('.').map((x) => parseInt(x, 10))
   if (!(majeure >= 1)) erreurs.push(`Version du format « ${version.slice(0, 20)} » illisible.`)
-  else if (majeure > 1) erreurs.push(`Format ${version.slice(0, 20)} trop récent pour cette version de MindCraft.`)
+  else if (majeure > 1) erreurs.push(`Format ${version.slice(0, 20)} trop récent pour cette version de MindCraft research.`)
   else if (mineure > 1) avertissements.push(`Fichier au format ${version}, plus récent que celui de cette instance (1.1) : certains réglages peuvent être ignorés.`)
   if (!Array.isArray(m0.blocks)) erreurs.push('Liste des blocs (« blocks ») absente.')
   else if (m0.blocks.length > LIMITES.blocs) erreurs.push(`Trop de blocs (${m0.blocks.length}, maximum ${LIMITES.blocs}).`)

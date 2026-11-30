@@ -304,7 +304,7 @@ async function studyRoutes(fastify) {
     const discipline = profil.discipline === 'autre' ? (profil.disciplineOther || '') : (DISCIPLINES[profil.discipline] || '')
 
     const recrutement = [
-      'Passation en ligne sur MindCraft',
+      'Passation en ligne sur MindCraft research',
       prolific ? `recrutement via Prolific (${prolific} participant${prolific > 1 ? 's' : ''}${prolific < sessions.length ? `, les autres par lien direct` : ''})` : null,
       nomsLangues.length > 1 ? `en ${nomsLangues.slice(0, -1).join(', ')} et en ${nomsLangues[nomsLangues.length - 1]}` : `en ${nomsLangues[0]}`,
     ].filter(Boolean).join(', ') + '.'
@@ -326,7 +326,7 @@ async function studyRoutes(fastify) {
         // Ce que MindCraft enregistre réellement (cf. pages/run/[studyId].jsx) :
         // un identifiant de participant (aléatoire, ou l'identifiant Prolific)
         // et le type d'appareil ; ni nom, ni e-mail, ni adresse IP.
-        anonymisation: 'MindCraft n’enregistre ni le nom, ni l’adresse e-mail, ni l’adresse IP des participants : seulement un identifiant de participant (tiré au hasard, ou l’identifiant Prolific pour les participants recrutés sur Prolific) et le type d’appareil.'
+        anonymisation: 'MindCraft research n’enregistre ni le nom, ni l’adresse e-mail, ni l’adresse IP des participants : seulement un identifiant de participant (tiré au hasard, ou l’identifiant Prolific pour les participants recrutés sur Prolific) et le type d’appareil.'
           + (metaInfos ? ' La question « Méta-infos » de l’étude enregistre aussi le navigateur, le système d’exploitation et la résolution de l’écran.' : ''),
       },
     })

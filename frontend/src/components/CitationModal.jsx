@@ -78,7 +78,7 @@ export default function CitationModal({ open, onClose, version }) {
       >
         <div className={styles.header}>
           <h2 id="citation-modal-title" className={styles.title}>
-            Citer MindCraft
+            Citer MindCraft research
           </h2>
           <button
             type="button"
@@ -91,9 +91,9 @@ export default function CitationModal({ open, onClose, version }) {
         </div>
 
         <p className={styles.intro}>
-          Citez la version de MindCraft utilisée pendant la collecte de votre étude.
+          Citez la version de MindCraft research utilisée pendant la collecte de votre étude.
         </p>
-        <div className={styles.versions} role="radiogroup" aria-label="Version de MindCraft">
+        <div className={styles.versions} role="radiogroup" aria-label="Version de MindCraft research">
           {VERSIONS.map((v, i) => {
             const suivante = VERSIONS[i - 1]
             const periode = suivante

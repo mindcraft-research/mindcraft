@@ -30,7 +30,7 @@ const SOMMAIRE = [
   { groupe: "Après la collecte", sections: [
     { num: 15, title: "Export des données" },
     { num: 16, title: "Open Science" },
-    { num: 17, title: "Citer MindCraft" },
+    { num: 17, title: "Citer MindCraft research" },
   ] },
   { groupe: "Annexes", sections: [
     { num: 18, title: "Collaboration" },
@@ -249,7 +249,7 @@ export default function DocsPage() {
     <StaticLayout title="Documentation">
       <style dangerouslySetInnerHTML={{ __html: ESPACEMENT + masquage }} />
       <div id="docs-haut" className={styles.pageHeader}>
-        <h1 className={styles.pageTitle}>Documentation MindCraft</h1>
+        <h1 className={styles.pageTitle}>Documentation MindCraft research</h1>
         <p className={styles.pageLead}>
           Guide complet de la plateforme, dans l'ordre d'une recherche : préenregistrement, conception, collecte, puis export et science ouverte.
         </p>
@@ -279,7 +279,7 @@ export default function DocsPage() {
               <circle cx="6.8" cy="12" r="0.55" fill="currentColor" fillOpacity="0.55"/>
             </svg>
           </div>
-          <h1 className={styles.coverTitle}>MindCraft</h1>
+          <h1 className={styles.coverTitle}>MindCraft research</h1>
           <p className={styles.coverSubtitle}>Guide utilisateur</p>
           <div className={styles.coverDivider} />
           <p className={styles.coverDate}>Version téléchargée le {todayLong}</p>
@@ -320,7 +320,7 @@ export default function DocsPage() {
             1. Démarrage rapide
           </h2>
 
-          <EnBref>Vous créez un compte, puis un projet (un dossier), puis une étude dans ce projet. Vous construisez l'étude, vous la testez, vous l'ouvrez aux participants, puis vous récupérez les données. Si vous découvrez MindCraft, suivez la section <a href="#premiere-etude" className={styles.link}>1.7</a>.</EnBref>
+          <EnBref>Vous créez un compte, puis un projet (un dossier), puis une étude dans ce projet. Vous construisez l'étude, vous la testez, vous l'ouvrez aux participants, puis vous récupérez les données. Si vous découvrez MindCraft research, suivez la section <a href="#premiere-etude" className={styles.link}>1.7</a>.</EnBref>
 
           <div className={styles.subsection}>
             <h3 className={styles.subsectionTitle}>1.1 Créer un compte</h3>
@@ -370,7 +370,7 @@ export default function DocsPage() {
                 <div className={styles.stepNum}>3</div>
                 <div className={styles.stepBody}>
                   <p className={styles.stepTitle}>Créer une étude</p>
-                  <p className={styles.stepDesc}>Cliquez sur "Nouvelle étude". Nommez-la. L'éditeur de blocs s'ouvre automatiquement. Pour partir d'une étude existante (MindCraft) ou d'un questionnaire LimeSurvey ou Qualtrics, cliquez plutôt sur « Importer une étude » (voir <a href="#importer-une-etude" className={styles.link}>1.3</a>).</p>
+                  <p className={styles.stepDesc}>Cliquez sur "Nouvelle étude". Nommez-la. L'éditeur de blocs s'ouvre automatiquement. Pour partir d'une étude existante (MindCraft research) ou d'un questionnaire LimeSurvey ou Qualtrics, cliquez plutôt sur « Importer une étude » (voir <a href="#importer-une-etude" className={styles.link}>1.3</a>).</p>
                 </div>
               </div>
             </div>
@@ -379,10 +379,10 @@ export default function DocsPage() {
           <div className={styles.subsection} id="importer-une-etude">
             <h3 className={styles.subsectionTitle}>1.3 Importer une étude</h3>
             <p className={styles.p}>
-              Dans un projet, le bouton <strong>« Importer une étude »</strong> crée une étude à partir d'un fichier existant plutôt que de partir de zéro : un fichier <code>.json</code> ou <code>.zip</code> exporté de MindCraft (cette plateforme ou une autre instance), ou un questionnaire LimeSurvey (voir 1.4) ou Qualtrics (voir 1.5). Il faut être propriétaire ou éditeur du projet.
+              Dans un projet, le bouton <strong>« Importer une étude »</strong> crée une étude à partir d'un fichier existant plutôt que de partir de zéro : un fichier <code>.json</code> ou <code>.zip</code> exporté de MindCraft research (cette plateforme ou une autre instance), ou un questionnaire LimeSurvey (voir 1.4) ou Qualtrics (voir 1.5). Il faut être propriétaire ou éditeur du projet.
             </p>
             <ol className={styles.list}>
-              <li><strong>Choisir le fichier.</strong> MindCraft le vérifie sans rien créer et affiche un aperçu : nombre de blocs et de questions, plan expérimental, traductions, fichiers repris.</li>
+              <li><strong>Choisir le fichier.</strong> MindCraft research le vérifie sans rien créer et affiche un aperçu : nombre de blocs et de questions, plan expérimental, traductions, fichiers repris.</li>
               <li><strong>Lire les avertissements.</strong> Ce qui ne peut pas être repris est listé : type de question inconnu, fichiers ou médias absents (importez le .zip pour les reprendre), liens internes sans cible.</li>
               <li><strong>Importer.</strong> L'étude est créée en <strong>brouillon</strong>, d'un seul coup : en cas d'erreur, rien n'est créé.</li>
             </ol>
@@ -394,7 +394,7 @@ export default function DocsPage() {
           <div className={styles.subsection} id="importer-limesurvey">
             <h3 className={styles.subsectionTitle}>1.4 Importer un questionnaire LimeSurvey</h3>
             <p className={styles.p}>
-              Votre questionnaire est sur <strong>LimeSurvey</strong> ? Dans LimeSurvey, exportez-le (menu Exporter → « Structure de l'enquête (.lss) »), puis choisissez ce fichier dans « Importer une étude ». MindCraft le transforme en étude, que vous pouvez ensuite modifier comme n'importe quelle autre.
+              Votre questionnaire est sur <strong>LimeSurvey</strong> ? Dans LimeSurvey, exportez-le (menu Exporter → « Structure de l'enquête (.lss) »), puis choisissez ce fichier dans « Importer une étude ». MindCraft research le transforme en étude, que vous pouvez ensuite modifier comme n'importe quelle autre.
             </p>
             <p className={styles.p}><strong>Ce qui est repris :</strong></p>
             <ul className={styles.list}>
@@ -405,7 +405,7 @@ export default function DocsPage() {
               <li>les images, si vous les joignez (voir ci-dessous).</li>
             </ul>
             <p className={styles.p}>
-              <strong>Reprendre vos images.</strong> Les images d'un questionnaire LimeSurvey sont stockées sur le serveur LimeSurvey : le fichier <code>.lss</code> ne fait que les appeler. Pour les reprendre, exportez aussi les ressources du questionnaire (dans LimeSurvey : Paramètres de l'enquête → Ressources → exporter en ZIP ; l'intitulé peut varier selon la version), ajoutez votre fichier <code>.lss</code> dans ce zip, puis importez le zip. Chaque image d'un texte devient une question « Image », à sa place dans le texte ; une réponse sous forme d'image devient un choix avec image ; et si vous réaffichez plus loin l'image choisie (<code>{'{voiture.shown}'}</code>), MindCraft affiche à cet endroit l'image du choix fait. Les images introuvables sont listées dans l'aperçu.
+              <strong>Reprendre vos images.</strong> Les images d'un questionnaire LimeSurvey sont stockées sur le serveur LimeSurvey : le fichier <code>.lss</code> ne fait que les appeler. Pour les reprendre, exportez aussi les ressources du questionnaire (dans LimeSurvey : Paramètres de l'enquête → Ressources → exporter en ZIP ; l'intitulé peut varier selon la version), ajoutez votre fichier <code>.lss</code> dans ce zip, puis importez le zip. Chaque image d'un texte devient une question « Image », à sa place dans le texte ; une réponse sous forme d'image devient un choix avec image ; et si vous réaffichez plus loin l'image choisie (<code>{'{voiture.shown}'}</code>), MindCraft research affiche à cet endroit l'image du choix fait. Les images introuvables sont listées dans l'aperçu.
             </p>
             <div className={styles.infoBox}>
               <strong>À vérifier après l'import :</strong> certains éléments n'ont pas d'équivalent dans MindCraft (calculs, conditions compliquées, tableaux de nombres…). La fenêtre d'import les liste avant que vous validiez : il faudra les refaire à la main. Dans les <strong>tableaux</strong>, MindCraft note le numéro de la colonne choisie (1, 2, 3…) au lieu du code LimeSurvey. Les réponses de vos participant·e·s LimeSurvey ne sont jamais importées.
@@ -415,7 +415,7 @@ export default function DocsPage() {
           <div className={styles.subsection} id="importer-qualtrics">
             <h3 className={styles.subsectionTitle}>1.5 Importer un questionnaire Qualtrics</h3>
             <p className={styles.p}>
-              Votre questionnaire est sur <strong>Qualtrics</strong> ? Dans Qualtrics, exportez-le (menu Outils → Importer/Exporter → « Exporter le questionnaire », fichier <code>.qsf</code>), puis choisissez ce fichier dans « Importer une étude ». MindCraft le transforme en étude, que vous pouvez ensuite modifier comme n'importe quelle autre.
+              Votre questionnaire est sur <strong>Qualtrics</strong> ? Dans Qualtrics, exportez-le (menu Outils → Importer/Exporter → « Exporter le questionnaire », fichier <code>.qsf</code>), puis choisissez ce fichier dans « Importer une étude ». MindCraft research le transforme en étude, que vous pouvez ensuite modifier comme n'importe quelle autre.
             </p>
             <p className={styles.p}><strong>Ce qui est repris :</strong></p>
             <ul className={styles.list}>
@@ -433,7 +433,7 @@ export default function DocsPage() {
 
           <h3 className={styles.subsectionTitle}>1.6 Les étapes d'une étude</h3>
           <p className={styles.p}>
-            MindCraft suit le cycle d'une recherche, et cette documentation aussi : préenregistrement, conception, collecte, puis science ouverte. Dans la colonne de gauche d'une étude, sous la navigation, « Avancement de l'étude » montre où en est chacune de ces quatre étapes. Un clic sur une étape ouvre l'onglet concerné. Elle informe seulement : elle ne bloque rien.
+            MindCraft research suit le cycle d'une recherche, et cette documentation aussi : préenregistrement, conception, collecte, puis science ouverte. Dans la colonne de gauche d'une étude, sous la navigation, « Avancement de l'étude » montre où en est chacune de ces quatre étapes. Un clic sur une étape ouvre l'onglet concerné. Elle informe seulement : elle ne bloque rien.
           </p>
           <table className={styles.table}>
             <thead>
@@ -531,18 +531,18 @@ export default function DocsPage() {
             L'onglet <strong>« Préenregistrement »</strong>, le premier de chaque étude, sert à décrire vos hypothèses, votre plan et vos analyses <strong>avant la collecte</strong>, puis à les verrouiller. Le modèle utilisé est adapté de celui d'OSF (<em>OSF Preregistration</em>) : 25 questions en 6 parties (informations sur l'étude, plan, échantillonnage, variables, analyses, autre). Chaque question est affichée en français, avec l'intitulé anglais d'origine.
           </p>
           <p className={styles.p} style={{ fontSize: 13, color: 'var(--gray-500)' }}>
-            Source du modèle : Bowman, S. D., DeHaven, A. C., Errington, T. M., Hardwicke, T. E., Mellor, D. T., Nosek, B. A., &amp; Soderberg, C. K. (2020). <em>OSF Prereg Template</em>. MetaArXiv. <a href="https://doi.org/10.31219/osf.io/epgjd" target="_blank" rel="noopener noreferrer">doi.org/10.31219/osf.io/epgjd</a> — licence CC0 (domaine public). Les libellés et aides en français sont propres à MindCraft. MindCraft n'est pas affilié au Center for Open Science : les préenregistrements sont datés et conservés par MindCraft, pas par OSF.
+            Source du modèle : Bowman, S. D., DeHaven, A. C., Errington, T. M., Hardwicke, T. E., Mellor, D. T., Nosek, B. A., &amp; Soderberg, C. K. (2020). <em>OSF Prereg Template</em>. MetaArXiv. <a href="https://doi.org/10.31219/osf.io/epgjd" target="_blank" rel="noopener noreferrer">doi.org/10.31219/osf.io/epgjd</a> — licence CC0 (domaine public). Les libellés et aides en français sont propres à MindCraft research. MindCraft research n'est pas affilié au Center for Open Science : les préenregistrements sont datés et conservés par MindCraft research, pas par OSF.
           </p>
 
           <p className={styles.p}>
-            <strong>Où se fait le préenregistrement ?</strong> En haut de l'onglet, choisissez <em>Sur MindCraft</em> (par défaut), <em>Fait ailleurs</em> (AsPredicted, OSF… : indiquez le lien : il est repris dans l'onglet Open Science et dans le codebook) ou <em>Pas de préenregistrement</em> (étude pilote, exploratoire…). Dans les deux derniers cas, le formulaire est masqué, la colonne d'avancement l'indique et MindCraft ne signale plus l'absence de préenregistrement au passage « En collecte ». Le choix se modifie à tout moment tant que rien n'est verrouillé ; un brouillon commencé est conservé.
+            <strong>Où se fait le préenregistrement ?</strong> En haut de l'onglet, choisissez <em>Sur MindCraft research</em> (par défaut), <em>Fait ailleurs</em> (AsPredicted, OSF… : indiquez le lien : il est repris dans l'onglet Open Science et dans le codebook) ou <em>Pas de préenregistrement</em> (étude pilote, exploratoire…). Dans les deux derniers cas, le formulaire est masqué, la colonne d'avancement l'indique et MindCraft research ne signale plus l'absence de préenregistrement au passage « En collecte ». Le choix se modifie à tout moment tant que rien n'est verrouillé ; un brouillon commencé est conservé.
           </p>
 
           <h3 className={styles.subsectionTitle}>Rédiger</h3>
           <ul style={{ margin: '6px 0 12px 0', paddingLeft: 18, fontSize: 14, lineHeight: 1.8 }}>
             <li><strong>Brouillon enregistré automatiquement</strong>, ou tout de suite avec le bouton <em>« Enregistrer le brouillon »</em> en bas de la page ; modifiable à volonté tant qu'il n'est pas verrouillé.</li>
             <li><strong>Langue :</strong> français ou anglais. Elle fixe les titres du PDF et la langue des textes pré-remplis ; rédigez vos réponses dans cette langue.</li>
-            <li><strong>Pré-remplir depuis la conception :</strong> MindCraft propose un texte pour les questions qu'il peut déduire de l'étude (titre, plan expérimental, randomisation, taille d'échantillon, règle d'arrêt, variables manipulées et mesurées avec leurs codes). Ce ne sont que des propositions : relisez-les et complétez-les. Sous chaque question concernée, le bouton <em>« Proposition MindCraft »</em> affiche la proposition, que vous pouvez utiliser ou ignorer.</li>
+            <li><strong>Pré-remplir depuis la conception :</strong> MindCraft research propose un texte pour les questions qu'il peut déduire de l'étude (titre, plan expérimental, randomisation, taille d'échantillon, règle d'arrêt, variables manipulées et mesurées avec leurs codes). Ce ne sont que des propositions : relisez-les et complétez-les. Sous chaque question concernée, le bouton <em>« Proposition MindCraft research »</em> affiche la proposition, que vous pouvez utiliser ou ignorer.</li>
             <li><strong>Obligatoires</strong> pour verrouiller : le titre et les hypothèses. Les autres questions vides sont signalées au moment du verrouillage.</li>
           </ul>
 
@@ -551,11 +551,11 @@ export default function DocsPage() {
             Seul le <strong>propriétaire</strong> de l'étude peut verrouiller, de préférence avant le premier participant. Le verrouillage est <strong>définitif</strong> :
           </p>
           <ul style={{ margin: '6px 0 12px 0', paddingLeft: 18, fontSize: 14, lineHeight: 1.8 }}>
-            <li>MindCraft enregistre la <strong>date et l'heure du serveur</strong> et calcule une <strong>empreinte</strong> du texte (SHA-256) : toute modification du texte changerait l'empreinte ;</li>
+            <li>MindCraft research enregistre la <strong>date et l'heure du serveur</strong> et calcule une <strong>empreinte</strong> du texte (SHA-256) : toute modification du texte changerait l'empreinte ;</li>
             <li>le texte ne peut <strong>plus jamais être modifié</strong> ; une entrée automatique est ajoutée au cahier de labo ;</li>
             <li>si des participants avaient déjà commencé l'étude, c'est indiqué dans le cahier de labo ;</li>
             <li>le texte verrouillé est replié dans l'onglet (bouton <em>« Afficher le texte »</em>) : les liens, les écarts et les amendements restent visibles ; son lien figure dans l'onglet Open Science et dans le codebook ;</li>
-            <li><strong>sur demande</strong> (case <em>« Envoyer le PDF par e-mail »</em>, décochée par défaut, dans la fenêtre de verrouillage), le PDF est envoyé au propriétaire de l'étude et aux auteurs dont l'e-mail est indiqué, en un seul message, les auteurs étant en copie cachée : aucun ne voit l'adresse des autres. Les auteurs n'ont pas besoin de compte MindCraft et ne reçoivent aucun autre message. Le résultat de l'envoi s'affiche dans l'onglet ; en cas d'échec, téléchargez le PDF et transmettez-le vous-même.</li>
+            <li><strong>sur demande</strong> (case <em>« Envoyer le PDF par e-mail »</em>, décochée par défaut, dans la fenêtre de verrouillage), le PDF est envoyé au propriétaire de l'étude et aux auteurs dont l'e-mail est indiqué, en un seul message, les auteurs étant en copie cachée : aucun ne voit l'adresse des autres. Les auteurs n'ont pas besoin de compte MindCraft research et ne reçoivent aucun autre message. Le résultat de l'envoi s'affiche dans l'onglet ; en cas d'échec, téléchargez le PDF et transmettez-le vous-même.</li>
           </ul>
 
           <h3 className={styles.subsectionTitle}>Partager</h3>
@@ -571,10 +571,10 @@ export default function DocsPage() {
             </tbody>
           </table>
           <p className={styles.p}>
-            Les liens s'ouvrent sans compte MindCraft. Ils ne s'appliquent qu'à un préenregistrement verrouillé : un brouillon n'est jamais visible hors de l'étude. Pensez à ne pas citer de nom d'auteur dans le texte lui-même si vous utilisez le lien anonyme.
+            Les liens s'ouvrent sans compte MindCraft research. Ils ne s'appliquent qu'à un préenregistrement verrouillé : un brouillon n'est jamais visible hors de l'étude. Pensez à ne pas citer de nom d'auteur dans le texte lui-même si vous utilisez le lien anonyme.
           </p>
           <div className={styles.infoBox}>
-            <strong>Un lien, pas un DOI.</strong> Le modèle se base sur celui d'OSF, mais MindCraft fonctionne comme AsPredicted : il ne crée pas de DOI. Le préenregistrement est identifié par son <strong>lien</strong>, sa <strong>date de verrouillage</strong> et son <strong>empreinte</strong>, comme un préenregistrement AsPredicted, largement utilisé en psychologie. Le lien reste valide tant que MindCraft existe, <strong>même si l'étude, le projet ou le compte de l'auteur est supprimé</strong> (voir « Conservation » ci-dessous). Si une revue exige un DOI, ou pour un archivage à long terme, déposez aussi le PDF dans un entrepôt de données sécurisé qui attribue un DOI (par exemple Recherche Data Gouv), avec le matériel, les données et les scripts de l'étude : l'empreinte imprimée dans le PDF permet de vérifier qu'il s'agit du même texte.
+            <strong>Un lien, pas un DOI.</strong> Le modèle se base sur celui d'OSF, mais MindCraft research fonctionne comme AsPredicted : il ne crée pas de DOI. Le préenregistrement est identifié par son <strong>lien</strong>, sa <strong>date de verrouillage</strong> et son <strong>empreinte</strong>, comme un préenregistrement AsPredicted, largement utilisé en psychologie. Le lien reste valide tant que MindCraft research existe, <strong>même si l'étude, le projet ou le compte de l'auteur est supprimé</strong> (voir « Conservation » ci-dessous). Si une revue exige un DOI, ou pour un archivage à long terme, déposez aussi le PDF dans un entrepôt de données sécurisé qui attribue un DOI (par exemple Recherche Data Gouv), avec le matériel, les données et les scripts de l'étude : l'empreinte imprimée dans le PDF permet de vérifier qu'il s'agit du même texte.
           </div>
 
           <h3 className={styles.subsectionTitle}>Amendements</h3>
@@ -588,7 +588,7 @@ export default function DocsPage() {
           </p>
           <table className={styles.table}>
             <thead>
-              <tr><th>Écart repéré par MindCraft</th><th>Catégorie proposée</th></tr>
+              <tr><th>Écart repéré par MindCraft research</th><th>Catégorie proposée</th></tr>
             </thead>
             <tbody>
               <tr><td>Des participants avaient commencé l'étude avant le verrouillage</td><td>Majeur</td></tr>
@@ -606,7 +606,7 @@ export default function DocsPage() {
             <li><strong>Catégories :</strong> majeur, mineur, précision, ou <em>sans objet</em> (par exemple un changement de matériel déjà couvert par un autre écart ; la raison est alors obligatoire). Vous pouvez toujours changer la catégorie proposée.</li>
             <li><strong>Moment :</strong> proposé d'après les dates : avant ou après le verrouillage, avant le premier participant, pendant ou après la collecte, et surtout <strong>avant ou après un premier accès aux données</strong>, c'est-à-dire le premier export des données après le verrouillage. Un écart décidé avant d'avoir vu les données est peu suspect ; après, il doit être justifié. Le moment reste modifiable.</li>
             <li><strong>Raison et impact :</strong> à écrire par les auteurs. L'impact dit ce que l'écart change pour l'interprétation des résultats.</li>
-            <li><strong>Ce que MindCraft ne voit pas</strong> (analyse différente de celle prévue, hypothèse reformulée, critère d'exclusion modifié) : ajoutez-le avec <em>« Déclarer un écart »</em>.</li>
+            <li><strong>Ce que MindCraft research ne voit pas</strong> (analyse différente de celle prévue, hypothèse reformulée, critère d'exclusion modifié) : ajoutez-le avec <em>« Déclarer un écart »</em>.</li>
             <li><strong>Export :</strong> <em>ODT</em> (document texte ouvert, qui s'ouvre aussi dans Word et Google Docs), à joindre à l'article ou au dépôt des données, ou <em>CSV</em>. La langue du tableau est celle du préenregistrement.</li>
           </ul>
           <p className={styles.p}>
@@ -622,7 +622,7 @@ export default function DocsPage() {
           </p>
 
           <div className={styles.infoBox}>
-            <strong>Collecte sans préenregistrement.</strong> Elle reste possible : au passage « En collecte », MindCraft signale simplement qu'aucun préenregistrement n'est verrouillé. Les études déjà en collecte ne sont pas modifiées.
+            <strong>Collecte sans préenregistrement.</strong> Elle reste possible : au passage « En collecte », MindCraft research signale simplement qu'aucun préenregistrement n'est verrouillé. Les études déjà en collecte ne sont pas modifiées.
           </div>
         </section>
 
@@ -663,7 +663,7 @@ export default function DocsPage() {
             <ul style={{ marginTop: 6, marginBottom: 0 }}>
               <li><strong>Ce que vous cochez ou choisissez</strong> (un interrupteur, une liste déroulante, le nom d'un bloc, les réglages de l'onglet Design) s'enregistre <strong>automatiquement</strong>. Une mention « enregistré automatiquement » le rappelle.</li>
               <li><strong>Ce que vous écrivez dans un formulaire</strong> (une question, un message d'accueil, une tâche, une règle de logique, la mise en forme, les traductions, les mesures physio, l'Open Science) s'enregistre avec le bouton <strong>« Enregistrer »</strong>.</li>
-              <li>Tant que vous n'avez pas enregistré, la mention <em>« ● Modifications non enregistrées »</em> s'affiche près du bouton. Si vous changez d'onglet ou de bloc, ou si vous fermez la page, MindCraft vous demande d'abord confirmation.</li>
+              <li>Tant que vous n'avez pas enregistré, la mention <em>« ● Modifications non enregistrées »</em> s'affiche près du bouton. Si vous changez d'onglet ou de bloc, ou si vous fermez la page, MindCraft research vous demande d'abord confirmation.</li>
               <li>Le préenregistrement fait exception : son brouillon s'enregistre automatiquement pendant que vous écrivez (voir la <a href="#section-2" className={styles.link}>section 2</a>).</li>
             </ul>
           </div>
@@ -773,7 +773,7 @@ export default function DocsPage() {
           <div className={styles.infoBox}>
             <strong>Vidéo : largeur et contrôles.</strong> <em>« Largeur max (px) »</em> fixe la largeur de la vidéo, YouTube compris ; sans valeur, la vidéo garde sa taille habituelle. Les contrôles de lecture (lecture, pause, avance) sont affichés par défaut. Pour les masquer, désactivez <em>« Afficher les contrôles »</em> et activez <em>« Lecture automatique »</em> : sans lecture automatique, le participant ne pourrait pas lancer la vidéo, les contrôles restent donc visibles. Si le navigateur bloque la lecture automatique, les contrôles réapparaissent. Les mêmes réglages existent pour l'audio.
             <br /><br />
-            <strong>Attention, vidéos YouTube :</strong> en lecture automatique, elles démarrent <strong>sans le son</strong>. Ce sont les navigateurs qui l'imposent, MindCraft ne peut pas l'éviter. Si le son compte pour votre étude, laissez les contrôles affichés pour que le participant le remette, ou déposez la vidéo comme fichier (MP4, WebM) plutôt que par un lien YouTube.
+            <strong>Attention, vidéos YouTube :</strong> en lecture automatique, elles démarrent <strong>sans le son</strong>. Ce sont les navigateurs qui l'imposent, MindCraft research ne peut pas l'éviter. Si le son compte pour votre étude, laissez les contrôles affichés pour que le participant le remette, ou déposez la vidéo comme fichier (MP4, WebM) plutôt que par un lien YouTube.
           </div>
 
           <div className={styles.infoBox}>
@@ -1353,7 +1353,7 @@ export default function DocsPage() {
               <div className={styles.blockCard}>
                 <span className={styles.blockCardBadge} style={{background:'var(--gray-100)',color:'var(--gray-600)'}}>RANDOM_CODE</span>
                 <p className={styles.blockCardTitle}>Code aléatoire</p>
-                <p className={styles.blockCardDesc}>Génère un code par participant selon un format que vous choisissez ({'«'} <code>#</code> {'»'} = chiffre aléatoire, ex&nbsp;: <code>F##Y####</code> → <code>F42Y1387</code>). Affiché avec un bouton copier et enregistré dans les données. <strong>Unicité garantie</strong>&nbsp;: le code est tiré par le serveur, qui vérifie qu{'’'}aucun autre participant de l{'’'}étude ne l{'’'}a reçu (même en cas d{'’'}arrivées simultanées)&nbsp;; une page rechargée garde le même code. Chaque «&nbsp;#&nbsp;» multiplie par 10 le nombre de codes possibles&nbsp;: prévoyez-en au moins 6. Idéal&nbsp;: code de retrait sans lien avec l{'’'}identité (demandez au participant de le noter&nbsp;: MindCraft n{'’'}envoie pas d{'’'}e-mail aux participants), redirection vers un formulaire séparé, ou tirage au sort vérifiable (le code doit respecter le format ET figurer dans la liste exportée).</p>
+                <p className={styles.blockCardDesc}>Génère un code par participant selon un format que vous choisissez ({'«'} <code>#</code> {'»'} = chiffre aléatoire, ex&nbsp;: <code>F##Y####</code> → <code>F42Y1387</code>). Affiché avec un bouton copier et enregistré dans les données. <strong>Unicité garantie</strong>&nbsp;: le code est tiré par le serveur, qui vérifie qu{'’'}aucun autre participant de l{'’'}étude ne l{'’'}a reçu (même en cas d{'’'}arrivées simultanées)&nbsp;; une page rechargée garde le même code. Chaque «&nbsp;#&nbsp;» multiplie par 10 le nombre de codes possibles&nbsp;: prévoyez-en au moins 6. Idéal&nbsp;: code de retrait sans lien avec l{'’'}identité (demandez au participant de le noter&nbsp;: MindCraft research n{'’'}envoie pas d{'’'}e-mail aux participants), redirection vers un formulaire séparé, ou tirage au sort vérifiable (le code doit respecter le format ET figurer dans la liste exportée).</p>
                 <div style={{marginTop:8, padding:'8px 10px', background:'var(--gray-50)', borderRadius:6, border:'1px solid var(--border)', fontSize:11, color:'var(--text-secondary)', textAlign:'center'}}>
                   <span style={{fontFamily:'monospace', fontWeight:700, letterSpacing:2, color:'var(--text)'}}>F42Y1387</span>
                 </div>
@@ -1407,7 +1407,7 @@ export default function DocsPage() {
           </div>
           <h3 className={styles.subsectionTitle}>4.6 Tâche de représentations sociales (reprise des réponses)</h3>
           <p className={styles.p}>
-            Dans les tâches d{'’'}évocation / associations libres, le·la participant·e écrit d{'’'}abord des mots, puis les classe et les juge — <strong>sans jamais les réécrire</strong> (ce qui fausserait la tâche). MindCraft réaffiche automatiquement ses propres mots. Trois étapes&nbsp;:
+            Dans les tâches d{'’'}évocation / associations libres, le·la participant·e écrit d{'’'}abord des mots, puis les classe et les juge — <strong>sans jamais les réécrire</strong> (ce qui fausserait la tâche). MindCraft research réaffiche automatiquement ses propres mots. Trois étapes&nbsp;:
           </p>
           <ol className={styles.p} style={{ paddingLeft: 20 }}>
             <li>
@@ -1567,7 +1567,7 @@ export default function DocsPage() {
           <div className={styles.subsection}>
             <h3 className={styles.subsectionTitle}>5.3 Exemple — configuration IAT (Implicit Association Test)</h3>
             <p className={styles.p}>
-              Voici comment structurer les 7 blocs classiques d'un IAT dans MindCraft :
+              Voici comment structurer les 7 blocs classiques d'un IAT dans MindCraft research :
             </p>
             <table className={styles.table}>
               <thead>
@@ -1639,19 +1639,19 @@ export default function DocsPage() {
               Si vous avez déjà une tâche développée sur jsPsych, PsychoPy, PsyToolkit, OpenSesame ou en HTML, vous pouvez l'intégrer sans la recréer via l'onglet Tâche externe :
             </p>
             <ul className={styles.list}>
-              <li><strong>Mode iFrame</strong> — La tâche s'affiche dans la page MindCraft. Compatible avec les tâches web hébergées (GitHub Pages, serveur personnel).</li>
-              <li><strong>Mode Redirection</strong> — Le participant est redirigé vers la tâche externe, puis revient automatiquement sur MindCraft pour la suite de l'étude.</li>
+              <li><strong>Mode iFrame</strong> — La tâche s'affiche dans la page MindCraft research. Compatible avec les tâches web hébergées (GitHub Pages, serveur personnel).</li>
+              <li><strong>Mode Redirection</strong> — Le participant est redirigé vers la tâche externe, puis revient automatiquement sur MindCraft research pour la suite de l'étude.</li>
             </ul>
             <p className={styles.p}>
               La détection de fin de tâche peut se faire via un bouton "Continuer", un message JavaScript (<code>postMessage('mindcraft:complete')</code>), ou une durée maximale.
             </p>
             <p className={styles.p}>
-              <strong>Option « Tâche immersive (plein écran) »</strong> — En mode iFrame, la tâche occupe par défaut la page MindCraft sous l'en-tête. Avec cette option, elle occupe <em>tout l'écran</em> : l'en-tête et la barre de progression sont masqués, et la page ne peut plus défiler. À cocher pour toute passation avec eye-tracking ou EEG : un simple coup de molette qui ferait glisser la page déplacerait le stimulus par rapport aux zones d'intérêt. Le participant doit être en plein écran (touche F11). L'option est désactivée par défaut : vos études en cours ne changent pas.
+              <strong>Option « Tâche immersive (plein écran) »</strong> — En mode iFrame, la tâche occupe par défaut la page MindCraft research sous l'en-tête. Avec cette option, elle occupe <em>tout l'écran</em> : l'en-tête et la barre de progression sont masqués, et la page ne peut plus défiler. À cocher pour toute passation avec eye-tracking ou EEG : un simple coup de molette qui ferait glisser la page déplacerait le stimulus par rapport aux zones d'intérêt. Le participant doit être en plein écran (touche F11). L'option est désactivée par défaut : vos études en cours ne changent pas.
             </p>
 
             <p className={styles.p}><strong>Exemple : une tâche jsPsych</strong></p>
             <ol className={styles.list}>
-              <li>Dans votre fichier .html jsPsych, ajoutez les deux lignes <code>on_data_update</code> et <code>on_finish</code> ci-dessous à <code>initJsPsych</code>. MindCraft reçoit ainsi les données après chaque essai, puis le signal de fin.</li>
+              <li>Dans votre fichier .html jsPsych, ajoutez les deux lignes <code>on_data_update</code> et <code>on_finish</code> ci-dessous à <code>initJsPsych</code>. MindCraft research reçoit ainsi les données après chaque essai, puis le signal de fin.</li>
               <li>Dans l'onglet Tâche externe, cliquez sur « Uploader un fichier .html » (ou collez l'adresse de la tâche si elle est hébergée ailleurs).</li>
               <li>Choisissez « Message postMessage depuis la tâche » comme fin de tâche.</li>
             </ol>
@@ -1668,10 +1668,10 @@ export default function DocsPage() {
               </pre>
             </div>
             <p className={styles.p}>
-              Les données de jsPsych (une ligne par essai) se retrouvent dans l'export « Tâches externes ». Hors de MindCraft, ces lignes ne font rien : la tâche marche toujours seule.
+              Les données de jsPsych (une ligne par essai) se retrouvent dans l'export « Tâches externes ». Hors de MindCraft research, ces lignes ne font rien : la tâche marche toujours seule.
             </p>
             <div className={styles.infoBox}>
-              <strong>Un seul fichier.</strong> MindCraft héberge un seul fichier .html par tâche. jsPsych et ses plugins se chargent depuis Internet (balises <code>&lt;script src="https://unpkg.com/…"&gt;</code>), mais les images et les sons de votre tâche doivent être en ligne ou intégrés au fichier. Si votre tâche a beaucoup de fichiers, hébergez-la ailleurs (GitHub Pages, serveur de votre labo) et collez son adresse.
+              <strong>Un seul fichier.</strong> MindCraft research héberge un seul fichier .html par tâche. jsPsych et ses plugins se chargent depuis Internet (balises <code>&lt;script src="https://unpkg.com/…"&gt;</code>), mais les images et les sons de votre tâche doivent être en ligne ou intégrés au fichier. Si votre tâche a beaucoup de fichiers, hébergez-la ailleurs (GitHub Pages, serveur de votre labo) et collez son adresse.
             </div>
           </div>
         </section>
@@ -1685,14 +1685,14 @@ export default function DocsPage() {
             6. Mesures physiologiques
           </h2>
 
-          <EnBref>Cette section ne concerne que les études enregistrées avec un capteur (eye-tracker, EEG, ECG…). MindCraft n'enregistre pas le signal du capteur : il envoie des repères datés, appelés <strong>marqueurs</strong>, à votre logiciel d'acquisition, pour savoir ce qui était à l'écran à chaque instant. Avant une passation, suivez la <a href="#checklist-capteurs" className={styles.link}>liste de vérification 6.9</a>.</EnBref>
+          <EnBref>Cette section ne concerne que les études enregistrées avec un capteur (eye-tracker, EEG, ECG…). MindCraft research n'enregistre pas le signal du capteur : il envoie des repères datés, appelés <strong>marqueurs</strong>, à votre logiciel d'acquisition, pour savoir ce qui était à l'écran à chaque instant. Avant une passation, suivez la <a href="#checklist-capteurs" className={styles.link}>liste de vérification 6.9</a>.</EnBref>
 
           <Capture fichier="demo-mesures-physio" alt="Onglet Mesures physio de l'étude de démonstration">
             L'onglet Mesures physio, ici dans l'<a href="#etude-demo" className={styles.link}>étude de démonstration</a> : l'interrupteur d'activation, puis le type de capteur et le logiciel d'acquisition.
           </Capture>
 
           <p className={styles.p}>
-            MindCraft permet de synchroniser vos enregistrements physiologiques (EEG, ECG, EDA/GSR, eye-tracking) avec chaque {'\u00e9'}v{'\u00e9'}nement de votre {'\u00e9'}tude gr{'\u00e2'}ce au protocole <strong>Lab Streaming Layer (LSL)</strong>. Cette section explique le concept, le fonctionnement et la configuration.
+            MindCraft research permet de synchroniser vos enregistrements physiologiques (EEG, ECG, EDA/GSR, eye-tracking) avec chaque {'\u00e9'}v{'\u00e9'}nement de votre {'\u00e9'}tude gr{'\u00e2'}ce au protocole <strong>Lab Streaming Layer (LSL)</strong>. Cette section explique le concept, le fonctionnement et la configuration.
           </p>
           <p className={styles.p} style={{ fontSize: '0.92em', color: 'var(--text-muted)', fontStyle: 'italic' }}>
             Note : la prise en charge actuelle se limite aux capteurs les plus couramment utilis{'\u00e9'}s en recherche comportementale. D'autres modalit{'\u00e9'}s (EMG, fNIRS, respiration, etc.) seront ajout{'\u00e9'}es progressivement, une fois la synchronisation test{'\u00e9'}e et valid{'\u00e9'}e pour chacune. Cette limite est document{'\u00e9'}e dans le working paper de validation temporelle.
@@ -1711,7 +1711,7 @@ export default function DocsPage() {
               Apr{'\u00e8'}s l{"'"}exp{'\u00e9'}rience, ces marqueurs vous permettent, dans vos outils d{"'"}analyse externes, de d{'\u00e9'}couper vos donn{'\u00e9'}es physiologiques pour isoler pr{'\u00e9'}cis{'\u00e9'}ment ce qui se passe dans le cerveau ou les yeux du participant {'\u00e0'} chaque {'\u00e9'}tape de votre t{'\u00e2'}che.
             </p>
             <div className={styles.infoBox}>
-              <strong>LSL (Lab Streaming Layer)</strong> est un protocole standard en neurosciences utilis{'\u00e9'} par BrainVision, BIOPAC, Tobii, OpenBCI et bien d{"'"}autres logiciels d{"'"}acquisition. MindCraft envoie les marqueurs via WebSocket vers un petit script relay Python qui les injecte dans le r{'\u00e9'}seau LSL.
+              <strong>LSL (Lab Streaming Layer)</strong> est un protocole standard en neurosciences utilis{'\u00e9'} par BrainVision, BIOPAC, Tobii, OpenBCI et bien d{"'"}autres logiciels d{"'"}acquisition. MindCraft research envoie les marqueurs via WebSocket vers un petit script relay Python qui les injecte dans le r{'\u00e9'}seau LSL.
             </div>
           </div>
 
@@ -1719,11 +1719,11 @@ export default function DocsPage() {
           <div className={styles.subsection}>
             <h3 className={styles.subsectionTitle}>6.2 Architecture : deux niveaux de marqueurs</h3>
             <p className={styles.p}>
-              MindCraft envoie des marqueurs {'\u00e0'} deux niveaux compl{'\u00e9'}mentaires :
+              MindCraft research envoie des marqueurs {'\u00e0'} deux niveaux compl{'\u00e9'}mentaires :
             </p>
             <ul className={styles.list}>
               <li>
-                <strong>Marqueurs globaux (niveau {'\u00e9'}tude)</strong> — Envoy{'\u00e9'}s automatiquement par MindCraft pour <em>tous</em> les types de blocs : d{'\u00e9'}but/fin d{"'\u00e9"}tude, d{'\u00e9'}but/fin de bloc, affichage de question, r{'\u00e9'}ponse du participant. Codes par d{'\u00e9'}faut : <code>STUDY_START</code>, <code>STUDY_END</code>, <code>BLOCK_START</code>, <code>BLOCK_END</code>, <code>PAGE_START</code>, <code>PAGE_END</code>, <code>Q_SHOW</code>, <code>Q_RESP</code>. Configurables dans l{"'\u00e9"}tude, onglet {'\u00ab'}{'\u00a0'}Mesures physio{'\u00a0'}{'\u00bb'}.
+                <strong>Marqueurs globaux (niveau {'\u00e9'}tude)</strong> — Envoy{'\u00e9'}s automatiquement par MindCraft research pour <em>tous</em> les types de blocs : d{'\u00e9'}but/fin d{"'\u00e9"}tude, d{'\u00e9'}but/fin de bloc, affichage de question, r{'\u00e9'}ponse du participant. Codes par d{'\u00e9'}faut : <code>STUDY_START</code>, <code>STUDY_END</code>, <code>BLOCK_START</code>, <code>BLOCK_END</code>, <code>PAGE_START</code>, <code>PAGE_END</code>, <code>Q_SHOW</code>, <code>Q_RESP</code>. Configurables dans l{"'\u00e9"}tude, onglet {'\u00ab'}{'\u00a0'}Mesures physio{'\u00a0'}{'\u00bb'}.
                 Les marqueurs de bloc et de page disent <em>quel</em> bloc et <em>quelle</em> page (les sauts de page d{"'"}un bloc de questions cr{'\u00e9'}ent plusieurs pages), sous forme <code>cl{'\u00e9'}=valeur</code> apr{'\u00e8'}s le nom : <code>BLOCK_START idx=3 id=… nom=Induction type=QUESTION</code>, <code>PAGE_START bloc=Induction bloc_idx=3 bloc_id=… page=1 pages=2 page_id=… nom=…</code>. <code>idx</code> est la position du bloc dans l{"'"}ordre de passation du·de la participant·e ; un bloc saut{'\u00e9'} par la logique n{"'"}envoie aucun marqueur. Ordre garanti : <code>PAGE_END</code> puis <code>BLOCK_END</code> avant le bloc suivant et avant <code>STUDY_END</code>.
               </li>
               <li>
@@ -1737,9 +1737,9 @@ export default function DocsPage() {
 
           {/* ── 5.3 Tâche interne (trial-based) ── */}
           <div className={styles.subsection}>
-            <h3 className={styles.subsectionTitle}>6.3 T{'\u00e2'}che interne (construite dans MindCraft)</h3>
+            <h3 className={styles.subsectionTitle}>6.3 T{'\u00e2'}che interne (construite dans MindCraft research)</h3>
             <p className={styles.p}>
-              Lorsque vous construisez votre t{'\u00e2'}che directement dans MindCraft (onglets Structure, Essai, Stimuli), les marqueurs fins sont envoy{'\u00e9'}s <strong>automatiquement</strong> {'\u00e0'} chaque {'\u00e9'}tape de chaque essai. Vous n{"'"}avez rien {'\u00e0'} coder.
+              Lorsque vous construisez votre t{'\u00e2'}che directement dans MindCraft research (onglets Structure, Essai, Stimuli), les marqueurs fins sont envoy{'\u00e9'}s <strong>automatiquement</strong> {'\u00e0'} chaque {'\u00e9'}tape de chaque essai. Vous n{"'"}avez rien {'\u00e0'} coder.
             </p>
 
             {/* Diagramme séquence d'essai avec marqueurs */}
@@ -1779,7 +1779,7 @@ export default function DocsPage() {
               Les codes marqueurs (<code>F</code>, <code>S</code>, <code>R</code>, <code>FB</code>) sont personnalisables dans les param{'\u00e8'}tres de chaque bloc T{'\u00e2'}che. Vous pouvez les renommer (par exemple <code>FIXATION</code>, <code>STIM</code>, <code>RESP</code>, <code>FEED</code>) selon les conventions de votre laboratoire.
             </p>
             <div className={styles.tipBox}>
-              <strong>Id{'\u00e9'}al pour :</strong> les paradigmes classiques (amor{'\u00e7'}age, Stroop, IAT, Go/No-Go, flanker, etc.) o{'\u00f9'} chaque essai suit une s{'\u00e9'}quence r{'\u00e9'}guli{'\u00e8'}re d{"'\u00e9"}tapes. MindCraft g{'\u00e8'}re tout automatiquement.
+              <strong>Id{'\u00e9'}al pour :</strong> les paradigmes classiques (amor{'\u00e7'}age, Stroop, IAT, Go/No-Go, flanker, etc.) o{'\u00f9'} chaque essai suit une s{'\u00e9'}quence r{'\u00e9'}guli{'\u00e8'}re d{"'\u00e9"}tapes. MindCraft research g{'\u00e8'}re tout automatiquement.
             </div>
           </div>
 
@@ -1787,13 +1787,13 @@ export default function DocsPage() {
           <div className={styles.subsection}>
             <h3 className={styles.subsectionTitle}>6.4 T{'\u00e2'}che externe en iframe (marqueurs personnalis{'\u00e9'}s)</h3>
             <p className={styles.p}>
-              Certaines t{'\u00e2'}ches sont trop complexes ou trop {'\u00e9'}cologiques pour {'\u00ea'}tre construites avec l{"'\u00e9"}diteur trial-based de MindCraft (par exemple : un client email r{'\u00e9'}aliste, un jeu vid{'\u00e9'}o, une simulation de r{'\u00e9'}seau social). Dans ce cas, vous h{'\u00e9'}bergez votre t{'\u00e2'}che en HTML et MindCraft l{"'"}affiche <strong>dans une iframe</strong>.
+              Certaines t{'\u00e2'}ches sont trop complexes ou trop {'\u00e9'}cologiques pour {'\u00ea'}tre construites avec l{"'\u00e9"}diteur trial-based de MindCraft research (par exemple : un client email r{'\u00e9'}aliste, un jeu vid{'\u00e9'}o, une simulation de r{'\u00e9'}seau social). Dans ce cas, vous h{'\u00e9'}bergez votre t{'\u00e2'}che en HTML et MindCraft research l{"'"}affiche <strong>dans une iframe</strong>.
             </p>
             <p className={styles.p}>
-              Le probl{'\u00e8'}me : MindCraft ne contr{'\u00f4'}le pas votre t{'\u00e2'}che, donc il ne peut pas savoir quand un stimulus appara{'\u00ee'}t ou quand le participant r{'\u00e9'}pond. C{"'"}est votre t{'\u00e2'}che qui doit <strong>envoyer ses propres marqueurs</strong> via la fonction JavaScript <code>postMessage</code>.
+              Le probl{'\u00e8'}me : MindCraft research ne contr{'\u00f4'}le pas votre t{'\u00e2'}che, donc il ne peut pas savoir quand un stimulus appara{'\u00ee'}t ou quand le participant r{'\u00e9'}pond. C{"'"}est votre t{'\u00e2'}che qui doit <strong>envoyer ses propres marqueurs</strong> via la fonction JavaScript <code>postMessage</code>.
             </p>
             <p className={styles.p}>
-              MindCraft {'\u00e9'}coute ces messages et les relaie automatiquement vers le flux LSL, exactement comme s{"'"}il les avait envoy{'\u00e9'}s lui-m{'\u00ea'}me.
+              MindCraft research {'\u00e9'}coute ces messages et les relaie automatiquement vers le flux LSL, exactement comme s{"'"}il les avait envoy{'\u00e9'}s lui-m{'\u00ea'}me.
             </p>
 
             {/* Diagramme flux postMessage */}
@@ -1802,7 +1802,7 @@ export default function DocsPage() {
                 {[
                   {label:'Votre t\u00e2che\n(iframe)', bg:'#BFDBFE', border:'#60A5FA', color:'#2563EB'},
                   {label:'postMessage', bg:'#f1f5f9', border:'#cbd5e1', color:'#475569'},
-                  {label:'MindCraft', bg:'#A7F3D0', border:'#6EE7B7', color:'#059669'},
+                  {label:'MindCraft research', bg:'#A7F3D0', border:'#6EE7B7', color:'#059669'},
                   {label:'WebSocket', bg:'#f1f5f9', border:'#cbd5e1', color:'#475569'},
                   {label:'LSL Relay\n\u2192 EEG / Eye-tracker', bg:'#DDD6FE', border:'#A78BFA', color:'#4F46E5'},
                 ].map((step, i, arr) => (
@@ -1860,7 +1860,7 @@ window.parent.postMessage("mindcraft:complete", "*");`}
             </div>
 
             <p className={styles.p}>
-              <strong>Enregistrement en cours de t{'â'}che.</strong> MindCraft enregistre aussi, au fil de la t{'â'}che, les marqueurs re{'ç'}us (horodat{'é'}s, avec leurs donn{'é'}es) : m{'ê'}me si la t{'â'}che est interrompue, ils restent exportables (onglet Export, « Marqueurs des t{'â'}ches externes »). Votre t{'â'}che peut aussi publier ses r{'é'}sultats apr{'è'}s chaque essai, sous le m{'ê'}me format qu{"'"}{'à'} la fin : <code>{'window.parent.postMessage({ type: "mindcraft:partial", results }, "*")'}</code> (tableau cumulatif). Une t{'â'}che interrompue appara{'î'}t alors dans l{"'"}export « T{'â'}ches externes » avec la colonne <code>partial</code> = 1 ; {'à'} la fin, <code>{'{ type: "mindcraft:complete", results }'}</code> remplace ces r{'é'}sultats partiels.
+              <strong>Enregistrement en cours de t{'â'}che.</strong> MindCraft research enregistre aussi, au fil de la t{'â'}che, les marqueurs re{'ç'}us (horodat{'é'}s, avec leurs donn{'é'}es) : m{'ê'}me si la t{'â'}che est interrompue, ils restent exportables (onglet Export, « Marqueurs des t{'â'}ches externes »). Votre t{'â'}che peut aussi publier ses r{'é'}sultats apr{'è'}s chaque essai, sous le m{'ê'}me format qu{"'"}{'à'} la fin : <code>{'window.parent.postMessage({ type: "mindcraft:partial", results }, "*")'}</code> (tableau cumulatif). Une t{'â'}che interrompue appara{'î'}t alors dans l{"'"}export « T{'â'}ches externes » avec la colonne <code>partial</code> = 1 ; {'à'} la fin, <code>{'{ type: "mindcraft:complete", results }'}</code> remplace ces r{'é'}sultats partiels.
             </p>
 
             <p className={styles.p}>
@@ -1873,14 +1873,14 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
               </pre>
             </div>
             <p className={styles.p}>
-              Les tâches construites dans MindCraft font de même automatiquement : chaque marqueur (fixation, stimulus, réponse, feedback) emporte le numéro d{"'"}essai, le fichier stimulus et sa catégorie — et, pour la réponse, la touche, l{"'"}exactitude et le temps de réaction. Un espace ou un signe « = » dans une valeur est remplacé par « _ » pour que la chaîne reste découpable.
+              Les tâches construites dans MindCraft research font de même automatiquement : chaque marqueur (fixation, stimulus, réponse, feedback) emporte le numéro d{"'"}essai, le fichier stimulus et sa catégorie — et, pour la réponse, la touche, l{"'"}exactitude et le temps de réaction. Un espace ou un signe « = » dans une valeur est remplacé par « _ » pour que la chaîne reste découpable.
             </p>
 
             <div className={styles.tipBox}>
               <strong>Exemples d{"'"}adaptation :</strong> Pour un Stroop : <code>mc("STIMULUS", {'{'} color, word, congruent {'}'})</code>. Pour un IAT : <code>mc("TRIAL_START", {'{'} block, category {'}'})</code>. Pour une t{'\u00e2'}che de recherche visuelle : <code>mc("TARGET_ONSET", {'{'} setSize, targetPresent {'}'})</code>. Les noms et donn{'\u00e9'}es sont enti{'\u00e8'}rement libres.
             </div>
             <div className={styles.infoBox}>
-              <strong>Compatibilit{'\u00e9'} :</strong> si votre t{'\u00e2'}che est utilis{'\u00e9'}e hors de MindCraft (en standalone), les appels <code>postMessage</code> sont silencieusement ignor{'\u00e9'}s par le navigateur. Aucun risque d{"'"}erreur.
+              <strong>Compatibilit{'\u00e9'} :</strong> si votre t{'\u00e2'}che est utilis{'\u00e9'}e hors de MindCraft research (en standalone), les appels <code>postMessage</code> sont silencieusement ignor{'\u00e9'}s par le navigateur. Aucun risque d{"'"}erreur.
             </div>
           </div>
 
@@ -1888,10 +1888,10 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
           <div className={styles.subsection}>
             <h3 className={styles.subsectionTitle}>6.5 T{'\u00e2'}che externe en redirection</h3>
             <p className={styles.p}>
-              En mode <strong>Redirection</strong>, le participant quitte MindCraft pour aller sur un site externe (PsyToolkit, Qualtrics, Gorilla, etc.) puis revient automatiquement. Comme la t{'\u00e2'}che s{"'"}ex{'\u00e9'}cute sur un autre site, il n{"'"}y a <strong>aucune communication possible</strong> entre la t{'\u00e2'}che et MindCraft pendant l{"'"}ex{'\u00e9'}cution.
+              En mode <strong>Redirection</strong>, le participant quitte MindCraft research pour aller sur un site externe (PsyToolkit, Qualtrics, Gorilla, etc.) puis revient automatiquement. Comme la t{'\u00e2'}che s{"'"}ex{'\u00e9'}cute sur un autre site, il n{"'"}y a <strong>aucune communication possible</strong> entre la t{'\u00e2'}che et MindCraft research pendant l{"'"}ex{'\u00e9'}cution.
             </p>
             <p className={styles.p}>
-              Dans ce mode, MindCraft envoie uniquement deux marqueurs : <code>TASK_START</code> (au moment de la redirection) et <code>TASK_END</code> (au retour du participant). Aucun marqueur fin (stimulus, r{'\u00e9'}ponse) n{"'"}est possible.
+              Dans ce mode, MindCraft research envoie uniquement deux marqueurs : <code>TASK_START</code> (au moment de la redirection) et <code>TASK_END</code> (au retour du participant). Aucun marqueur fin (stimulus, r{'\u00e9'}ponse) n{"'"}est possible.
             </p>
             <div className={styles.warnBox}>
               <strong>Limitation :</strong> Si vous avez besoin de marqueurs fins pour la synchronisation physiologique (eye-tracking, EEG), utilisez le mode <strong>iFrame</strong> plut{'\u00f4'}t que le mode Redirection. Le mode Redirection ne convient que si vous n{"'"}avez pas besoin de synchroniser les micro-{'\u00e9'}v{'\u00e9'}nements de la t{'\u00e2'}che.
@@ -1928,7 +1928,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
                 </tr>
                 <tr>
                   <td><strong>Noms des marqueurs</strong></td>
-                  <td>Personnalisables dans MindCraft</td>
+                  <td>Personnalisables dans MindCraft research</td>
                   <td>Libres (d{'\u00e9'}finis par le d{'\u00e9'}veloppeur)</td>
                   <td>—</td>
                 </tr>
@@ -1964,7 +1964,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
           <div className={styles.subsection}>
             <h3 className={styles.subsectionTitle}>6.7 Horodatage automatique (m{'\u00ea'}me sans LSL)</h3>
             <p className={styles.p}>
-              M{'\u00ea'}me si vous n{"'"}utilisez pas de marqueurs LSL, MindCraft horodate automatiquement chaque {'\u00e9'}v{'\u00e9'}nement via <code>performance.now()</code> avec une r{'\u00e9'}solution sub-milliseconde d{'\u00e8'}s que les mesures physiologiques sont activ{'\u00e9'}es. Ces timestamps apparaissent dans le CSV export{'\u00e9'} et permettent un alignement post-hoc avec vos enregistrements.
+              M{'\u00ea'}me si vous n{"'"}utilisez pas de marqueurs LSL, MindCraft research horodate automatiquement chaque {'\u00e9'}v{'\u00e9'}nement via <code>performance.now()</code> avec une r{'\u00e9'}solution sub-milliseconde d{'\u00e8'}s que les mesures physiologiques sont activ{'\u00e9'}es. Ces timestamps apparaissent dans le CSV export{'\u00e9'} et permettent un alignement post-hoc avec vos enregistrements.
             </p>
             <div className={styles.infoBox}>
               <strong>Concr{'\u00e8'}tement :</strong> si vous enregistrez avec un {'\u00e9'}quipement qui a sa propre horloge (par exemple un eye-tracker Tobii ou un EEG BrainVision), vous pouvez utiliser les marqueurs LSL pour la synchronisation en temps r{'\u00e9'}el, OU les timestamps du CSV pour un alignement post-hoc. Les deux approches sont compatibles.
@@ -2039,7 +2039,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
               <li><strong>Un essai complet a été fait.</strong> Lancez une passation d'essai, puis vérifiez dans le fichier d'acquisition que les marqueurs arrivent, et dans l'onglet Export que les données sont là. Effacez ensuite cette passation avec « Réinitialiser les données ».</li>
             </ul>
             <div className={styles.warnBox}>
-              <strong>Pas de mise à jour pendant une passation.</strong> Si vous administrez votre propre instance de MindCraft, évitez toute mise à jour pendant une séance : le redémarrage du service pourrait la perturber.
+              <strong>Pas de mise à jour pendant une passation.</strong> Si vous administrez votre propre instance de MindCraft research, évitez toute mise à jour pendant une séance : le redémarrage du service pourrait la perturber.
             </div>
           </div>
         </section>
@@ -2098,7 +2098,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
           <div className={styles.subsection}>
             <h3 className={styles.subsectionTitle}>7.3 Facteurs inter-sujets (between-subjects)</h3>
             <p className={styles.p}>
-              Chaque participant est assigné à une seule condition. MindCraft répartit automatiquement et équitablement les participants entre les niveaux du facteur.
+              Chaque participant est assigné à une seule condition. MindCraft research répartit automatiquement et équitablement les participants entre les niveaux du facteur.
               Utile pour manipuler des variables comme le type de consigne, la version d'un stimulus ou le cadrage d'un message.
             </p>
           </div>
@@ -2118,7 +2118,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
           <div className={styles.subsection}>
             <h3 className={styles.subsectionTitle}>7.5 Plans mixtes et conditions</h3>
             <p className={styles.p}>
-              Combinez des facteurs inter et intra-sujets. MindCraft génère automatiquement la matrice complète des conditions et assigne chaque participant à la combinaison appropriée.
+              Combinez des facteurs inter et intra-sujets. MindCraft research génère automatiquement la matrice complète des conditions et assigne chaque participant à la combinaison appropriée.
               Le nombre de conditions totales est le produit des niveaux de tous les facteurs.
             </p>
           </div>
@@ -2158,7 +2158,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
                 <div className={styles.stepNum}>3</div>
                 <div className={styles.stepBody}>
                   <p className={styles.stepTitle}>Assigner les blocs de stimuli</p>
-                  <p className={styles.stepDesc}>Pour chaque niveau, sélectionnez les blocs Tâche correspondants. MindCraft présentera ces blocs aux participants assignés à ce niveau.</p>
+                  <p className={styles.stepDesc}>Pour chaque niveau, sélectionnez les blocs Tâche correspondants. MindCraft research présentera ces blocs aux participants assignés à ce niveau.</p>
                 </div>
               </div>
             </div>
@@ -2181,7 +2181,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
           <EnBref>La randomisation mélange l'ordre des blocs ou des questions pour chaque personne, afin que l'ordre de présentation n'influence pas vos résultats. Ce que vous voulez garder à sa place (le consentement, par exemple) peut être fixé.</EnBref>
 
           <p className={styles.p}>
-            MindCraft offre deux niveaux de randomisation : au niveau des blocs (ordre de passage) et au niveau des questions (ordre d'affichage dans un bloc).
+            MindCraft research offre deux niveaux de randomisation : au niveau des blocs (ordre de passage) et au niveau des questions (ordre d'affichage dans un bloc).
           </p>
 
           <div className={styles.subsection}>
@@ -2302,7 +2302,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
           <EnBref>La logique adapte le parcours aux réponses. Un <strong>bloc Logique</strong> fait sauter des pages (« si la personne est mineure, fin de l'étude »). Une <strong>condition d'affichage</strong> fait apparaître une question (« si Oui, demander pourquoi »). Indiquez toujours le <em>code</em> du choix, pas le texte affiché.</EnBref>
 
           <p className={styles.p}>
-            MindCraft propose deux niveaux de logique conditionnelle pour adapter le parcours du participant en fonction de ses r{'\u00e9'}ponses.
+            MindCraft research propose deux niveaux de logique conditionnelle pour adapter le parcours du participant en fonction de ses r{'\u00e9'}ponses.
           </p>
 
           <h3 className={styles.subsectionTitle}>9.1 Blocs Logique (flux inter-blocs)</h3>
@@ -2423,7 +2423,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
               <li><strong>Largeur du contenu</strong> — Étroite, Standard ou Large ; une colonne plus étroite améliore la lisibilité.</li>
               <li><strong>Couleur d'accent</strong> — couleur de la sélection des réponses, de la barre de progression et des liens (teal par défaut).</li>
               <li><strong>Couleur de fond de la page</strong> — arrière-plan de la page de passation. Sans choix, le fond reste gris clair par défaut.</li>
-              <li><strong>Police du texte</strong> — police des énoncés, réponses et messages (les titres et l'en-tête MindCraft gardent leur police).</li>
+              <li><strong>Police du texte</strong> — police des énoncés, réponses et messages (les titres et l'en-tête MindCraft research gardent leur police).</li>
               <li><strong>Barre de progression</strong> — l'afficher ou la masquer pendant la passation.</li>
               <li><strong>Numérotation des questions</strong> — option pour afficher un numéro devant chaque question. La numérotation est <em>continue</em> sur toute l'étude (pour ne pas révéler la structure) et ne compte que les vraies questions réellement affichées ; purement visuel.</li>
               <li><strong>Libellés des boutons</strong> — personnaliser « Suivant », « Continuer » et « Terminer » (utile pour une étude en anglais ou un ton particulier).</li>
@@ -2484,7 +2484,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
             <ul className={styles.list}>
               <li><strong>La langue est fixée par le lien</strong>, jamais choisie par le participant : le panneau « Lien participation » propose un lien par langue (<code>…/run/ID?lang=en</code>). Pour un poste partagé, ajoutez <code>&amp;lang=en</code> à l'URL présentiel. Un lien sans <code>lang</code>, ou avec une langue non configurée, affiche l'étude dans la langue d'origine.</li>
               <li><strong>La mise en collecte est refusée</strong> tant qu'une langue ajoutée n'est pas complète : un participant ne doit jamais tomber sur un texte dans la mauvaise langue. Le message indique le nombre de textes manquants par langue.</li>
-              <li>Les boutons et messages système de MindCraft (« Suivant », « Je participe », « Merci pour votre participation ! »…) sont traduits automatiquement en anglais ; les autres langues gardent, pour ces seuls textes fixes, le français — ou les libellés que vous avez définis dans la partie « Mise en forme », que vous pouvez aussi traduire.</li>
+              <li>Les boutons et messages système de MindCraft research (« Suivant », « Je participe », « Merci pour votre participation ! »…) sont traduits automatiquement en anglais ; les autres langues gardent, pour ces seuls textes fixes, le français — ou les libellés que vous avez définis dans la partie « Mise en forme », que vous pouvez aussi traduire.</li>
               <li><strong>Données</strong> : les codes de questions sont identiques dans toutes les langues, donc toutes les passations arrivent dans le même export. Une colonne <code>lang</code> (CSV questionnaire, onglet Sessions de l'Excel) indique la langue de chaque participant — elle n'apparaît que pour les études multilingues.</li>
             </ul>
           </div>
@@ -2506,7 +2506,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
           <EnBref>Testez un seul bloc sans parcourir toute l'étude, et sans rien enregistrer. Pratique pour vérifier une modification en quelques secondes.</EnBref>
 
           <p className={styles.p}>
-            MindCraft permet de prévisualiser un bloc individuel sans lancer l'étude complète. Cette fonctionnalité est accessible directement depuis l'éditeur de blocs.
+            MindCraft research permet de prévisualiser un bloc individuel sans lancer l'étude complète. Cette fonctionnalité est accessible directement depuis l'éditeur de blocs.
           </p>
 
           <div className={styles.steps}>
@@ -2618,7 +2618,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
               <strong>Tester sans polluer vos données.</strong> Deux options selon ce que vous souhaitez tester :
               <ul style={{ marginTop: 6, marginBottom: 6 }}>
                 <li>
-                  Pour parcourir l'étude <em>sans</em> enregistrer la moindre donnée, utilisez le bouton <em>Prévisualiser</em> en haut de la page de l'étude (ou la prévisualisation par bloc — voir section 12) : l'étude s'exécute sans aucune écriture en base. Pour la faire relire par des collègues, même sans compte MindCraft, copiez le <em>Lien d'aperçu</em> dans « Lien participation ». Toute personne qui a ce lien peut voir l'étude, même en brouillon ; vous pouvez le remplacer à tout moment (l'ancien ne fonctionne alors plus).
+                  Pour parcourir l'étude <em>sans</em> enregistrer la moindre donnée, utilisez le bouton <em>Prévisualiser</em> en haut de la page de l'étude (ou la prévisualisation par bloc — voir section 12) : l'étude s'exécute sans aucune écriture en base. Pour la faire relire par des collègues, même sans compte MindCraft research, copiez le <em>Lien d'aperçu</em> dans « Lien participation ». Toute personne qui a ce lien peut voir l'étude, même en brouillon ; vous pouvez le remplacer à tout moment (l'ancien ne fonctionne alors plus).
                 </li>
                 <li>
                   Pour tester via le <em>vrai</em> lien de participation (statut <em>En collecte</em> requis), les sessions de test seront enregistrées comme de vraies sessions. Pour les supprimer avant la vraie collecte, utilisez le bouton <em>🧹 Réinitialiser les données</em> présent en haut de la page de l'étude et en bas de l'onglet <em>Export</em>. Cette action supprime toutes les sessions et leurs réponses ; la structure de l'étude (blocs, questions, design) est conservée.
@@ -2643,7 +2643,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
               <strong>Délai d'abandon (optionnel).</strong> Sous l'objectif, le champ <em>« Considérer une passation non terminée comme abandonnée après … heures sans activité »</em> fixe un délai. Une passation sans aucune activité (changement de page, réponse, essai) depuis ce délai passe au statut <strong>abandonnée</strong> (<code>ABANDONED</code>) : elle ne compte plus dans les quotas et sa place — dans sa condition expérimentale — revient à un nouveau participant. <strong>Rien n'est supprimé</strong> : ses réponses restent dans l'export, sauf si vous cochez <em>« Uniquement les participants ayant terminé »</em> (onglet Export). Si la personne revient et termine, elle est comptée comme ayant terminé (le quota peut alors être dépassé d'une unité). Le délai part de la <em>dernière activité</em>, pas du début : un participant lent n'est pas pénalisé. Prévoyez un délai large (par ex. 24 h). Laissé vide, aucune passation n'est jamais marquée abandonnée. Un refus du consentement est, lui, marqué abandonné immédiatement.
             </p>
             <p className={styles.p}>
-              <strong>Arrivées simultanées.</strong> Quand beaucoup de participants ouvrent le lien en même temps (une promotion en amphi, par exemple), MindCraft les traite l'un après l'autre : chacun attend son tour une fraction de seconde, sans message d'erreur. Les conditions restent équilibrées et l'objectif n'est jamais dépassé. Une fois l'objectif atteint, les suivants voient le message « étude complète ».
+              <strong>Arrivées simultanées.</strong> Quand beaucoup de participants ouvrent le lien en même temps (une promotion en amphi, par exemple), MindCraft research les traite l'un après l'autre : chacun attend son tour une fraction de seconde, sans message d'erreur. Les conditions restent équilibrées et l'objectif n'est jamais dépassé. Une fois l'objectif atteint, les suivants voient le message « étude complète ».
             </p>
             <p className={styles.p}>
               Deux indicateurs sont affichés dans l'onglet Design : <strong>« Participants ayant commencé »</strong> (= ce qui est comparé au quota) et <strong>« Participants ayant terminé »</strong> (vos réponses exploitables). Bonne pratique :
@@ -2651,14 +2651,14 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
             <ul style={{ margin: '6px 0 0 0', paddingLeft: 18, fontSize: 14, lineHeight: 1.8 }}>
               <li>Fixez un objectif avec une marge (par ex. <strong>+20 à 30 %</strong> pour une étude longue, où les abandons sont plus fréquents), ou un délai d'abandon pour récupérer les places des passations interrompues.</li>
               <li>Surveillez le compteur <em>« Participants ayant terminé »</em> et <strong>fermez la collecte manuellement</strong> une fois votre cible de complétions atteinte.</li>
-              <li>Avec <strong>Prolific</strong>, c'est Prolific qui gère le nombre de participant·e·s payé·e·s : réglez l'objectif MindCraft un peu au-dessus de votre quota Prolific pour ne jamais bloquer un·e participant·e légitime.</li>
+              <li>Avec <strong>Prolific</strong>, c'est Prolific qui gère le nombre de participant·e·s payé·e·s : réglez l'objectif MindCraft research un peu au-dessus de votre quota Prolific pour ne jamais bloquer un·e participant·e légitime.</li>
             </ul>
           </div>
 
           <div className={styles.subsection}>
             <h3 className={styles.subsectionTitle}>13.4 Comparaison des plateformes de recrutement</h3>
             <p className={styles.p}>
-              MindCraft fonctionne avec les plateformes de recrutement en ligne. Seul l'identifiant <code>PROLIFIC_PID</code> de Prolific est reconnu et enregistré automatiquement. Pour les autres plateformes, vous utilisez le lien de participation classique. Dans tous les cas, la plateforme vous donne un <strong>code de complétion</strong> (ou une adresse de complétion qui le contient) : à la fin de l'étude, le Message de fin redirige le participant vers cette adresse, ou lui affiche le code à reporter sur la plateforme.
+              MindCraft research fonctionne avec les plateformes de recrutement en ligne. Seul l'identifiant <code>PROLIFIC_PID</code> de Prolific est reconnu et enregistré automatiquement. Pour les autres plateformes, vous utilisez le lien de participation classique. Dans tous les cas, la plateforme vous donne un <strong>code de complétion</strong> (ou une adresse de complétion qui le contient) : à la fin de l'étude, le Message de fin redirige le participant vers cette adresse, ou lui affiche le code à reporter sur la plateforme.
             </p>
             <table className={styles.table}>
               <thead>
@@ -2721,7 +2721,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
                 <div className={styles.stepNum}>2</div>
                 <div className={styles.stepBody}>
                   <p className={styles.stepTitle}>Configurer la redirection de fin</p>
-                  <p className={styles.stepDesc}>Dans votre bloc Debriefing sur MindCraft, entrez l'URL de complétion Prolific (ex : <code>https://app.prolific.com/submissions/complete?cc=XXXXXXXX</code>) dans le champ "URL de redirection".</p>
+                  <p className={styles.stepDesc}>Dans votre bloc Debriefing sur MindCraft research, entrez l'URL de complétion Prolific (ex : <code>https://app.prolific.com/submissions/complete?cc=XXXXXXXX</code>) dans le champ "URL de redirection".</p>
                 </div>
               </div>
               <div className={styles.step}>
@@ -2756,7 +2756,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
               <div className={styles.step}>
                 <div className={styles.stepNum}>2</div>
                 <div className={styles.stepBody}>
-                  <p className={styles.stepTitle}>Afficher le code de complétion dans MindCraft</p>
+                  <p className={styles.stepTitle}>Afficher le code de complétion dans MindCraft research</p>
                   <p className={styles.stepDesc}>Dans le bloc <em>Message de fin</em>, écrivez le code de complétion du HIT dans le contenu, avec la consigne de le recopier. Par exemple : <em>« Merci ! Votre code de complétion est <strong>MC-4821</strong> : recopiez-le sur MTurk pour valider votre participation. »</em></p>
                 </div>
               </div>
@@ -2769,7 +2769,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
               </div>
             </div>
             <div className={styles.warnBox}>
-              <strong>Attention :</strong> MTurk ne redirige pas automatiquement les participants à la fin de la tâche. Assurez-vous que le message de debriefing MindCraft indique clairement au participant de retourner sur MTurk pour saisir son code.
+              <strong>Attention :</strong> MTurk ne redirige pas automatiquement les participants à la fin de la tâche. Assurez-vous que le message de debriefing MindCraft research indique clairement au participant de retourner sur MTurk pour saisir son code.
             </div>
           </div>
 
@@ -2808,7 +2808,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
               Pour le recrutement par email, réseaux sociaux ou SONA (crédit-cours), utilisez le lien de participation en ligne de l'étude.
             </p>
             <div className={styles.infoBox}>
-              <strong>Savoir d'où viennent vos participants.</strong> MindCraft n'enregistre pas de source à partir du lien : un paramètre ajouté à l'URL (<code>?ref=email</code>, par exemple) est ignoré. Pour le savoir, ajoutez une question « Comment avez-vous connu cette étude ? ». Vous pourrez ensuite adapter la suite du parcours à cette réponse avec un bloc Logique.
+              <strong>Savoir d'où viennent vos participants.</strong> MindCraft research n'enregistre pas de source à partir du lien : un paramètre ajouté à l'URL (<code>?ref=email</code>, par exemple) est ignoré. Pour le savoir, ajoutez une question « Comment avez-vous connu cette étude ? ». Vous pourrez ensuite adapter la suite du parcours à cette réponse avec un bloc Logique.
             </div>
           </div>
 
@@ -2849,7 +2849,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
             14. Cahier de laboratoire
           </h2>
 
-          <EnBref>C'est le journal de bord de l'étude : vous y notez ce qui se passe, et MindCraft y ajoute seul les événements importants. Comme sur un cahier papier, rien ne s'efface : une erreur se corrige par une nouvelle note. C'est utile pour un article, un comité d'éthique ou un DPO.</EnBref>
+          <EnBref>C'est le journal de bord de l'étude : vous y notez ce qui se passe, et MindCraft research y ajoute seul les événements importants. Comme sur un cahier papier, rien ne s'efface : une erreur se corrige par une nouvelle note. C'est utile pour un article, un comité d'éthique ou un DPO.</EnBref>
 
           <Capture fichier="demo-cahier-de-labo" alt="Onglet Cahier de labo de l'étude de démonstration">
             L'onglet Cahier de labo, ici dans l'<a href="#etude-demo" className={styles.link}>étude de démonstration</a> : la zone pour écrire une entrée, les filtres par type, puis les entrées datées et signées.
@@ -2876,7 +2876,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
           </p>
 
           <h3 className={styles.subsectionTitle}>Entrées automatiques</h3>
-          <p className={styles.p}>MindCraft ajoute lui-même une entrée, signée par la personne qui a fait l'action, quand :</p>
+          <p className={styles.p}>MindCraft research ajoute lui-même une entrée, signée par la personne qui a fait l'action, quand :</p>
           <ul style={{ margin: '6px 0 12px', paddingLeft: 18, fontSize: 14, lineHeight: 1.8 }}>
             <li>le <strong>statut</strong> de l'étude change (par ex. Brouillon → En collecte) ;</li>
             <li>la <strong>structure de l'étude est modifiée pendant la collecte</strong> (blocs, questions) — une entrée au plus par demi-heure, la version de l'étude étant indiquée ; les participants déjà passés ont vu la version précédente ;</li>
@@ -2892,7 +2892,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
 
           <h3 className={styles.subsectionTitle}>Version de l'étude enregistrée au premier participant</h3>
           <p className={styles.p}>
-            À l'arrivée du <strong>premier participant</strong> de la collecte, MindCraft conserve automatiquement une <strong>copie complète de l'étude</strong> (blocs, questions, consignes, choix, conditions) avec son <strong>empreinte</strong>, un code unique calculé à partir du matériel : si un seul mot change, l'empreinte change. Le cahier l'indique (« Collecte lancée : version de l'étude enregistrée au premier participant… ») avec deux boutons : <em>Codebook de cette version (PDF)</em> et <em>Structure de cette version (JSON)</em>. Cette version reste téléchargeable même si l'étude est modifiée ensuite : c'est la preuve du matériel vu par les participants au lancement.
+            À l'arrivée du <strong>premier participant</strong> de la collecte, MindCraft research conserve automatiquement une <strong>copie complète de l'étude</strong> (blocs, questions, consignes, choix, conditions) avec son <strong>empreinte</strong>, un code unique calculé à partir du matériel : si un seul mot change, l'empreinte change. Le cahier l'indique (« Collecte lancée : version de l'étude enregistrée au premier participant… ») avec deux boutons : <em>Codebook de cette version (PDF)</em> et <em>Structure de cette version (JSON)</em>. Cette version reste téléchargeable même si l'étude est modifiée ensuite : c'est la preuve du matériel vu par les participants au lancement.
           </p>
           <p className={styles.p}>
             <strong>Tester en conditions réelles avant de lancer.</strong> Vous pouvez passer l'étude « En collecte » pour la tester avec le vrai lien : vos sessions de test enregistrent une première version. Réinitialisez ensuite les données (bouton <em>« Réinitialiser les données »</em>) : le prochain participant — le premier vrai — enregistre une nouvelle version, qui devient la référence. Les versions enregistrées pendant les tests restent visibles dans le cahier, avant l'entrée de réinitialisation.
@@ -2940,7 +2940,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
           <p className={styles.p}>L'onglet range ces fichiers selon ce que vous voulez obtenir :</p>
           <ul className={styles.list}>
             <li><strong>Les réponses aux questionnaires</strong> : le CSV Questionnaires.</li>
-            <li><strong>Les résultats des tâches</strong> : les temps de réaction des tâches MindCraft, les tâches externes et leurs marqueurs.</li>
+            <li><strong>Les résultats des tâches</strong> : les temps de réaction des tâches MindCraft research, les tâches externes et leurs marqueurs.</li>
             <li><strong>Tout dans un seul fichier</strong> : le classeur Excel ou son équivalent au format ouvert (ODS).</li>
             <li><strong>Pour documenter, archiver ou réutiliser l'étude</strong> : le codebook et la structure de l'étude.</li>
           </ul>
@@ -3005,13 +3005,13 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
               </tr>
               <tr>
                 <td><strong>Structure JSON</strong></td>
-                <td>Sauvegarde complète du design (blocs, questions, séquences, métadonnées Open Science). <strong>Aucune donnée participant</strong>. Réimportable dans MindCraft ; format documenté, réutilisable pour migrer vers une autre plateforme.</td>
+                <td>Sauvegarde complète du design (blocs, questions, séquences, métadonnées Open Science). <strong>Aucune donnée participant</strong>. Réimportable dans MindCraft research ; format documenté, réutilisable pour migrer vers une autre plateforme.</td>
                 <td>Archivage, migration, partage de protocole, dépôt dans un entrepôt de données (Recherche Data Gouv, Zenodo…)</td>
               </tr>
               <tr>
                 <td><strong>Structure + fichiers (.zip)</strong></td>
                 <td>La structure JSON, avec les images, sons et vidéos des tâches et des questions. <strong>Aucune donnée participant</strong>. Réimportable tel quel.</td>
-                <td>Recréer l'étude à l'identique (autre projet, autre instance MindCraft), partage complet du matériel</td>
+                <td>Recréer l'étude à l'identique (autre projet, autre instance MindCraft research), partage complet du matériel</td>
               </tr>
             </tbody>
           </table>
@@ -3052,7 +3052,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
               <tbody>
                 <tr><td><code>participantId</code></td><td>Identifiant aléatoire du participant (ou identifiant de la plateforme de recrutement)</td><td>3f2a…-…, ID Prolific</td></tr>
                 <tr><td><code>status</code></td><td>Statut de la passation (voir ci-dessous)</td><td>COMPLETED</td></tr>
-                <tr><td><code>allocatedAt</code></td><td>Ouverture de la page MindCraft par le participant : création de la session et attribution de la condition</td><td>2026-04-05T14:19:58Z</td></tr>
+                <tr><td><code>allocatedAt</code></td><td>Ouverture de la page MindCraft research par le participant : création de la session et attribution de la condition</td><td>2026-04-05T14:19:58Z</td></tr>
                 <tr><td><code>startedAt</code></td><td>Affichage de la première page du questionnaire, juste après <code>allocatedAt</code>. Enregistré une seule fois : si le participant quitte la page puis revient, il retrouve la même session (même identifiant) et <code>startedAt</code> ne change pas</td><td>2026-04-05T14:19:58Z</td></tr>
                 <tr><td><code>completedAt</code></td><td>Arrivée sur le Message de fin, ou fin du dernier bloc s'il n'y en a pas (vide si non terminée)</td><td>2026-04-05T14:38:47Z</td></tr>
                 <tr><td><code>duration_sec</code></td><td><code>completedAt</code> − <code>startedAt</code>, en secondes : temps écoulé sur le questionnaire, pauses comprises (vide si non terminée)</td><td>1129</td></tr>
@@ -3083,7 +3083,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
             </div>
 
             <div className={styles.tipBox}>
-              <strong>Durées MindCraft et durées de la plateforme de recrutement :</strong> si vous recrutez via un panel en ligne (Prolific, CloudResearch, Foule Factory…), sa durée de passation ne mesure pas la même chose que celle de MindCraft. Par exemple, Prolific compte à partir du clic sur « Start » sur Prolific, jusqu'au retour du participant avec son code de complétion. MindCraft compte à partir de l'affichage de la première page du questionnaire (<code>startedAt</code>), jusqu'à l'arrivée sur le Message de fin (<code>completedAt</code>). Le temps passé avant d'ouvrir le lien, ou après la fin du questionnaire, est donc compté par le panel mais pas par MindCraft : la durée du panel est souvent plus longue de quelques minutes. Pour un critère d'exclusion sur la vitesse de réponse, utilisez <code>duration_sec</code> ou les colonnes <code>time_block_…</code> : elles ne comptent que le temps écoulé dans MindCraft. Elles incluent les pauses : un participant qui quitte la page puis revient aura une durée plus longue.
+              <strong>Durées MindCraft research et durées de la plateforme de recrutement :</strong> si vous recrutez via un panel en ligne (Prolific, CloudResearch, Foule Factory…), sa durée de passation ne mesure pas la même chose que celle de MindCraft research. Par exemple, Prolific compte à partir du clic sur « Start » sur Prolific, jusqu'au retour du participant avec son code de complétion. MindCraft research compte à partir de l'affichage de la première page du questionnaire (<code>startedAt</code>), jusqu'à l'arrivée sur le Message de fin (<code>completedAt</code>). Le temps passé avant d'ouvrir le lien, ou après la fin du questionnaire, est donc compté par le panel mais pas par MindCraft research : la durée du panel est souvent plus longue de quelques minutes. Pour un critère d'exclusion sur la vitesse de réponse, utilisez <code>duration_sec</code> ou les colonnes <code>time_block_…</code> : elles ne comptent que le temps écoulé dans MindCraft research. Elles incluent les pauses : un participant qui quitte la page puis revient aura une durée plus longue.
             </div>
 
             <div className={styles.tipBox}>
@@ -3137,7 +3137,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
             </p>
             <ul className={styles.list}>
               <li><strong>Archivage scientifique</strong> — joindre le JSON au dépôt de votre projet dans un entrepôt de données (par exemple Recherche Data Gouv) pour que toute personne puisse reconstituer l'étude exactement comme vous l'avez conçue.</li>
-              <li><strong>Migration</strong> — réimporter l'étude dans MindCraft (autre projet, autre instance), ou la reconstruire sur une autre plateforme (PsychoPy, jsPsych, lab.js…) à partir d'une description exacte et documentée.</li>
+              <li><strong>Migration</strong> — réimporter l'étude dans MindCraft research (autre projet, autre instance), ou la reconstruire sur une autre plateforme (PsychoPy, jsPsych, lab.js…) à partir d'une description exacte et documentée.</li>
               <li><strong>Partage de protocole</strong> — envoyer un fichier JSON à un collaborateur ou un reviewer, plus précis qu'une description textuelle.</li>
             </ul>
             <div className={styles.tipBox}>
@@ -3152,9 +3152,9 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
           </div>
 
           <div className={styles.subsection}>
-            <h3 className={styles.subsectionTitle}>Citer MindCraft après l'export</h3>
+            <h3 className={styles.subsectionTitle}>Citer MindCraft research après l'export</h3>
             <p className={styles.p}>
-              En bas de l'onglet Export, un <strong>bandeau « Pensez à citer MindCraft »</strong> rappelle qu'il convient de citer la plateforme dans toute publication, mémoire ou rapport exploitant les données collectées. Le bouton « Obtenir la citation » ouvre une fenêtre proposant trois formats : <strong>APA</strong> (texte courant), <strong>BibTeX</strong> (LaTeX), <strong>RIS</strong> (Zotero / EndNote / Mendeley). Voir la section 17 ci-dessous pour le détail.
+              En bas de l'onglet Export, un <strong>bandeau « Pensez à citer MindCraft research »</strong> rappelle qu'il convient de citer la plateforme dans toute publication, mémoire ou rapport exploitant les données collectées. Le bouton « Obtenir la citation » ouvre une fenêtre proposant trois formats : <strong>APA</strong> (texte courant), <strong>BibTeX</strong> (LaTeX), <strong>RIS</strong> (Zotero / EndNote / Mendeley). Voir la section 17 ci-dessous pour le détail.
             </p>
           </div>
         </section>
@@ -3168,13 +3168,13 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
             16. Open Science
           </h2>
 
-          <EnBref>Cet onglet sert à décrire votre étude et à préparer le dépôt de vos données dans un entrepôt, pour que d'autres puissent les comprendre et les réutiliser. MindCraft prépare une archive, mais ne dépose rien à votre place. Des données ouvertes doivent être anonymes.</EnBref>
+          <EnBref>Cet onglet sert à décrire votre étude et à préparer le dépôt de vos données dans un entrepôt, pour que d'autres puissent les comprendre et les réutiliser. MindCraft research prépare une archive, mais ne dépose rien à votre place. Des données ouvertes doivent être anonymes.</EnBref>
 
           <p className={styles.p}>
             L'onglet « Open Science » décrit l'étude et ses données. Ces informations figurent dans le codebook et servent à préparer le dépôt dans un entrepôt de données : elles correspondent à ce que demandent Recherche Data Gouv, Nakala ou Zenodo, et à ce dont un autre chercheur a besoin pour comprendre et réutiliser vos données. Tous les champs sont facultatifs ; chacun a une courte aide.
           </p>
           <p className={styles.p}>
-            <strong>Propositions de MindCraft.</strong> Quand une valeur peut être déduite de l'étude, MindCraft la propose sous le champ : auteurs (ceux du préenregistrement, s'il y en a), e-mail de contact (celui de votre compte ; le nom est à saisir), discipline (d'après votre profil), licence CC-BY 4.0, période de collecte (premier participant ; la fin seulement une fois l'étude archivée), effectif (ayant terminé, ayant commencé, exclus), recrutement (part des participants venus de Prolific, langues de passation) et anonymisation (ce que MindCraft enregistre réellement sur les participants). Rien n'est rempli sans votre accord : cliquez sur « Utiliser » sous un champ, ou sur « Utiliser les propositions dans les champs vides », puis modifiez librement.
+            <strong>Propositions de MindCraft research.</strong> Quand une valeur peut être déduite de l'étude, MindCraft research la propose sous le champ : auteurs (ceux du préenregistrement, s'il y en a), e-mail de contact (celui de votre compte ; le nom est à saisir), discipline (d'après votre profil), licence CC-BY 4.0, période de collecte (premier participant ; la fin seulement une fois l'étude archivée), effectif (ayant terminé, ayant commencé, exclus), recrutement (part des participants venus de Prolific, langues de passation) et anonymisation (ce que MindCraft research enregistre réellement sur les participants). Rien n'est rempli sans votre accord : cliquez sur « Utiliser » sous un champ, ou sur « Utiliser les propositions dans les champs vides », puis modifiez librement.
           </p>
 
           <table className={styles.table}>
@@ -3186,7 +3186,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
               <tr><td><strong>Description du projet</strong></td><td>Résumé du projet</td><td>Série d'études sur les biais implicites...</td></tr>
               <tr><td><strong>DOI du projet</strong></td><td>Identifiant numérique (DOI) du dépôt du projet dans un entrepôt de données</td><td>https://doi.org/10.57745/ABC123</td></tr>
               <tr><td><strong>N° d'avis éthique</strong></td><td>Avis du comité d'éthique (CER / CPP), pour le projet et, s'il diffère, pour l'étude</td><td>CER-2024-001</td></tr>
-              <tr><td><strong>Auteurs</strong></td><td>Personnes à créditer pour le jeu de données, dans l'ordre de citation : nom, affiliation, ORCID (facultatif)</td><td>Dupont Marie (LP3C, Université Rennes 2)</td></tr>
+              <tr><td><strong>Auteurs</strong></td><td>Personnes à créditer pour le jeu de données, dans l'ordre de citation : nom, affiliation, ORCID (facultatif)</td><td>Dupont Marie (Université de Rennes)</td></tr>
               <tr><td><strong>Contact</strong></td><td>Personne à contacter pour toute question sur les données (demandé par Recherche Data Gouv)</td><td>Marie Dupont, marie.dupont@univ.fr</td></tr>
               <tr><td><strong>Discipline</strong></td><td>En toutes lettres</td><td>Psychologie sociale</td></tr>
               <tr><td><strong>Licence des données</strong></td><td>Ce que les autres ont le droit de faire des données. CC-BY 4.0 (citer les auteurs) est la plus courante ; Licence Ouverte 2.0 (Etalab), CC0, CC-BY-SA et CC-BY-NC sont aussi proposées</td><td>CC-BY 4.0</td></tr>
@@ -3204,7 +3204,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
           </table>
 
           <p className={styles.p}>
-            <strong>Préenregistrement.</strong> En haut de l'onglet, une ligne rappelle le préenregistrement tel qu'indiqué dans l'onglet « Préenregistrement » : lien MindCraft une fois verrouillé (le lien public s'il est activé, sinon le lien pour relecture anonyme), lien d'une autre plateforme, ou « Pas de préenregistrement ». Il se modifie dans l'onglet « Préenregistrement ». Le titre et la description de l'étude sont ceux de l'étude elle-même ; d'anciennes valeurs saisies ici restent dans le codebook.
+            <strong>Préenregistrement.</strong> En haut de l'onglet, une ligne rappelle le préenregistrement tel qu'indiqué dans l'onglet « Préenregistrement » : lien MindCraft research une fois verrouillé (le lien public s'il est activé, sinon le lien pour relecture anonyme), lien d'une autre plateforme, ou « Pas de préenregistrement ». Il se modifie dans l'onglet « Préenregistrement ». Le titre et la description de l'étude sont ceux de l'étude elle-même ; d'anciennes valeurs saisies ici restent dans le codebook.
           </p>
 
           <div className={styles.infoBox}>
@@ -3213,11 +3213,11 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
 
           <h3 className={styles.subsectionTitle}>Préparer le dépôt</h3>
           <p className={styles.p}>
-            En bas de l'onglet, <strong>« Préparer le dépôt »</strong> rassemble dans une archive (.zip) ce qu'il faut déposer dans un entrepôt de données. L'archive est fabriquée dans votre navigateur : les fichiers que vous ajoutez restent sur votre ordinateur, et MindCraft ne dépose rien lui-même.
+            En bas de l'onglet, <strong>« Préparer le dépôt »</strong> rassemble dans une archive (.zip) ce qu'il faut déposer dans un entrepôt de données. L'archive est fabriquée dans votre navigateur : les fichiers que vous ajoutez restent sur votre ordinateur, et MindCraft research ne dépose rien lui-même.
           </p>
           <ol style={{ margin: '6px 0 12px 0', paddingLeft: 20, fontSize: 14, lineHeight: 1.8 }}>
             <li><strong>Fichiers</strong> : données (questionnaires, essais, tâches externes), codebook, structure de l'étude (JSON), préenregistrement verrouillé et tableau des écarts, cahier de labo (décoché au départ : relisez-le, il peut citer des participants). « Aperçu » montre chaque fichier tel qu'il sera dans l'archive ; « Remplacer » met votre propre version à la place (par exemple des données déjà nettoyées). Ajoutez vos fichiers (scripts R ou Python, résultats, matériel) avec une phrase de description.</li>
-            <li><strong>Données</strong> : uniquement les participants ayant terminé ; identifiants remplacés par des numéros (P001, P002…), les mêmes dans tous les fichiers — recommandé, car l'identifiant peut être l'identifiant Prolific —, avec une table de correspondance à garder pour vous ; choix des colonnes (les colonnes sensibles sont signalées : réponses libres, dates et heures exactes, dates, codes aléatoires, fichiers envoyés, informations du navigateur) ; exclusion de participants, avec leur raison. Rien n'est supprimé dans MindCraft.</li>
+            <li><strong>Données</strong> : uniquement les participants ayant terminé ; identifiants remplacés par des numéros (P001, P002…), les mêmes dans tous les fichiers — recommandé, car l'identifiant peut être l'identifiant Prolific —, avec une table de correspondance à garder pour vous ; choix des colonnes (les colonnes sensibles sont signalées : réponses libres, dates et heures exactes, dates, codes aléatoires, fichiers envoyés, informations du navigateur) ; exclusion de participants, avec leur raison. Rien n'est supprimé dans MindCraft research.</li>
             <li><strong>README</strong> : produit à partir des métadonnées de l'onglet et de la liste des fichiers (auteurs, citation, méthode, fichiers, données, anonymisation, licence, logiciel), puis modifiable librement. Complétez la citation une fois le DOI obtenu.</li>
             <li><strong>Vérifier et télécharger</strong> : trois cases à cocher sur l'anonymat et le droit de déposer, puis téléchargement de l'archive. Une entrée automatique du cahier de labo garde la trace du paquet : fichiers, identifiants remplacés, participants exclus et raisons.</li>
           </ol>
@@ -3226,7 +3226,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
           </p>
 
           <div className={styles.tipBox}>
-            <strong>Bonne pratique :</strong> Renseignez ces métadonnées avant de lancer la collecte. Le préenregistrement (onglet « Préenregistrement » de MindCraft, AsPredicted ou OSF) est une pratique fortement recommandée en psychologie expérimentale pour distinguer les analyses confirmatoires des exploratoires.
+            <strong>Bonne pratique :</strong> Renseignez ces métadonnées avant de lancer la collecte. Le préenregistrement (onglet « Préenregistrement » de MindCraft research, AsPredicted ou OSF) est une pratique fortement recommandée en psychologie expérimentale pour distinguer les analyses confirmatoires des exploratoires.
           </div>
         </section>
 
@@ -3236,19 +3236,19 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
             <span className={styles.sectionIcon}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M14 17H4v-2h10v2zm6-4H4v-2h16v2zm0-4H4V7h16v2zM6 19h12v2H6v-2z"/></svg>
             </span>
-            17. Citer MindCraft
+            17. Citer MindCraft research
           </h2>
 
-          <EnBref>Citez la version de MindCraft utilisée pendant votre collecte. La fenêtre de citation fournit une référence prête à coller, et le codebook indique déjà la bonne version.</EnBref>
+          <EnBref>Citez la version de MindCraft research utilisée pendant votre collecte. La fenêtre de citation fournit une référence prête à coller, et le codebook indique déjà la bonne version.</EnBref>
 
           <p className={styles.p}>
-            Si MindCraft a contribué à vos travaux de recherche, d'enseignement ou de pratique, merci de citer la plateforme. La citation est essentielle pour la <strong>reconnaissance scientifique</strong> du logiciel libre, et elle aide à pérenniser le projet auprès des financeurs académiques.
+            Si MindCraft research a contribué à vos travaux de recherche, d'enseignement ou de pratique, merci de citer la plateforme. La citation est essentielle pour la <strong>reconnaissance scientifique</strong> du logiciel libre, et elle aide à pérenniser le projet auprès des financeurs académiques.
           </p>
 
           <div className={styles.subsection}>
             <h3 className={styles.subsectionTitle}>Quelle version citer ?</h3>
             <p className={styles.p}>
-              Citez la version de MindCraft <strong>utilisée pendant la collecte</strong> de votre étude. Chaque version garde sa propre référence et reste citable.
+              Citez la version de MindCraft research <strong>utilisée pendant la collecte</strong> de votre étude. Chaque version garde sa propre référence et reste citable.
             </p>
             <table className={styles.table}>
               <thead>
@@ -3268,7 +3268,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
           <div className={styles.subsection}>
             <h3 className={styles.subsectionTitle}>Identifiants pérennes</h3>
             <p className={styles.p}>
-              Chaque version publiée de MindCraft est associée à plusieurs identifiants permanents, indépendants de l'URL d'hébergement actuel :
+              Chaque version publiée de MindCraft research est associée à plusieurs identifiants permanents, indépendants de l'URL d'hébergement actuel :
             </p>
             <table className={styles.table}>
               <thead>
@@ -3306,10 +3306,10 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
             </p>
             <ul className={styles.list}>
               <li>
-                <strong>Page « À propos »</strong>, section « Citer MindCraft » — citation APA en clair (avec titre en italique) accompagnée du bouton pour obtenir aussi BibTeX et RIS.
+                <strong>Page « À propos »</strong>, section « Citer MindCraft research » — citation APA en clair (avec titre en italique) accompagnée du bouton pour obtenir aussi BibTeX et RIS.
               </li>
               <li>
-                <strong>Onglet « Export »</strong> de chaque étude — bandeau de rappel « Pensez à citer MindCraft » avec le bouton de citation, affiché juste après la grille des exports de données.
+                <strong>Onglet « Export »</strong> de chaque étude — bandeau de rappel « Pensez à citer MindCraft research » avec le bouton de citation, affiché juste après la grille des exports de données.
               </li>
             </ul>
             <p className={styles.p}>
@@ -3328,7 +3328,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
           <div className={styles.subsection}>
             <h3 className={styles.subsectionTitle}>Quand citer la plateforme ?</h3>
             <ul className={styles.list}>
-              <li>Dans la section <em>Méthode</em> ou <em>Matériel</em> de tout article publié à partir de données collectées via MindCraft</li>
+              <li>Dans la section <em>Méthode</em> ou <em>Matériel</em> de tout article publié à partir de données collectées via MindCraft research</li>
               <li>Dans les annexes ou le matériel supplémentaire d'un mémoire ou d'une thèse</li>
               <li>Dans le README d'un dépôt (Recherche Data Gouv, Zenodo, GitHub…) où vous partagez les données ou le protocole</li>
               <li>Dans tout rapport, présentation ou poster scientifique exploitant les fonctionnalités de la plateforme</li>
@@ -3371,7 +3371,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
               <div className={styles.stepNum}>1</div>
               <div className={styles.stepBody}>
                 <p className={styles.stepTitle}>Inviter un collaborateur</p>
-                <p className={styles.stepDesc}>Depuis la page du projet, cliquez sur « Inviter » dans la section Équipe. Entrez l'email et le rôle. L'invitation est valable 48h. <strong>La personne invitée n'a pas besoin d'avoir déjà un compte MindCraft</strong> : si l'email ne correspond à aucun compte, elle pourra en créer un depuis le lien d'invitation.</p>
+                <p className={styles.stepDesc}>Depuis la page du projet, cliquez sur « Inviter » dans la section Équipe. Entrez l'email et le rôle. L'invitation est valable 48h. <strong>La personne invitée n'a pas besoin d'avoir déjà un compte MindCraft research</strong> : si l'email ne correspond à aucun compte, elle pourra en créer un depuis le lien d'invitation.</p>
               </div>
             </div>
             <div className={styles.step}>
@@ -3398,7 +3398,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
             19. Repères visuels
           </h2>
 
-          <EnBref>Un aide-mémoire : ce que veut dire chaque symbole dans MindCraft, et à quel niveau il apparaît.</EnBref>
+          <EnBref>Un aide-mémoire : ce que veut dire chaque symbole dans MindCraft research, et à quel niveau il apparaît.</EnBref>
 
           <p className={styles.p}>
             Chaque symbole a <strong>un seul sens</strong>, quel que soit l'endroit où il apparaît — d'une étude entière jusqu'à une simple ligne de matrice. Apprenez-le une fois : il veut toujours dire la même chose. Le tableau indique à quels niveaux on retrouve chaque symbole (<span style={{ display: 'inline-block', width: 11, height: 11, borderRadius: '50%', background: 'var(--brand, #4F46E5)', verticalAlign: 'middle' }} /> = s'applique à ce niveau).
@@ -3541,7 +3541,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
         {/* ── 20. GLOSSAIRE ── */}
         <section id="section-20" className={styles.section}>
           <h2 className={styles.sectionTitle}>20. Glossaire</h2>
-          <EnBref>Les mots de MindCraft et de la recherche expérimentale, expliqués simplement.</EnBref>
+          <EnBref>Les mots de MindCraft research et de la recherche expérimentale, expliqués simplement.</EnBref>
           <table className={styles.table}>
             <thead>
               <tr><th>Mot</th><th>Ce que ça veut dire</th></tr>
@@ -3570,10 +3570,10 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
               <tr><td><strong>Préenregistrement</strong></td><td>Hypothèses et plan d'analyse écrits et figés avant la collecte.</td></tr>
               <tr><td><strong>Prévisualisation</strong></td><td>Passer l'étude pour la tester, sans rien enregistrer.</td></tr>
               <tr><td><strong>Quota, objectif</strong></td><td>Le nombre de participants prévus. L'accès se ferme quand ce nombre de personnes a commencé.</td></tr>
-              <tr><td><strong>Relais</strong></td><td>Le petit programme (<code>lsl-relay.py</code>) qui transmet les marqueurs de MindCraft à votre logiciel d'acquisition.</td></tr>
+              <tr><td><strong>Relais</strong></td><td>Le petit programme (<code>lsl-relay.py</code>) qui transmet les marqueurs de MindCraft research à votre logiciel d'acquisition.</td></tr>
               <tr><td><strong>Session, passation</strong></td><td>Le passage d'un participant dans l'étude, identifié par son <code>participantId</code>.</td></tr>
               <tr><td><strong>Stimulus</strong></td><td>Ce qui est présenté au participant dans une tâche : image, son, vidéo ou mot.</td></tr>
-              <tr><td><strong>Tâche interne / externe</strong></td><td>Interne : construite dans MindCraft. Externe : développée ailleurs et affichée ou appelée par MindCraft.</td></tr>
+              <tr><td><strong>Tâche interne / externe</strong></td><td>Interne : construite dans MindCraft research. Externe : développée ailleurs et affichée ou appelée par MindCraft research.</td></tr>
               <tr><td><strong>Temps de réaction (TR, RT)</strong></td><td>Le délai, en millisecondes, entre l'apparition du stimulus et la réponse.</td></tr>
             </tbody>
           </table>
@@ -3599,7 +3599,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
             <p className={styles.p}><strong>Ma condition d'affichage ne marche pas.</strong> Dans le champ « Valeur », indiquez le <em>code</em> du choix, pas le texte affiché (<a href="#section-9" className={styles.link}>9.2</a>).</p>
             <p className={styles.p}><strong>Mes marqueurs n'arrivent pas dans mon logiciel d'acquisition.</strong> Vérifiez que le relais tourne sur l'ordinateur du participant, puis que le flux « MindCraft-Markers » est détecté (<a href="#checklist-capteurs" className={styles.link}>6.9</a>).</p>
             <p className={styles.p}><strong>Une réponse commençant par « = » s'affiche mal dans Excel.</strong> Cochez « Protéger les CSV pour Excel » avant de télécharger (<a href="#section-15" className={styles.link}>section 15</a>).</p>
-            <p className={styles.p}><strong>Quelle version de MindCraft citer ?</strong> Celle utilisée pendant votre collecte (<a href="#section-17" className={styles.link}>section 17</a>).</p>
+            <p className={styles.p}><strong>Quelle version de MindCraft research citer ?</strong> Celle utilisée pendant votre collecte (<a href="#section-17" className={styles.link}>section 17</a>).</p>
           </div>
         </section>
 

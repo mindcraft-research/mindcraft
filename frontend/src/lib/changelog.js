@@ -50,7 +50,7 @@ export const CHANGELOG = [
     id: '2026-11-06-anonymisation',
     date: 'Novembre 2026',
     items: [
-      'Export : nouveau bouton « Vérifier les réponses libres ». MindCraft surligne ce qui pourrait identifier quelqu’un (nom, e-mail, téléphone, date…) ; vous choisissez ce qui est masqué. « Paul Durand » devient « [NOM] » dans les réponses aux questions de tous les exports (pas dans les résultats de tâches externes), et la vérification est notée dans le cahier de labo.',
+      'Export : nouveau bouton « Vérifier les réponses libres ». MindCraft research surligne ce qui pourrait identifier quelqu’un (nom, e-mail, téléphone, date…) ; vous choisissez ce qui est masqué. « Paul Durand » devient « [NOM] » dans les réponses aux questions de tous les exports (pas dans les résultats de tâches externes), et la vérification est notée dans le cahier de labo.',
     ],
   },
   {
@@ -101,7 +101,7 @@ export const CHANGELOG = [
     id: '2026-11-01-apercu',
     date: 'Novembre 2026',
     items: [
-      'Faire relire une étude : « Lien participation » donne un lien d’aperçu à envoyer à des collègues, même sans compte MindCraft. Les anciens liens « ?preview=1 » ne fonctionnent plus : utilisez le bouton « Prévisualiser » ou ce nouveau lien.',
+      'Faire relire une étude : « Lien participation » donne un lien d’aperçu à envoyer à des collègues, même sans compte MindCraft research. Les anciens liens « ?preview=1 » ne fonctionnent plus : utilisez le bouton « Prévisualiser » ou ce nouveau lien.',
     ],
   },
   {
@@ -158,7 +158,7 @@ export const CHANGELOG = [
     id: '2026-10-23',
     date: 'Octobre 2026',
     items: [
-      'Importer une étude : dans un projet, créez une étude à partir d’un fichier .json ou .zip exporté de MindCraft (ou écrit selon le format documenté). Un aperçu montre ce qui sera créé avant de valider ; l’étude arrive en brouillon.',
+      'Importer une étude : dans un projet, créez une étude à partir d’un fichier .json ou .zip exporté de MindCraft research (ou écrit selon le format documenté). Un aperçu montre ce qui sera créé avant de valider ; l’étude arrive en brouillon.',
       'Onglet Export : « Structure + fichiers (ZIP) » emporte aussi les images, sons et vidéos de l’étude, pour la recréer à l’identique.',
     ],
   },
@@ -166,8 +166,8 @@ export const CHANGELOG = [
     id: '2026-10-20',
     date: 'Octobre 2026',
     items: [
-      'MindCraft passe en v0.2.0, version de référence à partir du 19 octobre 2026 : préenregistrement, cahier de laboratoire et préparation du dépôt des données.',
-      'Citer MindCraft : citez la version utilisée pendant votre collecte (v0.1.0 avant le 19 octobre 2026, v0.2.0 ensuite). Le codebook et le README de dépôt l’indiquent automatiquement.',
+      'MindCraft research passe en v0.2.0, version de référence à partir du 19 octobre 2026 : préenregistrement, cahier de laboratoire et préparation du dépôt des données.',
+      'Citer MindCraft research : citez la version utilisée pendant votre collecte (v0.1.0 avant le 19 octobre 2026, v0.2.0 ensuite). Le codebook et le README de dépôt l’indiquent automatiquement.',
     ],
   },
   {
@@ -181,7 +181,7 @@ export const CHANGELOG = [
     id: '2026-10-17',
     date: 'Octobre 2026',
     items: [
-      'Onglet Open Science : décrivez aussi vos données (auteurs, contact, licence, accès, période de collecte, recrutement, anonymisation…), comme le demandent les entrepôts de données. MindCraft propose ce qu’il peut déduire de l’étude ; vous validez et modifiez.',
+      'Onglet Open Science : décrivez aussi vos données (auteurs, contact, licence, accès, période de collecte, recrutement, anonymisation…), comme le demandent les entrepôts de données. MindCraft research propose ce qu’il peut déduire de l’étude ; vous validez et modifiez.',
     ],
   },
   {
@@ -206,7 +206,7 @@ export const CHANGELOG = [
     date: 'Octobre 2026',
     items: [
       'Nouvel onglet « Cahier de labo » : notez passations, incidents et décisions. Chaque note est datée et ne se modifie plus.',
-      'Dès le premier participant, MindCraft garde une copie de l’étude telle que vue par les participants.',
+      'Dès le premier participant, MindCraft research garde une copie de l’étude telle que vue par les participants.',
       'Plus d’erreur quand beaucoup de participants arrivent en même temps (en amphi, par exemple).',
       'Export : option « Uniquement les participants ayant terminé », et type d’appareil en option.',
       'Design : délai après lequel une passation inachevée est comptée comme abandonnée.',

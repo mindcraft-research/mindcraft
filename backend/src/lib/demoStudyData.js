@@ -25,7 +25,7 @@ const { INCLUDE_ETUDE_COMPLETE, empreinteEtude, empreinteCourte } = require('./f
 const { structureEtude, empreintePrereg, nouveauJeton, MODELE_OSF } = require('./prereg')
 
 const JOUR = 24 * 60 * 60 * 1000
-const MENTION_FICTIF = 'Données fictives, générées pour la démonstration de MindCraft.'
+const MENTION_FICTIF = 'Données fictives, générées pour la démonstration de MindCraft research.'
 
 // ── Hasard reproductible ─────────────────────────────────────────────────────
 function generateur(graine) {
@@ -62,7 +62,7 @@ const AUTEURS = [
 function reponsesPrereg(n) {
   return {
     title: 'Connexion à la nature et catégorisation animal / végétal (étude FICTIVE de démonstration)',
-    description: `ÉTUDE FICTIVE, créée pour la démonstration de MindCraft : ce préenregistrement, les participants et les données n'existent pas.\n\n`
+    description: `ÉTUDE FICTIVE, créée pour la démonstration de MindCraft research : ce préenregistrement, les participants et les données n'existent pas.\n\n`
       + 'Nous examinons si une courte tâche de catégorisation de mots (animal ou végétal) augmente le sentiment de connexion à la nature, par rapport à un groupe contrôle qui ne fait pas la tâche. '
       + 'Les participants répondent ensuite à des questions sur leurs attitudes et leurs pratiques environnementales.',
     hypotheses: 'H1. Les participants du groupe expérimental (tâche de catégorisation) rapportent un sentiment de connexion à la nature (question Echelle1) plus élevé que ceux du groupe contrôle.\n'
@@ -70,10 +70,10 @@ function reponsesPrereg(n) {
     studyType: 'experiment',
     blinding: ['participants', 'analysts'],
     studyDesign: 'Plan inter-sujets à un facteur (2 conditions) :\n- Groupe (inter-sujets) : Groupe expérimental, Groupe contrôle\nLe groupe expérimental fait la tâche de catégorisation ; le groupe contrôle passe directement au débriefing.',
-    randomization: 'Attribution aléatoire et équilibrée des participants aux deux groupes, réalisée automatiquement par MindCraft. Ordre des essais de la tâche tiré au hasard pour chaque participant.',
+    randomization: 'Attribution aléatoire et équilibrée des participants aux deux groupes, réalisée automatiquement par MindCraft research. Ordre des essais de la tâche tiré au hasard pour chaque participant.',
     existingData: 'beforeCreation',
     existingDataExplanation: 'Aucune donnée n\'a été collectée avant le verrouillage de ce préenregistrement.',
-    dataCollection: 'Passation en ligne sur MindCraft, par un lien diffusé sur la liste de diffusion (fictive) des étudiants de l\'Université Imaginaire, et en salle informatique lors de séances encadrées. '
+    dataCollection: 'Passation en ligne sur MindCraft research, par un lien diffusé sur la liste de diffusion (fictive) des étudiants de l\'Université Imaginaire, et en salle informatique lors de séances encadrées. '
       + 'Critères d\'inclusion : être majeur, parler français. Aucune rémunération. Durée : environ 25 minutes.',
     sampleSize: `${n} participants ayant terminé l'étude (${n / 2} par groupe).`,
     sampleSizeRationale: 'Étude pilote : pas d\'analyse de puissance. L\'effectif est fixé par le nombre de créneaux de salle disponibles sur le semestre. Les résultats serviront à estimer la taille d\'effet d\'une étude confirmatoire.',
@@ -111,7 +111,7 @@ const PHRASES_RECIT = [
   'Cette expérience a changé ma façon de voir la nature : je la vois moins comme un décor et davantage comme un ensemble d\'êtres vivants.',
   'Je repense souvent à ces quelques jours quand je dois faire un choix qui a des conséquences sur l\'environnement.',
   'Il m\'arrive désormais de proposer à mes proches des week-ends sans voiture, en train et à pied.',
-  'Ce récit est fictif : il a été écrit pour l\'étude de démonstration de MindCraft.',
+  'Ce récit est fictif : il a été écrit pour l\'étude de démonstration de MindCraft research.',
 ]
 const MOTS_NATURE = ['arbre', 'forêt', 'oiseau', 'calme', 'eau', 'liberté', 'montagne', 'fleur', 'respiration', 'soleil', 'vent', 'animaux', 'fragile', 'vert', 'silence']
 const LIEUX = ['jardin', 'parc', 'quartier', 'balcon', 'village']
@@ -503,8 +503,8 @@ async function remplirDemo(prisma, { studyId, userId, maintenant = new Date() })
         collectionStart: jour(debut),
         collectionEnd: jour(finCollecte),
         sampleSize: `${termines} participants ont terminé l'étude (${sessions.length} l'ont commencée : 3 abandons et 1 refus de consentement). Données fictives.`,
-        population: 'Étudiants majeurs et francophones de l\'Université Imaginaire (fictive), recrutés par liste de diffusion et en salle informatique. Passation en ligne sur MindCraft, en français.',
-        anonymisation: 'MindCraft n’enregistre ni le nom, ni l’adresse e-mail, ni l’adresse IP des participants : seulement un identifiant de participant tiré au hasard et le type d’appareil. Les réponses libres ont été relues avant le dépôt. (Données fictives.)',
+        population: 'Étudiants majeurs et francophones de l\'Université Imaginaire (fictive), recrutés par liste de diffusion et en salle informatique. Passation en ligne sur MindCraft research, en français.',
+        anonymisation: 'MindCraft research n’enregistre ni le nom, ni l’adresse e-mail, ni l’adresse IP des participants : seulement un identifiant de participant tiré au hasard et le type d’appareil. Les réponses libres ont été relues avant le dépôt. (Données fictives.)',
         funding: 'Aucun (étude fictive).',
         studyEthicsNumber: 'DEMO-0000 (numéro fictif)',
         keywords: ['démonstration', 'données fictives', 'connexion à la nature', 'catégorisation'],

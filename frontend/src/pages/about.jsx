@@ -12,7 +12,7 @@ export default function AboutPage() {
   return (
     <StaticLayout title="À propos">
       <div className={styles.pageHeader}>
-        <h1 className={styles.pageTitle}>À propos de MindCraft</h1>
+        <h1 className={styles.pageTitle}>À propos de MindCraft research</h1>
         <p className={styles.pageLead}>
           Une plateforme libre, conçue pour les étudiant(e)s et les chercheur(e)s en sciences humaines, sociales et comportementales.
         </p>
@@ -27,7 +27,7 @@ export default function AboutPage() {
             Objectif
           </h2>
           <p className={styles.p}>
-            MindCraft est une plateforme dédiée à la conception et à la collecte de données expérimentales en psychologie et en sciences comportementales. Elle a été pensée pour rendre l'expérimentation accessible à toutes et à tous — sans compétences en programmation, sans coût logiciel. L'analyse des données reste à la charge du/de la chercheur(e), qui pourra exploiter les exports (CSV, Excel, codebook PDF) avec les outils statistiques de son choix (R, Python, JASP, SPSS…).
+            MindCraft research est une plateforme dédiée à la conception et à la collecte de données expérimentales en psychologie et en sciences comportementales. Elle a été pensée pour rendre l'expérimentation accessible à toutes et à tous — sans compétences en programmation, sans coût logiciel. L'analyse des données reste à la charge du/de la chercheur(e), qui pourra exploiter les exports (CSV, Excel, codebook PDF) avec les outils statistiques de son choix (R, Python, JASP, SPSS…).
           </p>
           <p className={styles.p}>
             La plateforme s'adresse aux <strong>étudiant(e)s</strong> (licence, master, doctorat), aux <strong>chercheur(e)s</strong> et aux <strong>praticien(ne)s</strong>, qu'ils ou elles travaillent en institution académique ou en structure indépendante. Son utilisation est strictement réservée à des <strong>projets non commerciaux</strong>.
@@ -48,7 +48,7 @@ export default function AboutPage() {
             <li><strong>Praticien(ne)s</strong> en psychologie, sciences comportementales ou disciplines connexes, dans un cadre non lucratif</li>
           </ul>
           <div className={styles.warnBox}>
-            <strong>Usage exclusivement non commercial.</strong> MindCraft est mis à disposition gratuitement pour des projets de recherche. Toute utilisation à des fins commerciales est interdite.
+            <strong>Usage exclusivement non commercial.</strong> MindCraft research est mis à disposition gratuitement pour des projets de recherche. Toute utilisation à des fins commerciales est interdite.
           </div>
         </section>
 
@@ -62,7 +62,7 @@ export default function AboutPage() {
           <ul className={styles.list}>
             <li><strong>Accessibilité</strong> — Aucune compétence en programmation requise. Interface intuitive pour créer des études complexes.</li>
             <li><strong>Reproductibilité</strong> — Support natif des pratiques open science : préenregistrement, DOI, données ouvertes, mots-clés.</li>
-            <li><strong>Protection des données</strong> — Conformité RGPD. Données hébergées en France. Aucune donnée d'identification des participants collectée par MindCraft (identifiant aléatoire, ni nom ni e-mail).</li>
+            <li><strong>Protection des données</strong> — Conformité RGPD. Données hébergées en France. Aucune donnée d'identification des participants collectée par MindCraft research (identifiant aléatoire, ni nom ni e-mail).</li>
             <li><strong>Collaboration</strong> — Gestion d'équipes avec rôles (propriétaire, éditeur, lecteur) intégrée.</li>
             <li><strong>Transparence</strong> — Projet ouvert, développé sans but commercial.</li>
           </ul>
@@ -105,7 +105,7 @@ export default function AboutPage() {
             Contributeurs &amp; remerciements
           </h2>
           <p className={styles.p}>
-            MindCraft est un projet ouvert. Il avance grâce aux retours, aux tests et aux idées de sa communauté.
+            MindCraft research est un projet ouvert. Il avance grâce aux retours, aux tests et aux idées de sa communauté.
           </p>
 
           <div className={styles.contribGrid}>
@@ -116,7 +116,7 @@ export default function AboutPage() {
                 <div className={styles.contribPersonText}>
                   <p className={styles.contribName}>Dayle David</p>
                   <p className={styles.contribRole}>Conception, développement et maintenance</p>
-                  <p className={styles.contribAffil}>LP3C — Université Rennes 2</p>
+                  <p className={styles.contribAffil}>MCF en psychologie sociale expérimentale</p>
                 </div>
               </div>
             </div>
@@ -284,10 +284,10 @@ export default function AboutPage() {
             <span className={styles.sectionIcon}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6 17h3l2-4V7H5v6h3l-2 4zm8 0h3l2-4V7h-6v6h3l-2 4z"/></svg>
             </span>
-            Citer MindCraft
+            Citer MindCraft research
           </h2>
           <p className={styles.p}>
-            Si vous utilisez MindCraft dans le cadre d'une publication scientifique, d'un mémoire, d'une thèse ou d'un rapport, nous vous remercions de citer la plateforme. La citation est essentielle pour la <strong>reconnaissance scientifique</strong> du logiciel libre et soutient la pérennité du projet.
+            Si vous utilisez MindCraft research dans le cadre d'une publication scientifique, d'un mémoire, d'une thèse ou d'un rapport, nous vous remercions de citer la plateforme. La citation est essentielle pour la <strong>reconnaissance scientifique</strong> du logiciel libre et soutient la pérennité du projet.
           </p>
 
           <h3 className={styles.subsectionTitle} style={{ marginTop: '1.5em' }}>
@@ -413,12 +413,12 @@ export default function AboutPage() {
             Publications
           </h2>
           <p className={styles.p}>
-            Cette section recense les travaux scientifiques liés à MindCraft, organisés en deux catégories : les productions <em>portant sur</em> la plateforme elle-même, et les publications externes qui l'ont <em>utilisée</em> pour collecter leurs données.
+            Cette section recense les travaux scientifiques liés à MindCraft research, organisés en deux catégories : les productions <em>portant sur</em> la plateforme elle-même, et les publications externes qui l'ont <em>utilisée</em> pour collecter leurs données.
           </p>
 
           {/* ── 1. Productions associées à MindCraft ────────────────── */}
           <h3 className={styles.subsectionTitle} style={{ marginTop: '1.5em' }}>
-            Productions associées à MindCraft
+            Productions associées à MindCraft research
           </h3>
           <p className={styles.p} style={{ marginTop: 8 }}>
             Travaux scientifiques portant sur la plateforme elle-même (méthodologie, validation technique, comparaison avec d'autres outils, etc.).
@@ -431,7 +431,7 @@ export default function AboutPage() {
                 Benchmark de précision temporelle
               </p>
               <p className={styles.publicationMeta}>
-                David, D. (2026). <em>Validation de la précision temporelle de MindCraft — Premier rapport de benchmark</em> [Rapport technique]. Université Rennes 2.
+                David, D. (2026). <em>Validation de la précision temporelle de MindCraft — Premier rapport de benchmark</em> [Rapport technique].
               </p>
               <p className={styles.publicationLinks}>
                 <a
@@ -457,7 +457,7 @@ export default function AboutPage() {
           <ul className={styles.publicationsList}>
             <li className={styles.publicationItem}>
               <p className={styles.publicationTitle}>
-                Présentation générale de MindCraft
+                Présentation générale de MindCraft research
               </p>
               <p className={styles.publicationMeta}>
                 David, D. (2026). <em>MindCraft : une plateforme open-source de conception de questionnaires et d{'’'}expériences comportementales en ligne sans programmation</em> [Working paper]. HAL. ⟨hal-05652853⟩
@@ -481,17 +481,17 @@ export default function AboutPage() {
 
           {/* ── 2. Publications utilisant MindCraft ─────────────────── */}
           <h3 className={styles.subsectionTitle} style={{ marginTop: '2em' }}>
-            Publications utilisant MindCraft
+            Publications utilisant MindCraft research
           </h3>
           <p className={styles.p} style={{ marginTop: 8 }}>
-            Travaux de recherche externes qui ont utilisé MindCraft pour la conception ou la collecte de leurs données expérimentales.
+            Travaux de recherche externes qui ont utilisé MindCraft research pour la conception ou la collecte de leurs données expérimentales.
           </p>
           <p className={styles.p} style={{ fontStyle: 'italic', color: 'var(--text-muted)' }}>
             Aucune publication recensée pour l'instant.
           </p>
 
           <div className={styles.tipBox} style={{ marginTop: '1.5em' }}>
-            <strong>Vous avez publié un travail utilisant MindCraft ?</strong> Écrivez-nous à <a href="mailto:contact@mindcraft-research.fr" className={styles.link}>contact@mindcraft-research.fr</a> pour être listé·e dans cette section.
+            <strong>Vous avez publié un travail utilisant MindCraft research ?</strong> Écrivez-nous à <a href="mailto:contact@mindcraft-research.fr" className={styles.link}>contact@mindcraft-research.fr</a> pour être listé·e dans cette section.
           </div>
         </section>
 

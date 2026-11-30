@@ -40,7 +40,7 @@
   <!-- Nom -->
   <text x="600" y="320" text-anchor="middle"
         font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
-        font-size="80" font-weight="700" fill="white" letter-spacing="-1">MindCraft</text>
+        font-size="80" font-weight="700" fill="white" letter-spacing="-1">MindCraft<tspan font-weight="400" fill="rgba(199,210,254,0.85)"> research</tspan></text>
 
   <!-- Tagline -->
   <text x="600" y="390" text-anchor="middle"

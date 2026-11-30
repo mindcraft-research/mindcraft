@@ -37,14 +37,14 @@ export default function ResetPasswordPage() {
           <span className={styles.leftLogoMark}>
             <FlaskLogo size={16} />
           </span>
-          <span className={styles.leftLogoText}>MindCraft</span>
+          <span className={styles.leftLogoText}>MindCraft<span className="mc-research">research</span></span>
         </Link>
         <div className={styles.leftContent}>
           <h2 className={styles.leftTitle}>Nouveau mot de passe</h2>
           <p className={styles.leftSubtitle}>Choisissez un mot de passe s&eacute;curis&eacute; pour votre compte.</p>
         </div>
         <p className={styles.leftFooter}>
-          &copy; 2026 MindCraft &middot;{' '}
+          &copy; 2026 MindCraft research &middot;{' '}
           <a
             href="https://github.com/mindcraft-research/mindcraft/blob/main/LICENSE"
             target="_blank"
