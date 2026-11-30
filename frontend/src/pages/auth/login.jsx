@@ -106,10 +106,10 @@ export default function LoginPage() {
           </p>
           <div className={styles.leftFeatures}>
             {[
-              { emoji: '📝', text: 'Implémentation de questionnaires' },
-              { emoji: '🧠', text: 'Conception de tâche comportementale' },
-              { emoji: '📊', text: "Extraction des données avec synthèse de l'étude" },
-              { emoji: '🔒', text: 'Protection des données RGPD et stockage en France' },
+              { emoji: '🔒', text: 'Préenregistrement verrouillé et vérifiable' },
+              { emoji: '🧪', text: 'Questionnaires et tâches, sans code' },
+              { emoji: '📓', text: 'Cahier de laboratoire daté et signé' },
+              { emoji: '📦', text: 'Données prêtes à déposer, conformes au RGPD' },
             ].map((f) => (
               <div key={f.text} className={styles.leftFeature}>
                 <span className={styles.leftFeatureEmoji}>{f.emoji}</span>

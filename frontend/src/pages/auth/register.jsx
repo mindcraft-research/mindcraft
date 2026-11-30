@@ -74,10 +74,10 @@ export default function RegisterPage() {
           </p>
           <div className={styles.leftFeatures}>
             {[
-              { emoji: '👥', text: 'Projets collaboratifs' },
-              { emoji: '🔀', text: 'Contrebalancement automatique' },
-              { emoji: '⚡', text: 'Collecte Prolific en un clic' },
-              { emoji: '🔒', text: 'Données RGPD conformes' },
+              { emoji: '🔒', text: 'Préenregistrement verrouillé et vérifiable' },
+              { emoji: '🧪', text: 'Questionnaires et tâches, sans code' },
+              { emoji: '📓', text: 'Cahier de laboratoire daté et signé' },
+              { emoji: '📦', text: 'Données prêtes à déposer, conformes au RGPD' },
             ].map((f) => (
               <div key={f.text} className={styles.leftFeature}>
                 <span className={styles.leftFeatureEmoji}>{f.emoji}</span>
