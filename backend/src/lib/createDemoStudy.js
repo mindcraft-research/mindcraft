@@ -1,11 +1,24 @@
 /**
  * Creates a demo study for a new user from the template.
- * Called during user registration.
+ * Called during user registration, and on request for an existing account
+ * (« Recréer l'étude de démonstration », route POST /api/projects/demo).
+ *
+ * Avec `complete` (par défaut), l'étude est ensuite remplie de données
+ * fictives (lib/demoStudyData.js) : préenregistrement verrouillé, collecte
+ * terminée, cahier de labo, écarts, description Open Science. Un échec de ce
+ * remplissage ne bloque pas la création de l'étude elle-même.
  */
 const template = require('./demoStudyTemplate.json')
 const { seedDemoMedia } = require('./seedDemoMedia')
+const { remplirDemo } = require('./demoStudyData')
 
-async function createDemoStudy(prisma, userId) {
+// Nom exact du projet : sert aussi à exclure les démos des statistiques
+// (routes/admin.js) et à limiter leur nombre par compte (routes/projects.js).
+const NOM_PROJET_DEMO = 'Démo MindCraft'
+const NOM_ETUDE ='Étude de démonstration (données fictives)'
+const MENTION = ' Les participants, les réponses, le préenregistrement et le cahier de labo de cette étude sont fictifs.'
+
+async function createDemoStudy(prisma, userId, { complete = true, maintenant = new Date(), log = console } = {}) {
   // 0. Seed demo media files into the DB if missing (idempotent)
   // Ensures IMAGE/AUDIO/MEDIA_RADIO/MEDIA_CHECKBOX questions of the
   // template have their underlying files available, even on a fresh
@@ -20,7 +33,10 @@ async function createDemoStudy(prisma, userId) {
   // 1. Create project
   const project = await prisma.project.create({
     data: {
-      name: 'Démo MindCraft',
+      name: NOM_PROJET_DEMO,
+      // Démo complète (données fictives) : la carte du projet ne propose pas
+      // de la remplacer (frontend/src/pages/dashboard.jsx).
+      ...(complete ? { metadata: { demo: 'complete' } } : {}),
       description: 'Projet de démonstration — explorez toutes les fonctionnalités de la plateforme. Vous pouvez le supprimer à tout moment.',
       ownerId: userId,
     },
@@ -29,8 +45,8 @@ async function createDemoStudy(prisma, userId) {
   // 2. Create study
   const study = await prisma.study.create({
     data: {
-      name: template.name,
-      description: template.description,
+      name: complete ? NOM_ETUDE : template.name,
+      description: complete ? `${template.description}${MENTION}` : template.description,
       metadata: template.metadata || {},
       projectId: project.id,
     },
@@ -156,7 +172,16 @@ async function createDemoStudy(prisma, userId) {
     },
   })
 
+  // 6. Données fictives : préenregistrement, collecte, cahier de labo…
+  if (complete) {
+    try {
+      await remplirDemo(prisma, { studyId: study.id, userId, maintenant })
+    } catch (err) {
+      log.error?.('[createDemoStudy] remplirDemo failed:', err.message)
+    }
+  }
+
   return { project, study }
 }
 
-module.exports = { createDemoStudy }
+module.exports = { createDemoStudy, NOM_PROJET_DEMO }

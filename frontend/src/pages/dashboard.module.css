@@ -133,6 +133,20 @@
   color: var(--text-muted);
 }
 
+/* Ancienne démo : proposition de la remplacer par la démo complète */
+.demoUpdate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-secondary, var(--text-muted));
+}
+.demoUpdate button { flex-shrink: 0; }
+
 /* ─── ÉTAT VIDE ──────────────────────────────────────────────────────────────── */
 .emptyState {
   text-align: center;
