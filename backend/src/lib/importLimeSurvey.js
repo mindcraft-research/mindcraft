@@ -721,16 +721,16 @@ function convertirLimeSurvey(xml, { fichiers = null } = {}) {
     const ajoute = /ajouté|présenté|une matrice/.test(quoi)
     avertissements.push(`${ajoute ? 'À vérifier' : 'Non repris'} — ${quoi} : ${liste(codes)}.`)
   }
-  if (conditionsNonConverties.length) avertissements.push(`Conditions trop complexes, non reprises ou reprises en partie : ${liste([...new Set(conditionsNonConverties)])}. À refaire dans MindCraft (sinon ces questions s'affichent plus souvent que prévu).`)
+  if (conditionsNonConverties.length) avertissements.push(`Conditions trop complexes, non reprises ou reprises en partie : ${liste([...new Set(conditionsNonConverties)])}. À refaire dans MindCraft research (sinon ces questions s'affichent plus souvent que prévu).`)
   if (conditionsGroupeNonConverties.length) avertissements.push(`Conditions de groupe non reprises : ${liste(conditionsGroupeNonConverties)}.`)
-  if (tableauxRecodes.length) avertissements.push(`Tableaux (${liste(tableauxRecodes)}) : MindCraft enregistre le numéro de la colonne (1, 2, 3…), et non le code LimeSurvey de la réponse.`)
-  if (formules) avertissements.push(`${formules} formule${formules > 1 ? 's' : ''} LimeSurvey ({if(…)}, {sum(…)}…) dans les textes : non calculée${formules > 1 ? 's' : ''} par MindCraft, à remplacer.`)
+  if (tableauxRecodes.length) avertissements.push(`Tableaux (${liste(tableauxRecodes)}) : MindCraft research enregistre le numéro de la colonne (1, 2, 3…), et non le code LimeSurvey de la réponse.`)
+  if (formules) avertissements.push(`${formules} formule${formules > 1 ? 's' : ''} LimeSurvey ({if(…)}, {sum(…)}…) dans les textes : non calculée${formules > 1 ? 's' : ''} par MindCraft research, à remplacer.`)
   if (imagesAbsentes.size) {
     const n = imagesAbsentes.size
-    avertissements.push(`${n} image${n > 1 ? 's' : ''} ${fichiers ? `absente${n > 1 ? 's' : ''} de l'archive` : `restée${n > 1 ? 's' : ''} sur LimeSurvey`} (${liste([...imagesAbsentes])}) : non reprise${n > 1 ? 's' : ''}. ${fichiers ? 'Ajoutez-les au .zip, ou' : 'Pour les reprendre, importez un .zip contenant le .lss et les images (export des « ressources » du questionnaire dans LimeSurvey) ; sinon'} ajoutez-les dans MindCraft avec une question « Image ».`)
+    avertissements.push(`${n} image${n > 1 ? 's' : ''} ${fichiers ? `absente${n > 1 ? 's' : ''} de l'archive` : `restée${n > 1 ? 's' : ''} sur LimeSurvey`} (${liste([...imagesAbsentes])}) : non reprise${n > 1 ? 's' : ''}. ${fichiers ? 'Ajoutez-les au .zip, ou' : 'Pour les reprendre, importez un .zip contenant le .lss et les images (export des « ressources » du questionnaire dans LimeSurvey) ; sinon'} ajoutez-les dans MindCraft research avec une question « Image ».`)
   }
   if (medias.size) avertissements.push(`${medias.size} image${medias.size > 1 ? 's' : ''} reprise${medias.size > 1 ? 's' : ''} : question${medias.size > 1 ? 's' : ''} « Image » ou choix avec image, à la place qu'elles occupaient.`)
-  if (libellesEnCode.size) avertissements.push(`Réponse réaffichée dans un texte ({question.shown}) de ${liste([...libellesEnCode])} : MindCraft affiche le code de la réponse choisie (ex. A1), pas son libellé. À reformuler si besoin.`)
+  if (libellesEnCode.size) avertissements.push(`Réponse réaffichée dans un texte ({question.shown}) de ${liste([...libellesEnCode])} : MindCraft research affiche le code de la réponse choisie (ex. A1), pas son libellé. À reformuler si besoin.`)
   if (jetonsNonRepris) avertissements.push(`${jetonsNonRepris} insertion${jetonsNonRepris > 1 ? 's' : ''} LimeSurvey ({…}) sans équivalent laissée${jetonsNonRepris > 1 ? 's' : ''} telle${jetonsNonRepris > 1 ? 's' : ''} quelle${jetonsNonRepris > 1 ? 's' : ''} dans les textes.`)
 
   const metadata = {}

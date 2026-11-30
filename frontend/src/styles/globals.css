@@ -130,6 +130,18 @@ body {
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
 
+/* Logo texte « MindCraft research » : « research » en petit sous « MindCraft »,
+   comme sur le logo officiel. */
+span:has(> .mc-research) { display: inline-flex; flex-direction: column; line-height: 1.05; }
+.mc-research {
+  font-family: var(--font-body);
+  font-size: 0.5em;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  opacity: 0.75;
+  margin-top: 1px;
+}
+
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   font-weight: 600;

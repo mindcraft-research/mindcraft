@@ -115,7 +115,7 @@ export default function ExportPanel({ studyId, studyName, studyStatus }) {
     },
     {
       id: 'csv-trials',
-      label: 'Tâches MindCraft : temps de réaction (CSV)',
+      label: 'Tâches MindCraft research : temps de réaction (CSV)',
       desc: 'Un essai par ligne : fichier stimulus, touche, TR (ms), correct. Inclut les conditions.',
       icon: '⬛',
       ext: '.csv',
@@ -389,11 +389,11 @@ export default function ExportPanel({ studyId, studyName, studyStatus }) {
       <div className={styles.citeBanner}>
         <div className={styles.citeBannerText}>
           <h3 className={styles.citeBannerTitle}>
-            📚 Pensez à citer MindCraft
+            📚 Pensez à citer MindCraft research
           </h3>
           <p className={styles.citeBannerDesc}>
             Si vous publiez ou partagez les données collectées avec
-            MindCraft, merci de citer la plateforme dans vos articles,
+            MindCraft research, merci de citer la plateforme dans vos articles,
             mémoires ou rapports. Citation disponible aux formats APA,
             BibTeX et RIS. Citez la version utilisée pendant votre collecte :
             {' '}v{VERSIONS[1].version} pour une étude collectée avant le {dateLongue(VERSIONS[0].inUseFrom)},

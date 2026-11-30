@@ -162,7 +162,7 @@ export default function TimingBenchmarkPage() {
             <input type="number" min="30" max="500" value={userMeta.refresh_rate_hz}
               onChange={(e) => setUserMeta({ ...userMeta, refresh_rate_hz: e.target.value })} className="form-input" />
           </Field>
-          <Field label="SHA Git de MindCraft (pour reproductibilité)" hint="git rev-parse HEAD">
+          <Field label="SHA Git de MindCraft research (pour reproductibilité)" hint="git rev-parse HEAD">
             <input type="text" value={userMeta.mindcraft_git_sha}
               onChange={(e) => setUserMeta({ ...userMeta, mindcraft_git_sha: e.target.value })}
               placeholder="ex : f72701b" className="form-input" />

@@ -150,7 +150,7 @@ export default function NotebookPanel({ studyId, studyName }) {
             Cahier de laboratoire
           </h2>
           <p style={{ margin: '6px 0 0', fontSize: 13.5, color: 'var(--gray-600)', lineHeight: 1.5, maxWidth: 640 }}>
-            Notez ce qui se passe pendant l’étude : déroulé des passations, incidents, décisions (exclure un participant, prolonger la collecte…). Chaque entrée est datée et ne se modifie plus ; en cas d’erreur, ajoutez une correction. MindCraft y ajoute aussi des entrées automatiques (changement de statut, étude modifiée pendant la collecte, préenregistrement verrouillé…). Exportez le cahier en PDF pour l’article, le dépôt des données ou le comité d’éthique.
+            Notez ce qui se passe pendant l’étude : déroulé des passations, incidents, décisions (exclure un participant, prolonger la collecte…). Chaque entrée est datée et ne se modifie plus ; en cas d’erreur, ajoutez une correction. MindCraft research y ajoute aussi des entrées automatiques (changement de statut, étude modifiée pendant la collecte, préenregistrement verrouillé…). Exportez le cahier en PDF pour l’article, le dépôt des données ou le comité d’éthique.
           </p>
           <p style={{ margin: '6px 0 0', fontSize: 13, color: 'var(--gray-500)' }}>
             {entries.length} entrée{entries.length > 1 ? 's' : ''}
@@ -229,7 +229,7 @@ export default function NotebookPanel({ studyId, studyName }) {
           <div key={e.id} id={`entree-${e.id}`} style={{ ...carte, padding: '12px 16px', borderLeft: e.kind === 'AUTO' ? '3px solid var(--gray-300)' : undefined, borderRadius: e.kind === 'AUTO' ? 0 : 12 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
               <Badge kind={e.kind} prefixe={prefixeRacine} />
-              <span style={{ fontSize: 12.5, color: 'var(--gray-500)' }}>{dateFr(e.createdAt)} · {e.authorName || 'MindCraft'}</span>
+              <span style={{ fontSize: 12.5, color: 'var(--gray-500)' }}>{dateFr(e.createdAt)} · {e.authorName || 'MindCraft research'}</span>
               {suites.length > 0 && (
                 <span style={{ fontSize: 12.5, fontWeight: 600, color: e.kind === 'AUTO' ? 'var(--gray-600)' : '#92400e' }}>
                   {e.kind === 'AUTO' ? 'Commentée' : 'Corrigée'}{suites.length > 1 ? ` ${suites.length} fois` : ''}
@@ -261,7 +261,7 @@ export default function NotebookPanel({ studyId, studyName }) {
                 <div key={s.id} style={{ marginTop: 10, padding: '8px 12px', borderRadius: 6, background: e.kind === 'AUTO' ? 'var(--gray-50)' : '#fffbeb', borderLeft: `3px solid ${e.kind === 'AUTO' ? 'var(--gray-300)' : '#f59e0b'}` }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
                     <Badge kind={s.kind} prefixe={e.kind === 'AUTO' ? 'Commentaire' : 'Correction'} />
-                    <span style={{ fontSize: 12.5, color: 'var(--gray-500)' }}>{dateFr(s.createdAt)} · {s.authorName || 'MindCraft'}</span>
+                    <span style={{ fontSize: 12.5, color: 'var(--gray-500)' }}>{dateFr(s.createdAt)} · {s.authorName || 'MindCraft research'}</span>
                   </div>
                   {cible && <p style={{ margin: '6px 0 0', fontSize: 12.5, color: 'var(--gray-500)' }}>Corrige la correction du {dateFr(cible.createdAt)}.</p>}
                   <p style={{ margin: '6px 0 0', fontSize: 14, whiteSpace: 'pre-wrap', lineHeight: 1.55 }}>{s.content}</p>

@@ -27,14 +27,14 @@ export default function ForgotPasswordPage() {
           <span className={styles.leftLogoMark}>
             <FlaskLogo size={16} />
           </span>
-          <span className={styles.leftLogoText}>MindCraft</span>
+          <span className={styles.leftLogoText}>MindCraft<span className="mc-research">research</span></span>
         </Link>
         <div className={styles.leftContent}>
           <h2 className={styles.leftTitle}>Mot de passe oubli&eacute; ?</h2>
           <p className={styles.leftSubtitle}>Pas de panique, nous allons vous envoyer un lien de r&eacute;initialisation.</p>
         </div>
         <p className={styles.leftFooter}>
-          &copy; 2026 MindCraft &middot;{' '}
+          &copy; 2026 MindCraft research &middot;{' '}
           <a
             href="https://github.com/mindcraft-research/mindcraft/blob/main/LICENSE"
             target="_blank"

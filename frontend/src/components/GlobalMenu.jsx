@@ -8,7 +8,7 @@ const LINKS = [
   {
     href: '/about',
     label: 'À propos',
-    desc: 'Objectif et principes de MindCraft',
+    desc: 'Objectif et principes de MindCraft research',
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
@@ -111,7 +111,7 @@ export default function GlobalMenu() {
           <div className={styles.panelHeader}>
             <div className={styles.panelLogo}>
               <FlaskLogo size={14} />
-              <span className={styles.panelLogoText}>MindCraft</span>
+              <span className={styles.panelLogoText}>MindCraft<span className="mc-research">research</span></span>
             </div>
             <p className={styles.panelSub}>Usage non-commercial</p>
           </div>
@@ -141,7 +141,7 @@ export default function GlobalMenu() {
           </nav>
 
           <div className={styles.panelFooter}>
-            © 2026 MindCraft ·{' '}
+            © 2026 MindCraft research ·{' '}
             <a
               href="https://github.com/mindcraft-research/mindcraft/blob/main/LICENSE"
               target="_blank"

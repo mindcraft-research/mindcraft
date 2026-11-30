@@ -33,19 +33,19 @@ function etatPrereg(study, data) {
   const meta = study.metadata || {}
   const p = data?.prereg
   const mode = modePrereg(study)
-  if (p?.withdrawnAt) return { texte: 'Retiré par un administrateur de MindCraft' }
+  if (p?.withdrawnAt) return { texte: 'Retiré par un administrateur de MindCraft research' }
   if (p?.status === 'LOCKED') {
     const date = new Date(p.lockedAt).toLocaleDateString('fr-FR')
     return p.publicEnabled
-      ? { texte: `Sur MindCraft, verrouillé le ${date}`, url: p.links?.public }
-      : { texte: `Sur MindCraft, verrouillé le ${date} · lien pour relecture anonyme (le lien public n’est pas activé)`, url: p.links?.review }
+      ? { texte: `Sur MindCraft research, verrouillé le ${date}`, url: p.links?.public }
+      : { texte: `Sur MindCraft research, verrouillé le ${date} · lien pour relecture anonyme (le lien public n’est pas activé)`, url: p.links?.review }
   }
   if (mode === 'aucun') return { texte: 'Pas de préenregistrement pour cette étude' }
   if (mode === 'ailleurs') return meta.preregistration
     ? { texte: 'Fait sur une autre plateforme', url: meta.preregistration }
     : { texte: 'Fait sur une autre plateforme · lien à indiquer' }
   if (!data) return { texte: '…' }
-  return { texte: p ? 'Brouillon sur MindCraft, pas encore verrouillé' : 'Pas encore commencé' }
+  return { texte: p ? 'Brouillon sur MindCraft research, pas encore verrouillé' : 'Pas encore commencé' }
 }
 
 const CHAMPS = [
@@ -127,11 +127,11 @@ export default function OpenSciencePanel({ study, onSave, onOuvrirPrereg }) {
     if (vide(p) || pareil(p, form[k])) return null
     const texte = libelle ? libelle(p) : p
     if (!vide(form[k]) && !ouvertes[k]) {
-      return <button type="button" className={styles.osInlineLink} style={{ fontSize: 12, marginTop: 4 }} onClick={() => setOuvertes((o) => ({ ...o, [k]: true }))}>Voir la proposition de MindCraft</button>
+      return <button type="button" className={styles.osInlineLink} style={{ fontSize: 12, marginTop: 4 }} onClick={() => setOuvertes((o) => ({ ...o, [k]: true }))}>Voir la proposition de MindCraft research</button>
     }
     return (
       <div className={styles.osProp}>
-        <span className={styles.osPropTexte}><strong>Proposition de MindCraft :</strong> {texte}</span>
+        <span className={styles.osPropTexte}><strong>Proposition de MindCraft research :</strong> {texte}</span>
         <span className={styles.osPropActions}>
           <button type="button" className="btn btn-sm" onClick={() => { upd(k, p); setOuvertes((o) => ({ ...o, [k]: false })) }}>{vide(form[k]) ? 'Utiliser' : 'Remplacer'}</button>
           {!vide(form[k]) && <button type="button" className="btn btn-sm" onClick={() => setOuvertes((o) => ({ ...o, [k]: false }))}>Masquer</button>}
@@ -146,7 +146,7 @@ export default function OpenSciencePanel({ study, onSave, onOuvrirPrereg }) {
     if (!utiles.length) return null
     const rempli = utiles.some((k) => !vide(form[k]))
     if (rempli && !ouvertes[id]) {
-      return <button type="button" className={styles.osInlineLink} style={{ fontSize: 12, marginTop: 4 }} onClick={() => setOuvertes((o) => ({ ...o, [id]: true }))}>Voir la proposition de MindCraft</button>
+      return <button type="button" className={styles.osInlineLink} style={{ fontSize: 12, marginTop: 4 }} onClick={() => setOuvertes((o) => ({ ...o, [id]: true }))}>Voir la proposition de MindCraft research</button>
     }
     const appliquer = () => {
       setForm((f) => { const n = { ...f }; for (const k of utiles) n[k] = props[k]; return n })
@@ -154,7 +154,7 @@ export default function OpenSciencePanel({ study, onSave, onOuvrirPrereg }) {
     }
     return (
       <div className={styles.osProp}>
-        <span className={styles.osPropTexte}><strong>Proposition de MindCraft :</strong> {texte()}</span>
+        <span className={styles.osPropTexte}><strong>Proposition de MindCraft research :</strong> {texte()}</span>
         <span className={styles.osPropActions}>
           <button type="button" className="btn btn-sm" onClick={appliquer}>{rempli ? 'Remplacer' : 'Utiliser'}</button>
           {rempli && <button type="button" className="btn btn-sm" onClick={() => setOuvertes((o) => ({ ...o, [id]: false }))}>Masquer</button>}
@@ -251,7 +251,7 @@ export default function OpenSciencePanel({ study, onSave, onOuvrirPrereg }) {
             <circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>
           </svg>
           <p>Aucune métadonnée renseignée.</p>
-          <p style={{ fontSize: '12px' }}>Ajoutez le projet, les auteurs, la licence, la période de collecte… MindCraft propose ce qu’il peut déduire de l’étude.</p>
+          <p style={{ fontSize: '12px' }}>Ajoutez le projet, les auteurs, la licence, la période de collecte… MindCraft research propose ce qu’elle peut déduire de l’étude.</p>
         </div>
       )}
 
@@ -308,7 +308,7 @@ export default function OpenSciencePanel({ study, onSave, onOuvrirPrereg }) {
       {editing && (
         <div className={styles.osFormPanel}>
           <div className={styles.osIntro}>
-            <span>Tous les champs sont facultatifs. Quand MindCraft peut déduire une valeur de l’étude, il la propose sous le champ : cliquez sur « Utiliser » pour la reprendre, puis modifiez-la si besoin.</span>
+            <span>Tous les champs sont facultatifs. Quand MindCraft research peut déduire une valeur de l’étude, elle la propose sous le champ : cliquez sur « Utiliser » pour la reprendre, puis modifiez-la si besoin.</span>
             {aProposer.length > 0 && (
               <button type="button" className="btn btn-sm" onClick={toutReprendre}>Utiliser les propositions dans les champs vides ({aProposer.length})</button>
             )}

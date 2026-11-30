@@ -2128,7 +2128,7 @@ function QuestionForm({ blockId, question, onSave, onCancel, blockQuestions = []
               <strong> enregistré dans les données</strong> sous le code de question ci-dessus →
               vous récupérez la liste des codes valides à l'export. Il est <strong>garanti unique</strong> :
               aucun autre participant de l'étude ne reçoit le même. Pour un code de retrait, demandez au
-              participant de le noter ou de le photographier (MindCraft n'envoie pas d'e-mail aux participants).
+              participant de le noter ou de le photographier (MindCraft research n'envoie pas d'e-mail aux participants).
             </div>
           </>
         )}

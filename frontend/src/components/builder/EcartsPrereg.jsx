@@ -24,7 +24,7 @@ const dateFr = (d) => new Date(d).toLocaleString('fr-FR', { dateStyle: 'short', 
 const carte = { background: '#fff', border: '1px solid var(--gray-200)', borderRadius: 12, padding: '16px 18px', marginBottom: 14 }
 const petit = { fontSize: 12.5, color: 'var(--gray-500)' }
 const AIDES = {
-  moment: 'Quand l’écart a eu lieu, par rapport à la collecte et à l’accès aux données. Proposé par MindCraft d’après les dates ; corrigez-le si besoin.',
+  moment: 'Quand l’écart a eu lieu, par rapport à la collecte et à l’accès aux données. Proposé par MindCraft research d’après les dates ; corrigez-le si besoin.',
   raison: 'Pourquoi cet écart.',
   impact: 'Ce que cet écart change pour l’interprétation des résultats.',
 }
@@ -116,7 +116,7 @@ function Ligne({ ligne, numero, canWrite, studyId, onEnregistre }) {
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
         <strong style={{ fontSize: 13 }}>{numero}.</strong>
         <SelectCategorie value={v.categorie} onChange={(c) => maj('categorie', c)} lecture={!canWrite} />
-        <span style={petit}>{ligne.detecte ? 'Détecté par MindCraft' : 'Déclaré'}</span>
+        <span style={petit}>{ligne.detecte ? 'Détecté par MindCraft research' : 'Déclaré'}</span>
         {ligne.detecte && ligne.categorieProposee && v.categorie !== ligne.categorieProposee && (
           <span style={petit}>(proposé : {cat(ligne.categorieProposee).label})</span>
         )}
@@ -164,7 +164,7 @@ function NouvelEcart({ studyId, onAjout }) {
         <strong style={{ fontSize: 13.5 }}>Déclarer un écart</strong>
         <SelectCategorie value={v.categorie} onChange={(c) => setV((x) => ({ ...x, categorie: c }))} />
       </div>
-      <p style={{ margin: '6px 0 0', ...petit }}>Pour ce que MindCraft ne peut pas voir : analyse différente de celle prévue, hypothèse reformulée, critère d’exclusion modifié…</p>
+      <p style={{ margin: '6px 0 0', ...petit }}>Pour ce que MindCraft research ne peut pas voir : analyse différente de celle prévue, hypothèse reformulée, critère d’exclusion modifié…</p>
       <Champs valeurs={v} onChange={(cle, val) => setV((x) => ({ ...x, [cle]: val }))} avecDescription />
       <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 10 }}>
         <button type="button" className="btn btn-sm" onClick={() => { setV(vide); setOuvert(false) }}>Annuler</button>
@@ -194,7 +194,7 @@ export default function EcartsPrereg({ studyId }) {
         <div>
           <h3 style={{ margin: 0, fontSize: 15.5 }}>
             Écarts au préenregistrement
-            <Tooltip text="MindCraft compare l'étude au préenregistrement verrouillé et repère ce qu'il peut voir : conditions, mesures, effectif, matériel, amendements, écarts notés dans le cahier de labo. Pour chaque écart, vérifiez la catégorie et le moment, puis écrivez la raison et l'impact. Déclarez vous-même les autres écarts (analyses, hypothèses). Le tableau s'exporte pour l'article." />
+            <Tooltip text="MindCraft research compare l'étude au préenregistrement verrouillé et repère ce qu'elle peut voir : conditions, mesures, effectif, matériel, amendements, écarts notés dans le cahier de labo. Pour chaque écart, vérifiez la catégorie et le moment, puis écrivez la raison et l'impact. Déclarez vous-même les autres écarts (analyses, hypothèses). Le tableau s'exporte pour l'article." />
           </h3>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 6 }}>
             {CATEGORIES.map((c) => (

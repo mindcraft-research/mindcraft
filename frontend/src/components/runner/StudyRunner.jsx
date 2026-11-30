@@ -338,7 +338,7 @@ export default function StudyRunner({ study, session, participantId, onComplete,
                 <circle cx="6.8" cy="12" r="0.55" fill="currentColor" fillOpacity="0.55"/>
               </svg>
             </div>
-            <span className={styles.runnerLogoName}>MindCraft</span>
+            <span className={styles.runnerLogoName}>MindCraft<span className="mc-research">research</span></span>
           </div>
           {!hideProgress && (
             <div className={styles.runnerProgressWrap}>

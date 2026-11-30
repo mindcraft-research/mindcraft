@@ -20,7 +20,7 @@ describe('emailPreregVerrouille', () => {
     expect(html).not.toContain('<b>« test »</b>')
     expect(html).toContain('16 octobre 2026 à 12:00')
     expect(html).toContain('https://ex.org/prereg/x')
-    expect(html).toMatch(/pas besoin de compte MindCraft/)
+    expect(html).toMatch(/pas besoin de compte MindCraft research/)
   })
   it('anglais', () => {
     const { sujet, html } = email.emailPreregVerrouille({ ...base, langue: 'en' })

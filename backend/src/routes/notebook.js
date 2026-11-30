@@ -98,7 +98,7 @@ module.exports = async function notebookRoutes(fastify) {
     const parId = Object.fromEntries(entrees.map((e) => [e.id, e]))
     const date = (d) => new Date(d).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', dateStyle: 'short', timeStyle: 'short' })
 
-    const doc = new PDFDocument({ margin: 50, size: 'A4', bufferPages: true, info: { Title: `Cahier de laboratoire – ${a.study.name}`, Author: 'MindCraft' } })
+    const doc = new PDFDocument({ margin: 50, size: 'A4', bufferPages: true, info: { Title: `Cahier de laboratoire – ${a.study.name}`, Author: 'MindCraft research' } })
     const morceaux = []
     doc.on('data', (c) => morceaux.push(c))
     const fini = new Promise((ok) => doc.on('end', ok))
@@ -114,7 +114,7 @@ module.exports = async function notebookRoutes(fastify) {
     const MARGE = doc.page.margins.left
     const ecrireEntree = (e, type) => {
       doc.font('Helvetica-Bold').fontSize(10).fillColor(NAVY).text(`${date(e.createdAt)} · ${type}`, { continued: true })
-        .font('Helvetica').fillColor(GRIS).text(textePdf(`  —  ${e.authorName || 'MindCraft'}`))
+        .font('Helvetica').fillColor(GRIS).text(textePdf(`  —  ${e.authorName || 'MindCraft research'}`))
     }
     const ecrireFin = (e) => {
       const pids = Array.isArray(e.participantIds) ? e.participantIds : []
@@ -156,7 +156,7 @@ module.exports = async function notebookRoutes(fastify) {
     const pages = doc.bufferedPageRange()
     for (let i = 0; i < pages.count; i++) {
       doc.switchToPage(pages.start + i)
-      doc.fontSize(8).fillColor(GRIS).text(textePdf(`MindCraft · ${a.study.name} · page ${i + 1} / ${pages.count}`), 50, doc.page.height - 40, { align: 'center', lineBreak: false })
+      doc.fontSize(8).fillColor(GRIS).text(textePdf(`MindCraft research · ${a.study.name} · page ${i + 1} / ${pages.count}`), 50, doc.page.height - 40, { align: 'center', lineBreak: false })
     }
     doc.end()
     await fini

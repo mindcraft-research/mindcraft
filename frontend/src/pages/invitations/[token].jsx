@@ -56,11 +56,11 @@ export default function InvitationPage() {
 
   return (
     <>
-      <Head><title>Invitation — MindCraft</title></Head>
+      <Head><title>Invitation — MindCraft research</title></Head>
       <div style={pageStyle}>
         <div style={cardStyle}>
           <div style={logoStyle}>
-            <span style={{ fontSize: 28, fontWeight: 800, color: '#4F46E5' }}>MindCraft</span>
+            <span style={{ fontSize: 28, fontWeight: 800, color: '#4F46E5' }}>MindCraft research</span>
           </div>
 
           {loading && (

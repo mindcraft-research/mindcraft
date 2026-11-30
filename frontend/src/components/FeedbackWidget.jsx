@@ -162,7 +162,7 @@ export default function FeedbackWidget() {
                   </svg>
                 </div>
                 <div className={styles.successText}>Feedback envoyé !</div>
-                <div className={styles.successSub}>Merci de nous aider à améliorer MindCraft.</div>
+                <div className={styles.successSub}>Merci de nous aider à améliorer MindCraft research.</div>
                 <button className={styles.newBtn} onClick={resetForm}>Envoyer un autre feedback</button>
               </div>
             )}
@@ -199,7 +199,7 @@ export default function FeedbackWidget() {
                       {fb.adminReply && (
                         <div className={styles.historyReply}>
                           <div className={styles.historyReplyLabel}>
-                            ✉️ Réponse de l’équipe MindCraft
+                            ✉️ Réponse de l’équipe MindCraft research
                             {fb.repliedAt && <span className={styles.historyReplyDate}> · {formatDate(fb.repliedAt)}</span>}
                           </div>
                           <div className={styles.historyReplyMsg}>{fb.adminReply}</div>

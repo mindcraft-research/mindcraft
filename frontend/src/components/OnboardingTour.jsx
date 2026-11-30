@@ -14,7 +14,7 @@ function IllustrationWelcome() {
       <rect x="38" y="72" width="26" height="4" rx="2" fill="#6366f1" opacity="0.3" />
       <rect x="38" y="82" width="32" height="4" rx="2" fill="#6366f1" opacity="0.3" />
       <rect x="90" y="30" width="160" height="80" rx="8" fill="#fff" stroke="#e5e7eb" strokeWidth="1" />
-      <text x="170" y="65" textAnchor="middle" fontSize="14" fontWeight="700" fill="#6366f1" fontFamily="sans-serif">MindCraft</text>
+      <text x="170" y="65" textAnchor="middle" fontSize="14" fontWeight="700" fill="#6366f1" fontFamily="sans-serif">MindCraft research</text>
       <text x="170" y="82" textAnchor="middle" fontSize="8" fill="#9ca3af" fontFamily="sans-serif">Plateforme de recherche</text>
       <circle cx="45" cy="36" r="3" fill="#6366f1" />
     </svg>
@@ -281,7 +281,7 @@ function IllustrationDemo() {
 
 const STEPS = [
   {
-    title: 'Bienvenue sur MindCraft !',
+    title: 'Bienvenue sur MindCraft research !',
     description: 'Découvrons ensemble les grandes fonctionnalités de la plateforme. Ce tour rapide vous guidera à travers les points essentiels.',
     Illustration: IllustrationWelcome,
   },

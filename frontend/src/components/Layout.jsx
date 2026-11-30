@@ -73,7 +73,7 @@ export default function Layout({ children, sidebarExtra = null }) {
         </button>
         <Link href="/" className={styles.mobileLogo} aria-label="Accueil">
           <span className={styles.logoMark}><FlaskLogo size={14} /></span>
-          <span className={styles.logoText}>MindCraft</span>
+          <span className={styles.logoText}>MindCraft<span className="mc-research">research</span></span>
         </Link>
       </header>
 
@@ -92,7 +92,7 @@ export default function Layout({ children, sidebarExtra = null }) {
           <span className={styles.logoMark}>
             <FlaskLogo size={16} />
           </span>
-          <span className={styles.logoText}>MindCraft</span>
+          <span className={styles.logoText}>MindCraft<span className="mc-research">research</span></span>
         </Link>
 
         <div className={styles.sidebarDivider} />

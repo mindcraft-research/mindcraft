@@ -1179,7 +1179,7 @@ export default function StimulusInspector({ block, onSaveBlock }) {
           <div className={styles.externalHeader}>
             <div className={styles.externalTitle}>Intégration d'une tâche externe</div>
             <div className={styles.externalSubtitle}>
-              Utilisez une tâche déjà prête (HTML, PsychoPy, PsyToolkit, OpenSesame) sans la recréer dans MindCraft.
+              Utilisez une tâche déjà prête (HTML, PsychoPy, PsyToolkit, OpenSesame) sans la recréer dans MindCraft research.
             </div>
           </div>
 
@@ -1229,7 +1229,7 @@ export default function StimulusInspector({ block, onSaveBlock }) {
               )}
             </div>
             <span className={styles.fieldHint}>
-              Uploadez votre fichier .html — MindCraft l'hébergera et remplira l'URL ci-dessous automatiquement.
+              Uploadez votre fichier .html — MindCraft research l'hébergera et remplira l'URL ci-dessous automatiquement.
             </span>
           </div>
 
@@ -1264,7 +1264,7 @@ export default function StimulusInspector({ block, onSaveBlock }) {
                 <label className={styles.fieldLabel} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
                   <input type="checkbox" checked={!!settings.immersive} onChange={(e) => s('immersive', e.target.checked)} />
                   Tâche immersive (plein écran)
-                  <Tooltip text="Par défaut, la tâche s'affiche sous l'en-tête MindCraft et la page peut défiler. En mode immersif, elle occupe tout l'écran (pas d'en-tête, pas de barre de progression, aucun défilement possible). Indispensable en eye-tracking ou EEG : si la page bougeait, le stimulus se décalerait par rapport aux zones d'intérêt. Le participant doit être en plein écran (F11)." />
+                  <Tooltip text="Par défaut, la tâche s'affiche sous l'en-tête MindCraft research et la page peut défiler. En mode immersif, elle occupe tout l'écran (pas d'en-tête, pas de barre de progression, aucun défilement possible). Indispensable en eye-tracking ou EEG : si la page bougeait, le stimulus se décalerait par rapport aux zones d'intérêt. Le participant doit être en plein écran (F11)." />
                 </label>
               </div>
               <div className={styles.field}>
@@ -1301,7 +1301,7 @@ export default function StimulusInspector({ block, onSaveBlock }) {
               <div className={styles.infoBox}>
                 <strong>URL de retour :</strong> configurez votre tâche externe pour rediriger vers<br />
                 <code style={{fontSize:11,wordBreak:'break-all'}}>{`[URL_ETUDE]/run/[studyId]?resume=1&pid={participantId}`}</code><br /><br />
-                MindCraft reprendra automatiquement là où le participant s'est arrêté à son retour.
+                MindCraft research reprendra automatiquement là où le participant s'est arrêté à son retour.
               </div>
               <div className={styles.toggleRow}>
                 <span className={styles.fieldLabel}>Ouvrir dans un nouvel onglet</span>

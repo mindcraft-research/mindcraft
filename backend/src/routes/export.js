@@ -714,13 +714,13 @@ module.exports = async function exportRoutes(fastify) {
     fichiers.push({
       nom: 'LISEZMOI.txt',
       contenu: [
-        `Structure de l'étude « ${study.name} » exportée de MindCraft le ${new Date().toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris' })}.`,
+        `Structure de l'étude « ${study.name} » exportée de MindCraft research le ${new Date().toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris' })}.`,
         '',
         'structure.json : blocs, questions, plan expérimental, réglages (format mindcraft.study.structure, documenté sur https://www.mindcraft-research.fr/docs).',
         `stimulus/ : fichiers des tâches (${vus.size}).`,
         `medias/ : images, sons et vidéos des questions et des textes (${medias.length}).`,
         '',
-        'Aucune donnée participant. Pour recréer l\'étude : dans un projet MindCraft, « Importer une étude », puis choisir ce fichier .zip.',
+        'Aucune donnée participant. Pour recréer l\'étude : dans un projet MindCraft research, « Importer une étude », puis choisir ce fichier .zip.',
       ].join('\r\n'),
     })
 
@@ -742,7 +742,7 @@ module.exports = async function exportRoutes(fastify) {
     const orderedBlocks = computeOrderedBlocks(study)
 
     const wb = new ExcelJS.Workbook()
-    wb.creator = 'MindCraft'
+    wb.creator = 'MindCraft research'
     wb.created = new Date()
 
     const NAVY = { argb: 'FF1e3a5f' }
@@ -1189,7 +1189,7 @@ module.exports = async function exportRoutes(fastify) {
       const front = (process.env.FRONTEND_URL || 'http://localhost:3000').replace(/\/$/, '')
       const jeton = prereg.publicEnabled ? prereg.publicToken : prereg.reviewToken
       const date = new Date(prereg.lockedAt).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris' })
-      return ['Préenregistrement (MindCraft)', `verrouillé le ${date} · ${front}/prereg/${jeton}${prereg.publicEnabled ? '' : ' (version pour relecture anonyme)'}`]
+      return ['Préenregistrement (MindCraft research)', `verrouillé le ${date} · ${front}/prereg/${jeton}${prereg.publicEnabled ? '' : ' (version pour relecture anonyme)'}`]
     }
     if (meta?.preregMode === 'aucun') return ['Préenregistrement', 'aucun (étude sans préenregistrement)']
     return null
@@ -1271,7 +1271,7 @@ module.exports = async function exportRoutes(fastify) {
 
       // ── PDF generation ────────────────────────────────────────────────
       return new Promise((resolve, reject) => {
-        const doc = new PDFDocument({ margin: 50, size: 'A4', info: { Title: `Codebook – ${study.name}`, Author: 'MindCraft' } })
+        const doc = new PDFDocument({ margin: 50, size: 'A4', info: { Title: `Codebook – ${study.name}`, Author: 'MindCraft research' } })
         const chunks = []
         doc.on('data', (c) => chunks.push(c))
         doc.on('error', reject)
@@ -1328,7 +1328,7 @@ module.exports = async function exportRoutes(fastify) {
         doc.rect(0, 0, 595, 8).fill(C_BRAND)
         doc.moveDown(2)
         doc.fontSize(28).fillColor(C_BRAND).font('Helvetica-Bold')
-          .text('Codebook MindCraft', { align: 'center' })
+          .text('Codebook MindCraft research', { align: 'center' })
         doc.moveDown(0.3)
         doc.fontSize(16).fillColor(C_NAVY).font('Helvetica')
           .text(study.name, { align: 'center' })

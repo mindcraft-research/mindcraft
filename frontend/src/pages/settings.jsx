@@ -198,7 +198,7 @@ export default function SettingsPage() {
         <div className={styles.card}>
           <h2 className={styles.cardTitle}>Informations institutionnelles</h2>
           <p style={{ fontSize: 12, color: 'var(--gray-400)', margin: '0 0 14px', lineHeight: 1.6 }}>
-            Ces informations sont <strong style={{ color: 'var(--gray-500)' }}>optionnelles</strong>. Elles nous permettent d'avoir des statistiques anonymisées sur l'utilisation de la plateforme (types d'établissements, disciplines, profils d'utilisateurs) afin d'améliorer MindCraft.
+            Ces informations sont <strong style={{ color: 'var(--gray-500)' }}>optionnelles</strong>. Elles nous permettent d'avoir des statistiques anonymisées sur l'utilisation de la plateforme (types d'établissements, disciplines, profils d'utilisateurs) afin d'améliorer MindCraft research.
           </p>
           <div className={styles.fieldGroup}>
             <div className={styles.fieldRow}>
