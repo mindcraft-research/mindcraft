@@ -371,14 +371,15 @@ export default function AdminPage() {
                     <th>Rôle</th>
                     <th>Vérifié</th>
                     <th>2FA</th>
-                    <th>Projets</th>
+                    <th title="Projets créés par le compte, sans le projet de démonstration créé à l’inscription.">Projets<br /><span style={{ fontWeight: 400, textTransform: 'none' }}>hors démo</span></th>
+                    <th title="Études de ces projets, sans l’étude de démonstration.">Études<br /><span style={{ fontWeight: 400, textTransform: 'none' }}>hors démo</span></th>
                     <th>Inscrit le</th>
                     <th>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredUsers.length === 0 && (
-                    <tr><td colSpan={11} style={{ textAlign: 'center', color: 'var(--gray-400)', padding: 24 }}>Aucun utilisateur trouvé.</td></tr>
+                    <tr><td colSpan={12} style={{ textAlign: 'center', color: 'var(--gray-400)', padding: 24 }}>Aucun utilisateur trouvé.</td></tr>
                   )}
                   {filteredUsers.map((u) => {
                     const p = typeof u.profile === 'string' ? JSON.parse(u.profile) : (u.profile || {})
@@ -397,7 +398,8 @@ export default function AdminPage() {
                         </td>
                         <td>{u.emailVerified ? '✓' : '✗'}</td>
                         <td>{u.twoFactorEnabled ? '✓' : '—'}</td>
-                        <td>{u._count?.ownedProjects || 0}</td>
+                        <td>{u.projetsHorsDemo ?? 0}</td>
+                        <td>{u.etudesHorsDemo ?? 0}</td>
                         <td>{new Date(u.createdAt).toLocaleDateString('fr-FR')}</td>
                         <td>
                           <div className={styles.actions}>
