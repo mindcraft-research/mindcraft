@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
 import Head from 'next/head'
+import { TexteStyle } from '../../lib/styleLeger'
 
 // Consultation d'un préenregistrement verrouillé, sans compte, par son lien :
 //   - lien relecteur : version anonyme (sans auteurs), toujours active ;
@@ -129,7 +130,9 @@ export default function PreregPublic() {
                   return (
                     <div key={q.cle} style={{ marginBottom: 14 }}>
                       <div style={{ fontSize: 14, fontWeight: 600 }}>{q[langue]}</div>
-                      <p style={{ margin: '4px 0 0', fontSize: 14.5, lineHeight: 1.6, whiteSpace: 'pre-wrap', color: texte ? '#111827' : '#9ca3af' }}>{texte || t.pasDeReponse}</p>
+                      {texte && q.type === 'texte'
+                        ? <TexteStyle texte={texte} style={{ margin: '4px 0 0', fontSize: 14.5, color: '#111827' }} />
+                        : <p style={{ margin: '4px 0 0', fontSize: 14.5, lineHeight: 1.6, whiteSpace: 'pre-wrap', color: texte ? '#111827' : '#9ca3af' }}>{texte || t.pasDeReponse}</p>}
                     </div>
                   )
                 })}

@@ -13,6 +13,14 @@
 
 export const CHANGELOG = [
   {
+    id: '2026-12-02-prereg-mise-en-forme',
+    date: 'Décembre 2026',
+    items: [
+      'Préenregistrement : mettez vos réponses en forme (gras, italique, souligné, listes) avec les boutons au-dessus de chaque paragraphe. Le style apparaît dans l’aperçu, le PDF et les liens de consultation.',
+      'Préenregistrement : les aides rappellent de préciser le rôle des variables (modérateur, médiateur, covariable), les contrôles de manipulation et d’attention, et les dates de collecte prévues.',
+    ],
+  },
+  {
     id: '2026-11-30-demo-complete',
     date: 'Novembre 2026',
     items: [
