@@ -4,6 +4,7 @@
 const crypto = require('crypto')
 const bcrypt = require('bcrypt')
 const { sendVerificationEmail } = require('../lib/email')
+const { NOM_PROJET_DEMO } = require('../lib/createDemoStudy')
 // Brouillons de préenregistrement dont l'étude disparaît (les verrouillés sont
 // conservés) ; retrait d'un préenregistrement à la demande de ses auteurs.
 const { supprimerBrouillonsOrphelins, trouverParLien, retirerPrereg } = require('./prereg')
@@ -42,6 +43,23 @@ module.exports = async function adminRoutes(fastify) {
       },
       orderBy: { createdAt: 'desc' },
     })
+    // Projets et études de chaque compte, hors projet de démonstration créé
+    // à l'inscription (même règle que « Études créées » dans les stats) :
+    // des nombres seulement, jamais le contenu.
+    const projets = await prisma.project.findMany({
+      where: { name: { not: NOM_PROJET_DEMO } },
+      select: { ownerId: true, _count: { select: { studies: true } } },
+    })
+    const compteurs = {}
+    for (const p of projets) {
+      const c = compteurs[p.ownerId] || (compteurs[p.ownerId] = { projets: 0, etudes: 0 })
+      c.projets += 1
+      c.etudes += p._count.studies
+    }
+    for (const u of users) {
+      u.projetsHorsDemo = compteurs[u.id]?.projets || 0
+      u.etudesHorsDemo = compteurs[u.id]?.etudes || 0
+    }
     return reply.send({ users })
   })
 
@@ -141,7 +159,7 @@ module.exports = async function adminRoutes(fastify) {
     // comptées comme démo et exclues. Acceptable pour la v1.
     const studiesCreated = await prisma.study.count({
       where: {
-        project: { name: { not: 'Démo MindCraft' } },
+        project: { name: { not: NOM_PROJET_DEMO } },
       },
     })
 
