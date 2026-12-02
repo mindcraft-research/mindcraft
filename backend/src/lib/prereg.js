@@ -13,6 +13,7 @@ const crypto = require('node:crypto')
 const PDFDocument = require('pdfkit')
 const { canonique, empreinteEtude } = require('./freeze')
 const { textePdf } = require('./pdfTexte')
+const { analyserStyle } = require('./styleLeger')
 
 // ── Modèle OSF Preregistration ───────────────────────────────────────────────
 // Structure et intitulés anglais : modèle « OSF Preregistration » du Center
@@ -78,7 +79,7 @@ const MODELE_OSF = {
           ],
         },
         { cle: 'existingDataExplanation', type: 'texte', fr: 'Précisions sur les données existantes', en: 'Explanation of existing data', aide: 'Facultatif. Si des données existent déjà : ce qui a été vu, par qui, et pourquoi cela ne biaise pas les analyses.' },
-        { cle: 'dataCollection', type: 'texte', fr: 'Procédure de collecte', en: 'Data collection procedures', aide: 'Population visée, recrutement, critères d’inclusion, rémunération éventuelle, déroulé de la passation.' },
+        { cle: 'dataCollection', type: 'texte', fr: 'Procédure de collecte', en: 'Data collection procedures', aide: 'Population visée, recrutement, critères d’inclusion, rémunération éventuelle, déroulé de la passation, dates de collecte prévues si vous les connaissez.' },
         { cle: 'sampleSize', type: 'texte', fr: 'Taille d’échantillon', en: 'Sample size' },
         { cle: 'sampleSizeRationale', type: 'texte', fr: 'Justification de la taille d’échantillon', en: 'Sample size rationale', aide: 'Analyse de puissance (taille d’effet attendue et sa source, alpha, puissance visée), ou autre justification.' },
         { cle: 'stoppingRule', type: 'texte', fr: 'Règle d’arrêt', en: 'Stopping rule', aide: 'Quand et comment la collecte s’arrête.' },
@@ -88,7 +89,7 @@ const MODELE_OSF = {
       cle: 'variables', fr: 'Variables', en: 'Variables',
       questions: [
         { cle: 'manipulatedVariables', type: 'texte', fr: 'Variables manipulées', en: 'Manipulated variables' },
-        { cle: 'measuredVariables', type: 'texte', fr: 'Variables mesurées', en: 'Measured variables', aide: 'Chaque mesure, avec son code dans MindCraft research : c’est ce qui permettra de repérer les écarts.' },
+        { cle: 'measuredVariables', type: 'texte', fr: 'Variables mesurées', en: 'Measured variables', aide: 'Chaque mesure, avec son code dans MindCraft research : c’est ce qui permettra de repérer les écarts. Si utile, précisez le rôle de chaque variable : variable dépendante, modérateur, médiateur, covariable.' },
         { cle: 'indices', type: 'texte', fr: 'Indices calculés', en: 'Indices', aide: 'Scores composites (moyenne d’items, items inversés…) et leur calcul.' },
       ],
     },
@@ -98,7 +99,7 @@ const MODELE_OSF = {
         { cle: 'statisticalModels', type: 'texte', fr: 'Modèles statistiques', en: 'Statistical models', aide: 'Le test prévu pour chaque hypothèse (ex. H1 : ANOVA à un facteur sur le score X).' },
         { cle: 'transformations', type: 'texte', fr: 'Transformations', en: 'Transformations', aide: 'Recodages, centrage, transformations logarithmiques…' },
         { cle: 'inferenceCriteria', type: 'texte', fr: 'Critères d’inférence', en: 'Inference criteria', aide: 'Seuil de significativité, correction pour comparaisons multiples, tests uni- ou bilatéraux, facteurs de Bayes…' },
-        { cle: 'dataExclusion', type: 'texte', fr: 'Exclusion de données', en: 'Data exclusion', aide: 'Participants ou essais exclus : questions de vigilance, temps de passation, valeurs aberrantes…' },
+        { cle: 'dataExclusion', type: 'texte', fr: 'Exclusion de données', en: 'Data exclusion', aide: 'Vos contrôles (vérification de la manipulation, questions d’attention…) et ce qui entraîne une exclusion de participants ou d’essais : contrôle échoué, temps de passation, valeurs aberrantes…' },
         { cle: 'missingData', type: 'texte', fr: 'Données manquantes', en: 'Missing data' },
         { cle: 'exploratoryAnalysis', type: 'texte', fr: 'Analyses exploratoires', en: 'Exploratory analysis', aide: 'Facultatif. Analyses prévues mais sans hypothèse.' },
       ],
@@ -389,11 +390,35 @@ function genererPdfPrereg(prereg, { anonyme = false, urlVerification = null } = 
     doc.moveTo(doc.page.margins.left, doc.y + 2).lineTo(doc.page.width - doc.page.margins.right, doc.y + 2).lineWidth(0.5).strokeColor('#d1d5db').stroke()
     doc.moveDown(0.5)
   }
-  const bloc = (libelle, texte) => {
+  // Texte avec style léger (gras, italique, souligné, listes) : voir styleLeger.js.
+  const gauche = doc.page.margins.left
+  const largeur = doc.page.width - doc.page.margins.left - doc.page.margins.right
+  const POLICES = { '': 'Helvetica', g: 'Helvetica-Bold', i: 'Helvetica-Oblique', gi: 'Helvetica-BoldOblique' }
+  const texteStyle = (texte) => {
+    doc.fontSize(10.5).fillColor(TEXTE)
+    for (const l of analyserStyle(texte)) {
+      if (l.vide) { doc.font('Helvetica').moveDown(0.6); continue }
+      const retrait = l.puce ? 14 : 0
+      const morceaux = l.morceaux.filter((m) => m.texte)
+      if (!morceaux.length) continue
+      if (doc.y > doc.page.height - doc.page.margins.bottom - 14) doc.addPage()
+      const y = doc.y
+      if (l.puce) doc.font('Helvetica').text('•', gauche + 3, y, { lineBreak: false })
+      morceaux.forEach((m, i) => {
+        const opts = { continued: i < morceaux.length - 1, underline: !!m.souligne, lineGap: 1.5, width: largeur - retrait }
+        doc.font(POLICES[`${m.gras ? 'g' : ''}${m.italique ? 'i' : ''}`])
+        if (i === 0) doc.text(textePdf(m.texte), gauche + retrait, y, opts)
+        else doc.text(textePdf(m.texte), opts)
+      })
+    }
+    doc.x = gauche
+  }
+  const bloc = (libelle, texte, { style = false } = {}) => {
     if (doc.y > doc.page.height - 110) doc.addPage()
     doc.font('Helvetica-Bold').fontSize(10.5).fillColor(TEXTE).text(textePdf(libelle))
     doc.moveDown(0.15)
-    if (texte) doc.font('Helvetica').fontSize(10.5).fillColor(TEXTE).text(textePdf(texte), { lineGap: 1.5 })
+    if (texte && style) texteStyle(texte)
+    else if (texte) doc.font('Helvetica').fontSize(10.5).fillColor(TEXTE).text(textePdf(texte), { lineGap: 1.5 })
     else doc.font('Helvetica-Oblique').fontSize(10).fillColor(GRIS).text(L.pasDeReponse)
     doc.moveDown(0.7)
   }
@@ -408,7 +433,7 @@ function genererPdfPrereg(prereg, { anonyme = false, urlVerification = null } = 
         bloc(q[langue], auteurs.length ? auteurs.map((a) => [a.name, a.affiliation].filter(Boolean).join(', ')).join('\n') : L.aucunAuteur)
         continue
       }
-      bloc(q[langue], reponseLisible(q, answers[q.cle], langue))
+      bloc(q[langue], reponseLisible(q, answers[q.cle], langue), { style: q.type === 'texte' })
     }
   }
 

@@ -5,6 +5,7 @@ import api from '../../lib/api'
 import { Tooltip, Toggle } from './FormWidgets'
 import dlg from '../ConfirmDialog.module.css'
 import EcartsPrereg from './EcartsPrereg'
+import { TexteStyle } from '../../lib/styleLeger'
 
 // Préenregistrement de l'étude (modèle OSF Preregistration).
 //   - Brouillon : enregistré automatiquement ou par son bouton, pré-remplissable
@@ -127,13 +128,84 @@ function Champ({ q, valeur, onChange, lecture }) {
     )
   }
   if (lecture) {
-    return <p style={{ margin: 0, fontSize: 14, whiteSpace: 'pre-wrap', lineHeight: 1.55, color: String(valeur ?? '').trim() ? 'inherit' : 'var(--gray-400)' }}>{String(valeur ?? '').trim() || '(pas de réponse)'}</p>
+    if (!String(valeur ?? '').trim()) return <p style={{ margin: 0, fontSize: 14, color: 'var(--gray-400)' }}>(pas de réponse)</p>
+    return q.type === 'texte'
+      ? <TexteStyle texte={valeur} style={{ fontSize: 14, lineHeight: 1.55 }} />
+      : <p style={{ margin: 0, fontSize: 14, whiteSpace: 'pre-wrap', lineHeight: 1.55 }}>{String(valeur).trim()}</p>
   }
   if (q.type === 'ligne') {
     return <input className="form-input" style={{ width: '100%' }} value={valeur || ''} maxLength={300} onChange={(e) => onChange(e.target.value)} aria-label={q.fr} />
   }
-  const lignes = Math.min(14, Math.max(3, String(valeur || '').split('\n').length + 1))
-  return <textarea className="form-input" rows={lignes} style={{ width: '100%', resize: 'vertical' }} value={valeur || ''} maxLength={20000} onChange={(e) => onChange(e.target.value)} aria-label={q.fr} />
+  return <ZoneTexte q={q} valeur={valeur} onChange={onChange} />
+}
+
+// Paragraphe avec style léger : les boutons entourent la sélection de
+// marques (**gras**, *italique*, __souligné__) ou mettent les lignes en
+// liste. Le texte reste du texte brut ; l'aperçu, le PDF et les liens de
+// consultation affichent le style (lib/styleLeger.js).
+const OUTILS = [
+  { cle: 'gras', marque: '**', titre: 'Gras', rendu: <strong>G</strong> },
+  { cle: 'italique', marque: '*', titre: 'Italique', rendu: <em style={{ fontFamily: 'Georgia, serif' }}>I</em> },
+  { cle: 'souligne', marque: '__', titre: 'Souligné', rendu: <u>S</u> },
+]
+const boutonOutil = { minWidth: 28, height: 26, padding: '0 7px', border: '1px solid var(--gray-200)', borderRadius: 6, background: '#fff', color: 'var(--gray-700)', fontSize: 13, cursor: 'pointer', lineHeight: 1 }
+
+function ZoneTexte({ q, valeur, onChange }) {
+  const ref = useRef(null)
+  const [apercu, setApercu] = useState(false)
+  const texte = valeur || ''
+  const lignes = Math.min(14, Math.max(3, texte.split('\n').length + 1))
+
+  // Applique la modification puis replace la sélection.
+  const appliquer = (nouveau, debut, fin) => {
+    onChange(nouveau)
+    requestAnimationFrame(() => { const el = ref.current; if (el) { el.focus(); el.setSelectionRange(debut, fin) } })
+  }
+  const entourer = (marque) => {
+    const el = ref.current
+    if (!el) return
+    let { selectionStart: d, selectionEnd: f } = el
+    // Les espaces sélectionnés restent hors des marques (« **mot** », pas « **mot ** »).
+    while (d < f && /\s/.test(texte[d])) d++
+    while (f > d && /\s/.test(texte[f - 1])) f--
+    const sel = texte.slice(d, f)
+    const n = marque.length
+    // Déjà entouré : on retire les marques.
+    if (sel && texte.slice(d - n, d) === marque && texte.slice(f, f + n) === marque) {
+      return appliquer(texte.slice(0, d - n) + sel + texte.slice(f + n), d - n, f - n)
+    }
+    appliquer(texte.slice(0, d) + marque + sel + marque + texte.slice(f), d + n, f + n)
+  }
+  const liste = () => {
+    const el = ref.current
+    if (!el) return
+    const d = texte.lastIndexOf('\n', el.selectionStart - 1) + 1
+    const fin = texte.indexOf('\n', Math.max(el.selectionEnd, el.selectionStart))
+    const f = fin === -1 ? texte.length : fin
+    const bloc = texte.slice(d, f).split('\n')
+    const enListe = bloc.every((l) => !l.trim() || /^\s*[-•]\s+/.test(l))
+    const nouveau = bloc.map((l) => (!l.trim() ? l : enListe ? l.replace(/^\s*[-•]\s+/, '') : `- ${l}`)).join('\n')
+    appliquer(texte.slice(0, d) + nouveau + texte.slice(f), d, d + nouveau.length)
+  }
+
+  return (
+    <div>
+      <div style={{ display: 'flex', gap: 4, alignItems: 'center', marginBottom: 4 }}>
+        {OUTILS.map((o) => (
+          <button key={o.cle} type="button" style={boutonOutil} title={o.titre} aria-label={o.titre} disabled={apercu} onMouseDown={(e) => e.preventDefault()} onClick={() => entourer(o.marque)}>{o.rendu}</button>
+        ))}
+        <button type="button" style={boutonOutil} title="Liste à puces" aria-label="Liste à puces" disabled={apercu} onMouseDown={(e) => e.preventDefault()} onClick={liste}>• Liste</button>
+        <button type="button" style={{ ...boutonOutil, marginLeft: 'auto', border: 'none', background: 'none', color: apercu ? 'var(--primary, #4f46e5)' : 'var(--gray-500)', fontSize: 12.5 }} aria-pressed={apercu} onClick={() => setApercu((a) => !a)}>{apercu ? 'Modifier' : 'Aperçu'}</button>
+      </div>
+      {apercu
+        ? (
+          <div style={{ border: '1px solid var(--gray-200)', borderRadius: 8, padding: '8px 12px', minHeight: 60, background: 'var(--gray-50, #f9fafb)' }}>
+            {texte.trim() ? <TexteStyle texte={texte} style={{ fontSize: 14, lineHeight: 1.55 }} /> : <span style={{ fontSize: 14, color: 'var(--gray-400)' }}>(pas de réponse)</span>}
+          </div>
+        )
+        : <textarea ref={ref} className="form-input" rows={lignes} style={{ width: '100%', resize: 'vertical' }} value={texte} maxLength={20000} onChange={(e) => onChange(e.target.value)} aria-label={q.fr} />}
+    </div>
+  )
 }
 
 function Auteurs({ auteurs, onChange, lecture }) {
