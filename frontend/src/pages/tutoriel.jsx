@@ -38,7 +38,7 @@ export default function TutorielPage() {
         <div className={styles.demoTexte}>
           <h2 className={styles.presentationTitle}>Explorez l'étude de démonstration</h2>
           <p className={styles.demoLead}>
-            Votre tableau de bord contient déjà le projet «&nbsp;Démo&nbsp;MindCraft&nbsp;». Son étude a fait tout le parcours, avec des données fictives&nbsp;:
+            Dès la création de votre compte, votre tableau de bord contient le projet «&nbsp;Démo&nbsp;MindCraft&nbsp;». Son étude a fait tout le parcours, avec des données fictives&nbsp;:
           </p>
           <ul className={styles.demoListe}>
             {DEMO.map((d) => <li key={d}>{d}</li>)}
