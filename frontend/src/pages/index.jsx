@@ -235,8 +235,8 @@ export default function LandingPage() {
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
             </Link>
           )}
-          <Link href="/docs" className={styles.ctaSecondary}>
-            Lire la documentation
+          <Link href="/tutoriel" className={styles.ctaSecondary}>
+            Voir la présentation
           </Link>
         </div>
 
