@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MindCraft Research — Les étapes d'une tâche côté participant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#4F46E5;--brand-pale:#EEF2FF;--brand-border:#C7D2FE;--ink:#101828;--ok:#1D9E75;--ko:#DC2626;
+  --g50:#F7F8FA;--g100:#F0F2F5;--g200:#E4E7EC;--g300:#D0D5DD;--g400:#98A2B3;--g500:#667085;--g600:#475467;--g700:#344054;
+  --head:'Plus Jakarta Sans',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);color:var(--ink);background:var(--g50);-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--g200)}
+.hd{max-width:1280px;margin:0 auto;height:68px;display:flex;align-items:center;gap:14px;padding:0 32px}
+.logo{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#4F46E5,#6366F1)}
+.hd b{font-family:var(--head);font-weight:700;font-size:18px;white-space:nowrap}
+.hd em{font-style:normal;color:var(--g500);font-size:14.5px;white-space:nowrap}
+.hd a{margin-left:auto;font-size:14px;color:var(--brand);text-decoration:none;font-weight:500;white-space:nowrap}
+.hd a:hover{text-decoration:underline}
+.chips{max-width:1280px;margin:0 auto;padding:0 32px 14px;display:flex;gap:8px}
+.chip{padding:6px 13px;border-radius:999px;border:1px solid var(--g200);background:#fff;font:500 13px var(--body);color:var(--g600);cursor:pointer;white-space:nowrap;text-decoration:none}
+.chip:hover{border-color:var(--brand-border)}
+main{max-width:1280px;margin:0 auto;padding:36px 32px 80px}
+h1{font-family:var(--head);font-weight:800;font-size:36px;letter-spacing:-.02em}
+.lead{margin-top:10px;font-size:16.5px;color:var(--g600);line-height:1.6;max-width:860px}
+.grp{margin-top:44px;scroll-margin-top:130px}
+.grp h2{font-family:var(--head);font-weight:700;font-size:21px;display:flex;align-items:center;gap:10px}
+.grp h2 span{font:500 13px var(--body);color:var(--g500);background:var(--g100);padding:3px 10px;border-radius:999px}
+.grp > p{margin-top:6px;font-size:14.5px;color:var(--g600)}
+.grid{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(370px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--g200);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.ch{padding:16px 18px 12px}
+.ch .top{display:flex;align-items:center;gap:8px}
+.ty{display:inline-block;padding:3px 9px;border-radius:6px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.purple{background:#EEEDFE;color:#3C3489}.teal{background:#E1F5EE;color:#085041}.coral{background:#FAECE7;color:#712B13}
+.amber{background:#FAEEDA;color:#633806}.blue{background:#E6F1FB;color:#0C447C}.gray{background:#F1EFE8;color:#444441}
+.ch .ds{font-size:12px;color:var(--g400);white-space:nowrap}
+.ch p{margin-top:8px;font-size:13px;color:var(--g500);line-height:1.5}
+.pv{flex:1;background:var(--g50);border-top:1px solid var(--g100);padding:16px}
+.pv .tag{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--g400);font-weight:600;margin-bottom:8px;display:flex;justify-content:space-between}
+.pv .tag i{font-style:normal;text-transform:none;letter-spacing:0;font-weight:500}
+/* Écran noir du moteur de tâche */
+.scr{position:relative;height:200px;border-radius:10px;background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;text-align:center}
+.scr .lbl{position:absolute;top:8px;right:12px;font-family:ui-monospace,Consolas,monospace;font-size:10px;color:#555}
+.scr .pb{position:absolute;top:0;left:0;height:2px;background:var(--ok)}
+.fix{font-size:40px;font-weight:300;line-height:1}
+.word{font-family:var(--head);font-weight:700;font-size:34px;letter-spacing:.01em}
+.fb{font-size:42px;font-weight:500;line-height:1}
+.ib{max-width:300px;font-size:12.5px;line-height:1.6;color:#ddd}
+.ib b{color:#fff}
+.ib h4{font-family:var(--head);font-size:15px;color:#fff;margin-bottom:6px}
+.ibtn{margin-top:12px;padding:8px 20px;background:var(--ok);color:#fff;border:0;border-radius:8px;font:600 12.5px var(--body);white-space:nowrap}
+.ibtn.ghost{background:transparent;border:1px solid #444;color:#bbb;font-weight:500}
+.ibtn.off{opacity:.4}
+kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border:1px solid #555;border-radius:4px;font:600 11px var(--body);color:#fff;background:#111;margin:0 2px}
+.wh{position:absolute;bottom:12px;font-size:11.5px;color:#555}
+.key{position:absolute;right:14px;bottom:12px;display:flex;align-items:center;gap:8px;font-size:11px;color:#9ca3af}
+.key kbd{min-width:28px;height:28px;font-size:13px;border-color:var(--ok);color:var(--ok);background:rgba(29,158,117,.12)}
+.lk{display:flex}
+.lk span{width:34px;height:34px;display:grid;place-items:center;border:2px solid #333;border-right-width:1px;color:#999;font-size:13px;cursor:pointer}
+.lk span:first-child{border-radius:8px 0 0 8px}.lk span:last-child{border-radius:0 8px 8px 0;border-right-width:2px}
+.lk span.on{border-color:var(--ok);background:rgba(29,158,117,.15);color:var(--ok)}
+.ll{display:flex;justify-content:space-between;width:240px;font-size:10.5px;color:#888;margin-bottom:5px}
+.seg{display:flex;gap:6px;margin-top:10px}
+.seg button{flex:1;padding:6px;border:1px solid var(--g200);background:#fff;border-radius:7px;font:500 12px var(--body);color:var(--g600);cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--brand-pale);border-color:var(--brand-border);color:var(--brand)}
+.note{margin-top:8px;font-size:12px;color:var(--g500)}
+/* Démo d'un essai complet */
+.demo{margin-top:28px;display:grid;grid-template-columns:1fr 330px;gap:22px;background:#fff;border:1px solid var(--g200);border-radius:16px;padding:22px}
+.demo .scr{height:340px}
+.demo .fix{font-size:60px}.demo .word{font-size:52px}.demo .fb{font-size:64px}
+.tl{display:flex;flex-direction:column;gap:8px}
+.tl h3{font-family:var(--head);font-size:16px;margin-bottom:4px}
+.tl .st{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1.5px solid var(--g200);border-radius:9px;font-size:13px;color:var(--g700);transition:all .2s;white-space:nowrap}
+.tl .st em{font-style:normal;margin-left:auto;font-size:11.5px;color:var(--g400)}
+.tl .st.on{border-color:var(--brand);background:var(--brand-pale)}
+.tl .ctl{display:flex;gap:8px;margin-top:6px}
+.btn{padding:8px 14px;border-radius:8px;border:1.5px solid var(--g300);background:#fff;font:500 13px var(--body);color:var(--g700);cursor:pointer;white-space:nowrap}
+.btn.pr{background:var(--brand);border-color:var(--brand);color:#fff}
+.rt{font-size:12.5px;color:var(--g500);margin-top:4px;min-height:18px}
+footer{text-align:center;font-size:13px;color:var(--g400);padding:0 0 40px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 9V3h4v6l5 9a2 2 0 0 1-2 3H7a2 2 0 0 1-2-3l5-9z"/><path d="M7.5 15h9"/></svg></span>
+    <b>MindCraft Research</b><em>· Les étapes d'une tâche côté participant</em>
+    <a href="parcours-chercheur.html?diapo=vuet" onclick="if(window.opener&&!window.opener.closed){window.opener.focus();window.close();if(!window.closed)return true;return false}">← Retour à la présentation</a>
+  </div>
+  <div class="chips"><a class="chip" href="#essai">Un essai en direct</a><a class="chip" href="#phases">Phases de la tâche</a><a class="chip" href="#etapes">Étapes d'un essai</a></div>
+</header>
+
+<main>
+  <h1>Ce que voit le participant, étape par étape</h1>
+  <p class="lead">Dans le bloc Tâche, l'onglet Structure enchaîne des phases. L'onglet Essai (séquence) décrit les étapes d'un essai, répétées pour chaque stimulus. Voici le rendu de chacune, en plein écran sur fond noir.</p>
+
+  <!-- ═══ Démo ═══ -->
+  <section class="grp" id="essai" style="margin-top:0">
+    <div class="demo">
+      <div class="scr" id="dS"><span class="lbl" id="dL">Essai 1 / 24</span><div id="dC"></div></div>
+      <div class="tl">
+        <h3>Un essai en direct</h3>
+        <div class="st" data-s="0"><span class="ty gray">Croix de fixation</span><em>500 ms</em></div>
+        <div class="st" data-s="1"><span class="ty teal">Stimulus</span><em>jusqu'à la réponse</em></div>
+        <div class="st" data-s="2"><span class="ty coral">Réponse clavier + RT</span><em>F ou J</em></div>
+        <div class="st" data-s="3"><span class="ty amber">Feedback</span><em>600 ms</em></div>
+        <div class="st" data-s="4"><span class="ty gray">ITI</span><em>800 ms</em></div>
+        <div class="rt" id="dR">Appuyez sur F (nature) ou J (ville) pendant le stimulus.</div>
+        <div class="ctl"><button class="btn pr" id="dP">Pause</button><button class="btn" id="dN">Essai suivant</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Phases ═══ -->
+  <section class="grp" id="phases">
+    <h2>Phases de la tâche <span>onglet Structure · 4 types</span></h2>
+    <p>Les phases se suivent dans l'ordre choisi. Ici : Instruction, entraînement, test, pause, test.</p>
+    <div class="grid">
+      <div class="card"><div class="ch"><div class="top"><span class="ty purple">Instruction</span><span class="ds">Texte + bouton pour continuer</span></div>
+        <p>La consigne de la tâche, avec un bouton pour commencer.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="scr">
+          <div class="ib"><h4>Consigne</h4>Appuyez sur <kbd>F</kbd> pour un mot lié à la <b>nature</b>.<br>Appuyez sur <kbd>J</kbd> pour un mot lié à la <b>ville</b>.</div><button class="ibtn">Commencer</button></div></div></div>
+
+      <div class="card"><div class="ch"><div class="top"><span class="ty amber">Bloc d'entraînement</span><span class="ds">Essais de pratique (non enregistrés)</span></div>
+        <p>Des essais pour s'exercer. Le participant peut passer la pratique.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="scr">
+          <button class="ibtn">Commencer par les essais de pratique (8)</button><button class="ibtn ghost" style="margin-top:8px">Passer la pratique</button></div>
+          <div class="note">L'écran affiche alors « Pratique » en haut.</div></div></div>
+
+      <div class="card"><div class="ch"><div class="top"><span class="ty teal">Bloc de test</span><span class="ds">Essais expérimentaux enregistrés</span></div>
+        <p>Les essais dont les réponses et les temps sont enregistrés.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="scr"><span class="pb" style="width:38%"></span><span class="lbl">Essai 9 / 24</span><div class="word">IMMEUBLE</div></div></div></div>
+
+      <div class="card"><div class="ch"><div class="top"><span class="ty gray">Pause</span><span class="ds">Écran de repos entre blocs</span></div>
+        <p>Un temps de repos. Le bouton peut n'apparaître qu'après un délai.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="scr">
+          <div class="ib">Vous pouvez faire une courte pause.<br>Appuyez sur le bouton quand vous êtes prêt(e).</div>
+          <div style="margin-top:10px;font-size:12px;color:#9ca3af">Le bouton sera disponible dans <strong id="pz">5</strong>&nbsp;s</div>
+          <button class="ibtn off" id="pzb">Continuer</button></div></div></div>
+
+      <div class="card"><div class="ch"><div class="top"><span class="ty" style="background:var(--g100);color:var(--g600)">Fin de la tâche</span><span class="ds">Affichée automatiquement</span></div>
+        <p>S'affiche après le dernier essai. Le participant passe ensuite au bloc suivant.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="scr">
+          <div style="font-size:34px;color:var(--ok)">✓</div><div style="font-family:var(--head);font-weight:700;font-size:17px;margin-top:6px">Tâche terminée</div><div style="font-size:12.5px;color:#9ca3af;margin-top:4px">48 essais complétés</div></div></div></div>
+    </div>
+  </section>
+
+  <!-- ═══ Étapes ═══ -->
+  <section class="grp" id="etapes">
+    <h2>Étapes d'un essai <span>onglet Essai (séquence) · 9 types</span></h2>
+    <p>Ces étapes se répètent à chaque essai, dans l'ordre choisi par le chercheur.</p>
+    <div class="grid">
+      <div class="card"><div class="ch"><div class="top"><span class="ty purple">Page d'instruction</span><span class="ds">Texte + bouton pour continuer</span></div>
+        <p>Un texte au milieu de l'essai, par exemple un rappel de la consigne.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="scr"><div class="ib">Rappel : <kbd>F</kbd> = nature, <kbd>J</kbd> = ville.</div><button class="ibtn">Commencer</button></div></div></div>
+
+      <div class="card"><div class="ch"><div class="top"><span class="ty gray">Attente active</span><span class="ds">Symbole + touche pour démarrer</span></div>
+        <p>L'essai attend que le participant appuie sur une touche.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="scr"><div style="font-size:32px">●</div><div class="wh">Appuyez sur Espace pour continuer</div></div></div></div>
+
+      <div class="card"><div class="ch"><div class="top"><span class="ty gray">Croix de fixation</span><span class="ds">+ affiché pendant X ms</span></div>
+        <p>Une croix au centre, pour fixer le regard avant le stimulus.</p></div>
+        <div class="pv"><div class="tag">Côté participant <i>500 ms</i></div><div class="scr"><div class="fix">+</div></div></div></div>
+
+      <div class="card"><div class="ch"><div class="top"><span class="ty gray">Écran vide</span><span class="ds">Pause entre étapes</span></div>
+        <p>Un écran noir pendant une durée fixe ou tirée au hasard.</p></div>
+        <div class="pv"><div class="tag">Côté participant <i>200 à 400 ms</i></div><div class="scr"></div></div></div>
+
+      <div class="card"><div class="ch"><div class="top"><span class="ty teal">Stimulus</span><span class="ds">Image / vidéo / audio</span></div>
+        <p>Le fichier de l'essai : un mot, une image, une vidéo ou un son.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="scr" id="stS"><div class="word">FORÊT</div></div>
+          <div class="seg" id="stB"><button class="on" data-k="mot">Mot</button><button data-k="img">Image</button><button data-k="vid">Vidéo</button><button data-k="son">Audio</button></div></div></div>
+
+      <div class="card"><div class="ch"><div class="top"><span class="ty coral">Réponse clavier + RT</span><span class="ds">Capture touche + temps de réaction</span></div>
+        <p>Le stimulus reste affiché. La touche et le temps de réaction sont enregistrés.</p></div>
+        <div class="pv"><div class="tag">Côté participant <i>temps de réaction : 534 ms</i></div><div class="scr"><div class="word">FORÊT</div><div class="key">Touche pressée<kbd>F</kbd></div></div></div></div>
+
+      <div class="card"><div class="ch"><div class="top"><span class="ty amber">Feedback</span><span class="ds">Correct / incorrect / timeout</span></div>
+        <p>Indique au participant si sa réponse est juste, fausse ou trop lente.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="scr" id="fbS"><div class="fb" style="color:var(--ok)">✓</div></div>
+          <div class="seg" id="fbB"><button class="on" data-k="ok">Correct</button><button data-k="ko">Incorrect</button><button data-k="to">Trop lent</button></div></div></div>
+
+      <div class="card"><div class="ch"><div class="top"><span class="ty blue">Question post-essai</span><span class="ds">Likert, slider, choix…</span></div>
+        <p>Une question après l'essai. Le bouton s'active une fois la réponse donnée.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="scr">
+          <div style="font-size:13px;color:#ddd;margin-bottom:10px">Étiez-vous sûr(e) de votre réponse ?</div>
+          <div class="ll"><span>Pas du tout</span><span>Tout à fait</span></div>
+          <div class="lk" id="qL"><span>1</span><span>2</span><span>3</span><span class="on">4</span><span>5</span></div>
+          <button class="ibtn" style="margin-top:12px">Continuer</button></div></div></div>
+
+      <div class="card"><div class="ch"><div class="top"><span class="ty gray">ITI</span><span class="ds">Inter-trial interval</span></div>
+        <p>L'intervalle entre deux essais : un écran noir avant le suivant.</p></div>
+        <div class="pv"><div class="tag">Côté participant <i>800 ms</i></div><div class="scr"></div></div></div>
+    </div>
+  </section>
+</main>
+<footer>MindCraft Research · rendus reproduits à partir du moteur de tâche de l'application</footer>
+
+<script>
+// Stimulus : mot / image / vidéo / audio
+const ST={mot:'<div class="word">FORÊT</div>',
+  img:'<div style="width:150px;height:110px;border-radius:4px;background:linear-gradient(135deg,#065F46,#10B981);display:grid;place-items:center"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M12 3l7 11H5z"/><path d="M12 14v7"/></svg></div>',
+  vid:'<div style="width:190px;height:110px;border-radius:4px;background:#1f2937;display:grid;place-items:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg></div>',
+  son:'<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.6"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><div style="font-size:11.5px;color:#666;margin-top:8px">Le son est joué, l\'écran reste noir.</div>'};
+const seg=(bar,scr,map)=>document.querySelectorAll('#'+bar+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+bar+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById(scr).innerHTML=map[b.dataset.k]});
+seg('stB','stS',ST);
+seg('fbB','fbS',{ok:'<div class="fb" style="color:var(--ok)">✓</div>',ko:'<div class="fb" style="color:var(--ko)">✗</div>',to:'<div class="fb" style="color:var(--ko);font-size:28px">Trop lent !</div>'});
+document.querySelectorAll('#qL span').forEach(s=>s.onclick=()=>{document.querySelectorAll('#qL span').forEach(x=>x.classList.remove('on'));s.classList.add('on')});
+// Pause : compte à rebours
+let pz=5;const pzI=setInterval(()=>{pz--;document.getElementById('pz').textContent=Math.max(pz,0);if(pz<=0){document.getElementById('pzb').classList.remove('off');document.getElementById('pz').parentElement.style.visibility='hidden';
+  setTimeout(()=>{pz=6;document.getElementById('pzb').classList.add('off');document.getElementById('pz').parentElement.style.visibility='visible'},2500)}},1000);
+// Démo d'un essai
+const WORDS=[['FORÊT','F'],['IMMEUBLE','J'],['RIVIÈRE','F'],['TROTTOIR','J'],['PRAIRIE','F'],['MÉTRO','J']];
+let n=0,paused=false,timer=null,phase=-1,t0=0,answered=null;
+const C=document.getElementById('dC'),L=document.getElementById('dL'),R=document.getElementById('dR');
+const mark=i=>document.querySelectorAll('.tl .st').forEach(s=>s.classList.toggle('on',+s.dataset.s===i));
+function go(p){if(paused)return;clearTimeout(timer);phase=p;const [w,k]=WORDS[n%WORDS.length];L.textContent='Essai '+(n+1)+' / 24';
+  if(p===0){answered=null;mark(0);C.innerHTML='<div class="fix">+</div>';timer=setTimeout(()=>go(1),500)}
+  else if(p===1){mark(1);C.innerHTML='<div class="word">'+w+'</div>';t0=performance.now();timer=setTimeout(()=>{mark(2)},250);
+    // si personne ne répond : réponse automatique de démonstration
+    timer=setTimeout(()=>respond(Math.random()<.8?k:(k==='F'?'J':'F'),true),1600+Math.random()*600)}
+  else if(p===3){mark(3);const ok=answered&&answered.key===k;
+    C.innerHTML=answered?'<div class="fb" style="color:'+(ok?'var(--ok)':'var(--ko)')+'">'+(ok?'✓':'✗')+'</div>':'<div class="fb" style="color:var(--ko);font-size:40px">Trop lent !</div>';timer=setTimeout(()=>go(4),600)}
+  else if(p===4){mark(4);C.innerHTML='';timer=setTimeout(()=>{n++;go(0)},800)}}
+function respond(key,auto){if(phase!==1||paused)return;clearTimeout(timer);mark(2);const rt=Math.round(performance.now()-t0);answered={key};
+  C.innerHTML+='<div class="key">Touche pressée<kbd>'+key+'</kbd></div>';
+  R.textContent=(auto?'Réponse simulée : ':'Votre réponse : ')+key+' · temps de réaction '+rt+' ms';timer=setTimeout(()=>go(3),450)}
+document.addEventListener('keydown',e=>{const k=e.key.toUpperCase();if(k==='F'||k==='J')respond(k,false)});
+document.getElementById('dP').onclick=e=>{paused=!paused;e.target.textContent=paused?'Reprendre':'Pause';if(!paused)go(phase<0?0:phase===1?1:phase)};
+document.getElementById('dN').onclick=()=>{paused=false;document.getElementById('dP').textContent='Pause';clearTimeout(timer);n++;go(0)};
+go(0);
+</script>
+</body>
+</html>

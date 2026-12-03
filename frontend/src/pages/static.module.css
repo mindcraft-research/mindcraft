@@ -46,6 +46,32 @@
   scroll-margin-top: 24px; /* compense le header sticky lors d'un scroll par ancre */
 }
 
+/* ─── Présentation animée (sous le sommaire) ─────────────────────────────── */
+.presentation { margin-bottom: 32px; }
+.presentationHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.presentationTitle {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+.presentationFrame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(16, 24, 40, 0.08);
+}
+.presentationFrame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
 /* ─── Sommaire interactif ─────────────────────────────────────────────────── */
 .toc {
   background: rgba(255, 255, 255, 0.04);
@@ -666,6 +692,7 @@
   /* Chrome UI : on masque les éléments qui n'ont pas de sens sur papier. */
   .actionsBar { display: none !important; }
   .toc        { display: none !important; }
+  .presentation { display: none !important; }
   .pageHeader { display: none !important; }
 
   /* Forcer la zone de contenu à occuper toute la largeur (la mise en page

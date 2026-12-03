@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MindCraft Research — Les types de questions côté participant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#4F46E5;--brand-pale:#EEF2FF;--brand-border:#C7D2FE;--ink:#101828;--teal:#059669;--teal-pale:#ECFDF5;
+  --g50:#F7F8FA;--g100:#F0F2F5;--g200:#E4E7EC;--g300:#D0D5DD;--g400:#98A2B3;--g500:#667085;--g600:#475467;--g700:#344054;
+  --head:'Plus Jakarta Sans',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);color:var(--ink);background:var(--g50);-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--g200)}
+.hd{max-width:1280px;margin:0 auto;height:68px;display:flex;align-items:center;gap:14px;padding:0 32px}
+.logo{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#4F46E5,#6366F1)}
+.hd b{font-family:var(--head);font-weight:700;font-size:18px;white-space:nowrap}
+.hd em{font-style:normal;color:var(--g500);font-size:14.5px;white-space:nowrap}
+.hd a{margin-left:auto;font-size:14px;color:var(--brand);text-decoration:none;font-weight:500;white-space:nowrap}
+.hd a:hover{text-decoration:underline}
+.chips{max-width:1280px;margin:0 auto;padding:0 32px 14px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:6px 13px;border-radius:999px;border:1px solid var(--g200);background:#fff;font:500 13px var(--body);color:var(--g600);cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--brand-border)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+main{max-width:1280px;margin:0 auto;padding:36px 32px 80px}
+h1{font-family:var(--head);font-weight:800;font-size:36px;letter-spacing:-.02em}
+.lead{margin-top:10px;font-size:16.5px;color:var(--g600);line-height:1.6;max-width:820px}
+.grp{margin-top:44px}
+.grp h2{font-family:var(--head);font-weight:700;font-size:21px;display:flex;align-items:center;gap:10px}
+.grp h2 span{font:500 13px var(--body);color:var(--g500);background:var(--g100);padding:3px 10px;border-radius:999px}
+.grid{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(370px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--g200);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.ch{padding:16px 18px 12px}
+.ch h3{font-family:var(--head);font-weight:700;font-size:16px}
+.ch p{margin-top:5px;font-size:13px;color:var(--g500);line-height:1.5}
+.pv{flex:1;background:var(--g50);border-top:1px solid var(--g100);padding:16px}
+.pv .tag{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--g400);font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.rc{background:#fff;border:1px solid var(--g200);border-radius:10px;padding:18px}
+.q{font-size:14px;color:#1D2939;line-height:1.5;margin-bottom:12px}
+.req{color:#DC2626;margin-right:3px}
+.hint{font-size:12px;color:var(--g500)}
+/* Widgets fidèles au parcours participant */
+.chl{display:flex;flex-direction:column;gap:7px}
+.chi{display:flex;align-items:center;gap:10px;padding:9px 12px;border:2px solid var(--g200);border-radius:8px;background:#fff;font-size:13.5px;color:var(--g700);cursor:pointer;transition:all .15s;white-space:nowrap}
+.chi:hover{border-color:var(--g300)}
+.chr{width:16px;height:16px;border-radius:50%;border:2px solid var(--g300);flex:none;display:grid;place-items:center}
+.cbx{width:16px;height:16px;border-radius:4px;border:2px solid var(--g300);flex:none;display:grid;place-items:center}
+.chi.on{border-color:var(--teal);background:var(--teal-pale)}
+.chi.on .chr{border-color:var(--teal);background:var(--teal)}
+.chi.on .chr::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+.chi.on .cbx{border-color:var(--teal);background:var(--teal)}
+.chi.on .cbx::after{content:"";width:7px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.lk{display:flex}
+.lk b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 2px;border:2px solid var(--g200);border-right-width:1px;background:#fff;font-size:14px;font-weight:600;color:var(--g600);min-height:50px;cursor:pointer;transition:all .15s}
+.lk b:first-child{border-radius:8px 0 0 8px}.lk b:last-child{border-radius:0 8px 8px 0;border-right-width:2px}
+.lk small{font-size:9px;font-weight:400;color:var(--g400);white-space:nowrap}
+.lk b.on{background:var(--teal-pale);border-color:var(--teal);color:var(--teal)}
+.bg{display:flex;gap:8px;flex-wrap:wrap}
+.bg span{padding:8px 18px;border:1.5px solid var(--g300);border-radius:8px;background:#fff;color:var(--g700);font-size:13.5px;font-weight:500;cursor:pointer;transition:all .15s;white-space:nowrap}
+.bg span.on{border-color:var(--brand);background:var(--brand);color:#fff;font-weight:600}
+.inp{width:100%;border:1.5px solid var(--g300);border-radius:8px;padding:9px 12px;font:14px var(--body);color:var(--ink);background:#fff;outline:none}
+.inp:focus{border-color:var(--brand)}
+.inp::placeholder{color:var(--g400)}
+textarea.inp{resize:none;height:62px}
+select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2398A2B3' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;cursor:pointer}
+.lbl{font-size:12.5px;color:var(--g600);font-weight:500;margin:10px 0 5px}
+input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer}
+.sll{display:flex;justify-content:space-between;font-size:11.5px;color:var(--g500);margin-top:4px}
+.mx{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.mx th{font-size:10px;font-weight:500;color:var(--g500);padding:4px 2px;text-align:center;line-height:1.3}
+.mx td{padding:9px 2px;border-top:1px solid var(--g100);text-align:center;color:var(--g700)}
+.mx td.it{text-align:left;font-size:12.5px;white-space:nowrap}
+.mx td.it.r{text-align:right}
+.mr{width:17px;height:17px;border-radius:50%;border:2px solid var(--g300);display:inline-grid;place-items:center;cursor:pointer;vertical-align:middle;transition:all .15s}
+.mr.on{border-color:var(--teal);background:var(--teal)}.mr.on::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+.media{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mi{border:2px solid var(--g200);border-radius:8px;overflow:hidden;cursor:pointer;background:#fff;transition:all .15s}
+.mi .im{height:58px;display:grid;place-items:center;color:#fff}
+.mi .ml{display:flex;align-items:center;gap:6px;padding:6px 8px;font-size:12px;color:var(--g700);white-space:nowrap}
+.mi.on{border-color:var(--teal);background:var(--teal-pale)}
+.mi.on .chr{border-color:var(--teal);background:var(--teal)}.mi.on .chr::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+.mi.on .cbx{border-color:var(--teal);background:var(--teal)}
+.f1{background:linear-gradient(135deg,#065F46,#10B981)}.f2{background:linear-gradient(135deg,#1E3A8A,#60A5FA)}.f3{background:linear-gradient(135deg,#78350F,#F59E0B)}
+.blank{display:inline-block;width:92px;border:0;border-bottom:2px solid var(--g300);font:14px var(--body);padding:1px 4px;text-align:center;outline:none;background:transparent}
+.blank:focus{border-color:var(--brand)}
+.wl{display:flex;flex-direction:column;gap:6px}
+.wl div{display:flex;align-items:center;gap:8px}
+.wl span{width:20px;text-align:right;color:var(--g400);font-size:12.5px}
+.add{font-size:13px;color:var(--brand);margin-top:8px;cursor:pointer}
+.rk{display:flex;flex-direction:column;gap:6px}
+.rk div{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1.5px solid var(--g200);border-radius:8px;background:#fff;font-size:13.5px;color:var(--g700);white-space:nowrap}
+.rk em{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--brand-pale);color:var(--brand);font-size:11.5px;font-weight:600;display:grid;place-items:center}
+.rk i{margin-left:auto;color:var(--g400);font-style:normal;letter-spacing:-2px;cursor:grab}
+.dd{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.dd span{padding:6px 12px;border:1.5px solid var(--g300);border-radius:8px;background:#fff;font-size:13px;color:var(--g700);cursor:grab;white-space:nowrap;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.box{border:1.5px solid var(--g200);border-radius:8px;padding:8px;min-height:74px;background:var(--g50)}
+.box b{display:block;font-size:12.5px;color:var(--g700);margin-bottom:6px}
+.box .drop{border:1.5px dashed var(--g300);border-radius:6px;padding:6px;text-align:center;font-size:11.5px;color:var(--g400)}
+.box span{display:inline-block;padding:4px 10px;border:1.5px solid var(--teal);background:var(--teal-pale);border-radius:6px;font-size:12px;color:var(--teal);margin:0 4px 4px 0}
+.gap{display:inline-block;min-width:54px;border-bottom:2px dashed var(--g300);text-align:center;color:var(--teal);font-weight:600}
+.hl mark{background:#FEF08A;padding:0 2px;border-radius:3px}
+.hs{position:relative;height:120px;border-radius:8px;overflow:hidden;cursor:crosshair}
+.hs .pt{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#DC2626;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.up{border:2px dashed var(--g300);border-radius:10px;padding:20px;text-align:center;font-size:13.5px;color:var(--g500);background:var(--g50)}
+.up svg{display:block;margin:0 auto 6px;color:var(--g400)}
+.cs div{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:13.5px;color:var(--g700);white-space:nowrap}
+.cs input{width:72px;margin-left:auto;text-align:right}
+.tot{display:flex;justify-content:space-between;font-size:12.5px;color:var(--g600);margin-top:8px}
+.tot b{color:var(--teal)}
+.bar{height:5px;border-radius:99px;background:var(--g200);margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:var(--teal)}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:24px;font-weight:700;letter-spacing:.12em;text-align:center;padding:12px;border:1.5px dashed var(--brand-border);border-radius:8px;background:var(--brand-pale);color:var(--brand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:8px;border:1.5px solid var(--g300);background:#fff;font:500 13.5px var(--body);color:var(--g700);cursor:pointer;white-space:nowrap}
+.btn.pr{background:#101828;border-color:#101828;color:#fff;font-weight:600}
+.player{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:999px;background:var(--g100)}
+.player .pl{width:28px;height:28px;border-radius:50%;background:#101828;display:grid;place-items:center;flex:none}
+.player .tr{flex:1;height:4px;border-radius:99px;background:var(--g300);position:relative}.player .tr i{position:absolute;left:0;top:0;bottom:0;width:35%;background:var(--brand);border-radius:99px}
+.player span{font-size:11.5px;color:var(--g500);white-space:nowrap}
+.vid{height:130px;border-radius:8px;background:#0B0C17;display:grid;place-items:center;position:relative}
+.vid .pl{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center}
+.vid .vb{position:absolute;left:10px;right:10px;bottom:9px;height:3px;background:rgba(255,255,255,.25);border-radius:99px}
+.ghost{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--g500);padding:12px;border:1.5px dashed var(--g300);border-radius:8px;background:#fff}
+.dim{opacity:.35}
+.hide{display:none!important}
+footer{text-align:center;font-size:13px;color:var(--g400);padding:0 0 40px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 9V3h4v6l5 9a2 2 0 0 1-2 3H7a2 2 0 0 1-2-3l5-9z"/><path d="M7.5 15h9"/></svg></span>
+    <b>MindCraft Research</b><em>· Les types de questions côté participant</em>
+    <a href="parcours-chercheur.html?diapo=vueq" onclick="if(window.opener&&!window.opener.closed){window.opener.focus();window.close();if(!window.closed)return true;return false}">← Retour à la présentation</a>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+
+<main>
+  <h1>Ce que voit le participant, type par type</h1>
+  <p class="lead">Dans le bloc Questionnaire, le menu « Type » propose 38 types de questions. Voici le rendu de chacun pour le participant. Vous pouvez cliquer sur les réponses pour essayer.</p>
+
+  <!-- ═══ Choix unique ═══ -->
+  <section class="grp" data-g="Choix unique">
+    <h2>Choix unique <span>6 types</span></h2>
+    <div class="grid">
+      <div class="card"><div class="ch"><h3>Boutons radio</h3><p>Un seul choix parmi plusieurs options, affiché sous forme de boutons radio.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q"><span class="req">*</span>Quel environnement naturel préférez-vous ?</div>
+          <div class="chl one"><div class="chi"><span class="chr"></span>La forêt</div><div class="chi on"><span class="chr"></span>La montagne</div><div class="chi"><span class="chr"></span>Le bord de mer</div></div></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Liste déroulante</h3><p>Un seul choix via une liste déroulante. Préférable quand il y a beaucoup d'options.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q"><span class="req">*</span>Dans quelle région habitez-vous ?</div>
+          <select class="inp"><option>— Choisir une réponse —</option><option>Bretagne</option><option>Normandie</option><option>Occitanie</option><option>Île-de-France</option></select></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Boutons côte à côte</h3><p>Un seul choix parmi des boutons affichés côte à côte. Plus visuel que les boutons radio.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q">Avez-vous déjà agi pour le climat ?</div>
+          <div class="bg one"><span class="on">Oui</span><span>Non</span><span>Je ne sais pas</span></div></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Choix avec image / audio / vidéo</h3><p>Choix unique où chaque option est accompagnée d'une image, d'un audio ou d'une vidéo.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q"><span class="req">*</span>Quel paysage trouvez-vous le plus apaisant ?</div>
+          <div class="media one">
+            <div class="mi on"><div class="im f1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 11H5z"/><path d="M12 14v7"/></svg></div><div class="ml"><span class="chr"></span>Forêt</div></div>
+            <div class="mi"><div class="im f2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 15c3-3 6 3 9 0s6 3 9 0"/><path d="M3 19c3-3 6 3 9 0s6 3 9 0"/></svg></div><div class="ml"><span class="chr"></span>Océan</div></div>
+            <div class="mi"><div class="im f3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20l6-10 4 6 3-4 5 8z"/></svg></div><div class="ml"><span class="chr"></span>Désert</div></div>
+          </div></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Choix unique + commentaire libre</h3><p>Choix unique avec un champ texte facultatif pour un commentaire libre.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q"><span class="req">*</span>Comment venez-vous au travail ?</div>
+          <div class="chl one"><div class="chi on"><span class="chr"></span>À vélo</div><div class="chi"><span class="chr"></span>En voiture</div></div>
+          <div class="lbl">Commentaire (facultatif)</div><textarea class="inp" style="height:46px">Sauf quand il pleut.</textarea></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Choix en cascade</h3><p>Le choix de niveau 1 détermine les options de niveau 2 (ex : pays → ville).</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q"><span class="req">*</span>Où habitez-vous ?</div>
+          <div class="lbl" style="margin-top:0">Niveau 1</div><select class="inp" id="dd1"><option>Bretagne</option><option>Normandie</option></select>
+          <div class="lbl">Niveau 2</div><select class="inp" id="dd2"><option>Rennes</option><option>Brest</option><option>Vannes</option></select></div></div></div>
+    </div>
+  </section>
+
+  <!-- ═══ Choix multiple ═══ -->
+  <section class="grp" data-g="Choix multiple">
+    <h2>Choix multiple <span>3 types</span></h2>
+    <div class="grid">
+      <div class="card"><div class="ch"><h3>Cases à cocher</h3><p>Plusieurs choix simultanément possibles.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q">Quels gestes faites-vous au quotidien ?</div>
+          <div class="chl"><div class="chi on"><span class="cbx"></span>Trier mes déchets</div><div class="chi"><span class="cbx"></span>Éteindre les appareils en veille</div><div class="chi on"><span class="cbx"></span>Acheter local</div></div></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Cases à cocher avec médias</h3><p>Choix multiple où chaque option est accompagnée d'un média (image, audio, vidéo).</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q">Quels lieux avez-vous visités cette année ?</div>
+          <div class="media">
+            <div class="mi on"><div class="im f1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 11H5z"/><path d="M12 14v7"/></svg></div><div class="ml"><span class="cbx"></span>Forêt</div></div>
+            <div class="mi on"><div class="im f2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 15c3-3 6 3 9 0s6 3 9 0"/><path d="M3 19c3-3 6 3 9 0s6 3 9 0"/></svg></div><div class="ml"><span class="cbx"></span>Océan</div></div>
+            <div class="mi"><div class="im f3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20l6-10 4 6 3-4 5 8z"/></svg></div><div class="ml"><span class="cbx"></span>Désert</div></div>
+          </div></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Choix multiple + commentaire libre</h3><p>Choix multiple avec un champ commentaire facultatif en fin de liste.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q">Quelles sources d'information utilisez-vous ?</div>
+          <div class="chl"><div class="chi on"><span class="cbx"></span>Presse écrite</div><div class="chi"><span class="cbx"></span>Réseaux sociaux</div></div>
+          <div class="lbl">Commentaire (facultatif)</div><textarea class="inp" style="height:46px" placeholder="Votre réponse…"></textarea></div></div></div>
+    </div>
+  </section>
+
+  <!-- ═══ Texte libre ═══ -->
+  <section class="grp" data-g="Texte libre">
+    <h2>Texte libre <span>4 types</span></h2>
+    <div class="grid">
+      <div class="card"><div class="ch"><h3>Texte court / long</h3><p>Saisie de texte libre, court (une ligne) ou long (paragraphe).</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q">Que vous évoque le mot « climat » ?</div>
+          <textarea class="inp" placeholder="Votre réponse…"></textarea></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Saisie à la demande</h3><p>Un champ de saisie que le chercheur place à l'endroit voulu, par exemple pour « Ajouter un commentaire ».</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q">Souhaitez-vous ajouter un commentaire ?</div>
+          <input class="inp" placeholder="Votre réponse…"></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Texte à trous (saisie)</h3><p>Une phrase à compléter : le participant tape ses réponses dans les trous.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q">Complétez la phrase.</div>
+          <div style="font-size:14px;line-height:2.1;color:var(--g700)">Je pourrais <input class="blank" value="moins"> prendre la <input class="blank">.</div></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Liste de mots (évocation)</h3><p>Le participant saisit une liste de mots. Vous fixez un minimum et un maximum.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q"><span class="req">*</span>Citez des mots liés à « nature ».</div>
+          <div class="wl" id="wl"><div><span>1.</span><input class="inp" value="forêt"></div><div><span>2.</span><input class="inp" value="calme"></div><div><span>3.</span><input class="inp" placeholder="Votre mot…"></div></div>
+          <div class="add" id="wladd">+ ajouter un mot</div></div></div></div>
+    </div>
+  </section>
+
+  <!-- ═══ Échelles ═══ -->
+  <section class="grp" data-g="Échelles et curseurs">
+    <h2>Échelles et curseurs <span>5 types</span></h2>
+    <div class="grid">
+      <div class="card"><div class="ch"><h3>Échelle de Likert</h3><p>Échelle de N points pour évaluer un accord ou une intensité.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q"><span class="req">*</span>Le climat est une menace pour ma région.</div>
+          <div class="lk"><b>1<small>Pas du tout</small></b><b>2</b><b>3</b><b>4</b><b class="on">5</b><b>6</b><b>7<small>Tout à fait</small></b></div></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Matrice Likert (tableau)</h3><p>Plusieurs items évalués sur la même échelle, présentés en tableau.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q"><span class="req">*</span>Indiquez votre accord.</div>
+          <table class="mx"><thead><tr><th style="width:40%"></th><th>Pas d'accord</th><th>Plutôt non</th><th>Plutôt oui</th><th>D'accord</th></tr></thead>
+          <tbody><tr><td class="it">Je trie mes déchets.</td><td><span class="mr"></span></td><td><span class="mr"></span></td><td><span class="mr"></span></td><td><span class="mr on"></span></td></tr>
+          <tr><td class="it">Je prends le bus.</td><td><span class="mr"></span></td><td><span class="mr on"></span></td><td><span class="mr"></span></td><td><span class="mr"></span></td></tr>
+          <tr><td class="it">Je limite le chauffage.</td><td><span class="mr"></span></td><td><span class="mr"></span></td><td><span class="mr"></span></td><td><span class="mr"></span></td></tr></tbody></table></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Curseur (échelle visuelle analogique)</h3><p>Curseur continu entre un minimum et un maximum.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q"><span class="req">*</span>Êtes-vous inquiet·e pour la planète ?</div>
+          <input type="range" min="0" max="100" value="72"><div class="sll"><span>Pas du tout inquiet·e</span><span>Extrêmement inquiet·e</span></div></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Différentiel sémantique</h3><p>Des paires d'antonymes : pour chaque ligne, le participant se place entre les deux pôles.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q"><span class="req">*</span>Pour vous, les énergies renouvelables sont…</div>
+          <table class="mx"><tbody>
+          <tr><td class="it r" style="width:22%">Chères</td><td><span class="mr"></span></td><td><span class="mr on"></span></td><td><span class="mr"></span></td><td><span class="mr"></span></td><td><span class="mr"></span></td><td class="it" style="width:22%">Abordables</td></tr>
+          <tr><td class="it r">Inutiles</td><td><span class="mr"></span></td><td><span class="mr"></span></td><td><span class="mr"></span></td><td><span class="mr"></span></td><td><span class="mr on"></span></td><td class="it">Utiles</td></tr>
+          <tr><td class="it r">Laides</td><td><span class="mr"></span></td><td><span class="mr"></span></td><td><span class="mr on"></span></td><td><span class="mr"></span></td><td><span class="mr"></span></td><td class="it">Belles</td></tr></tbody></table></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Deux échelles côte à côte</h3><p>Les mêmes lignes évaluées en même temps sur plusieurs critères, une colonne par critère.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q">Évaluez chaque affiche.</div>
+          <table class="mx"><thead><tr><th style="width:26%"></th><th colspan="3" style="border-bottom:1px solid var(--g200)">Crédible</th><th style="width:6%"></th><th colspan="3" style="border-bottom:1px solid var(--g200)">Claire</th></tr>
+          <tr><th></th><th>Non</th><th>±</th><th>Oui</th><th></th><th>Non</th><th>±</th><th>Oui</th></tr></thead>
+          <tbody><tr><td class="it">Affiche A</td><td><span class="mr"></span></td><td><span class="mr"></span></td><td><span class="mr on"></span></td><td></td><td><span class="mr"></span></td><td><span class="mr on"></span></td><td><span class="mr"></span></td></tr>
+          <tr><td class="it">Affiche B</td><td><span class="mr on"></span></td><td><span class="mr"></span></td><td><span class="mr"></span></td><td></td><td><span class="mr"></span></td><td><span class="mr"></span></td><td><span class="mr"></span></td></tr></tbody></table></div></div></div>
+    </div>
+  </section>
+
+  <!-- ═══ Numérique ═══ -->
+  <section class="grp" data-g="Numérique">
+    <h2>Numérique <span>4 types</span></h2>
+    <div class="grid">
+      <div class="card"><div class="ch"><h3>Saisie numérique</h3><p>Saisie d'un nombre entier ou décimal, avec des bornes facultatives.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q"><span class="req">*</span>Quel est votre âge ?</div>
+          <input class="inp" type="number" placeholder="Valeur…" style="width:140px"></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Équation / calcul</h3><p>Le participant entre le résultat d'un calcul ou d'une formule.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q"><span class="req">*</span>Combien font 12 × 7 ?</div>
+          <input class="inp" type="number" placeholder="Valeur…" style="width:140px"></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Calcul automatique</h3><p>Le participant saisit plusieurs valeurs, la plateforme calcule le résultat (ex : IMC).</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q">Indiquez votre taille et votre poids.</div>
+          <div style="display:flex;gap:10px"><div style="flex:1"><div class="lbl" style="margin-top:0">Taille (cm)</div><input class="inp cp" id="ct" type="number" value="170"></div><div style="flex:1"><div class="lbl" style="margin-top:0">Poids (kg)</div><input class="inp cp" id="cw" type="number" value="65"></div></div>
+          <div class="lbl">Résultat</div><input class="inp" id="cr" readonly style="background:var(--g50);font-weight:600"></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Somme constante</h3><p>Le participant répartit un total fixe (ex : 100 points) entre plusieurs options.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc cs"><div class="q"><span class="req">*</span>Répartissez 100 points selon l'importance.</div>
+          <div>Logement<input class="inp csi" type="number" value="40"></div><div>Transports<input class="inp csi" type="number" value="35"></div><div>Alimentation<input class="inp csi" type="number" value="25"></div>
+          <div class="tot"><span>Total distribué</span><b id="cst">100 / 100</b></div><div class="bar"><i id="csb"></i></div></div></div></div>
+    </div>
+  </section>
+
+  <!-- ═══ Affichage ═══ -->
+  <section class="grp" data-g="Affichage">
+    <h2>Affichage (sans collecte) <span>4 types</span></h2>
+    <div class="grid">
+      <div class="card"><div class="ch"><h3>Texte à afficher</h3><p>Affiche du texte mis en forme. Aucune réponse collectée.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div style="font-family:var(--head);font-weight:700;font-size:15px;margin-bottom:6px">Partie 2 : vos habitudes</div>
+          <div style="font-size:13.5px;color:var(--g700);line-height:1.6">Ces questions portent sur vos <b>gestes quotidiens</b>.<br>Il n'y a pas de bonne réponse.</div></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Image</h3><p>Affiche une image depuis une URL. Aucune réponse collectée.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="im f1" style="height:120px;border-radius:8px;display:grid;place-items:center;color:#fff"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></div>
+          <div class="hint" style="margin-top:6px">Cliquez sur l'image pour l'agrandir</div></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Fichier audio</h3><p>Diffuse un fichier audio. Aucune réponse collectée.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q">Écoutez l'extrait suivant.</div>
+          <div class="player"><span class="pl"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg></span><div class="tr"><i></i></div><span>0:12 / 0:34</span></div></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Vidéo</h3><p>Diffuse une vidéo (fichier ou YouTube). Aucune réponse collectée.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="vid"><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg></span><span class="vb"></span></div></div></div></div>
+    </div>
+  </section>
+
+  <!-- ═══ Spécial ═══ -->
+  <section class="grp" data-g="Spécial">
+    <h2>Spécial <span>11 types</span></h2>
+    <div class="grid">
+      <div class="card"><div class="ch"><h3>Classement (glisser-déposer)</h3><p>Le participant ordonne des éléments par glisser-déposer.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q"><span class="req">*</span>Classez ces priorités par importance.</div>
+          <div class="rk" id="rk"><div draggable="true"><em>1</em>Isoler les logements<i>⋮⋮</i></div><div draggable="true"><em>2</em>Développer les transports<i>⋮⋮</i></div><div draggable="true"><em>3</em>Protéger les forêts<i>⋮⋮</i></div></div></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Date / heure</h3><p>Saisie d'une date, d'une heure ou des deux.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q">Votre dernier voyage en avion ?</div>
+          <div style="display:flex;gap:10px"><div style="flex:1"><div class="lbl" style="margin-top:0">Date</div><input class="inp" type="date" value="2026-08-14"></div><div style="flex:1"><div class="lbl" style="margin-top:0">Heure</div><input class="inp" type="time" value="09:30"></div></div></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Dépôt de fichier</h3><p>Le participant envoie un ou plusieurs fichiers depuis son appareil.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q">Joignez une photo de votre quartier.</div>
+          <div class="up"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Cliquez pour choisir un fichier</div></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Clic sur une image</h3><p>Le participant clique sur une zone d'une image. Les coordonnées sont enregistrées.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q"><span class="req">*</span>Cliquez sur la zone la plus polluée.</div>
+          <div class="hs f2" id="hs"><span class="pt" style="left:62%;top:40%" title="Cliquer pour retirer ce point"></span></div></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Catégorisation (glisser-déposer)</h3><p>Le participant glisse des cartes vers des catégories.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q"><span class="req">*</span>Rangez chaque mot dans une catégorie.</div>
+          <div class="dd"><span>Sécheresse</span><span>Vélo</span></div>
+          <div class="boxes"><div class="box"><b>Positif</b><span>Forêt</span><div class="drop">Déposer ici</div></div><div class="box"><b>Négatif</b><span>Pollution</span><div class="drop">Déposer ici</div></div></div></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Texte à trous (glisser les mots)</h3><p>Le participant complète une phrase en glissant des mots depuis une banque de mots.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q">Complétez la phrase.</div>
+          <div style="font-size:14px;line-height:2;color:var(--g700);white-space:nowrap">Le <span class="gap">soleil</span> et le <span class="gap">&nbsp;</span> sont renouvelables.</div>
+          <div class="hint" style="margin:10px 0 6px">Mots disponibles :</div><div class="dd" style="margin:0"><span>vent</span><span>charbon</span><span>pétrole</span></div></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Surlignage de texte</h3><p>Le participant surligne des passages dans un texte affiché.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q">Surlignez ce qui vous semble exagéré.</div>
+          <div class="hl" style="font-size:13.5px;line-height:1.7;color:var(--g700)">D'ici 2050, <mark>toutes les côtes seront sous l'eau</mark>.<br>La mer monte de quelques mm par an.</div>
+          <div class="add" style="color:var(--g500)">Tout effacer</div></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Code aléatoire</h3><p>Génère un code unique par participant, affiché avec un bouton pour le copier.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q">Notez ce code pour retirer vos réponses.</div>
+          <div class="code">F42Y1387</div><div style="text-align:center;margin-top:10px"><span class="btn" id="cpy">📋 Copier le code</span></div></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Saut de page</h3><p>Coupe le bloc en pages. Le participant voit un bouton « Suivant ».</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div class="q dim">… questions de la page 1</div>
+          <span class="btn pr" style="width:100%">Suivant</span><div class="hint" style="text-align:center;margin-top:8px">Page 1 / 2</div></div></div></div>
+
+      <div class="card"><div class="ch"><h3>Temps passé sur la page</h3><p>Mesure le temps passé sur la page, en millisecondes. Aucune interaction du participant.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="ghost"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg>Rien à l'écran : la mesure est automatique.</div></div></div>
+
+      <div class="card"><div class="ch"><h3>Informations techniques</h3><p>Collecte le navigateur, le système et la résolution. Aucune interaction du participant.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="ghost"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Rien à l'écran : la collecte est automatique.</div></div></div>
+    </div>
+  </section>
+
+  <!-- ═══ Autre ═══ -->
+  <section class="grp" data-g="Autre">
+    <h2>Autre <span>1 type</span></h2>
+    <div class="grid">
+      <div class="card"><div class="ch"><h3>Consentement</h3><p>Un bouton pour accepter et un pour refuser. Un refus mène au Message de fin.</p></div>
+        <div class="pv"><div class="tag">Côté participant</div><div class="rc"><div style="font-size:13.5px;color:var(--g700);line-height:1.6;margin-bottom:12px">J'ai lu la notice d'information.<br>Je peux arrêter à tout moment.</div>
+          <div style="display:flex;flex-direction:column;gap:8px"><span class="btn pr">Je participe</span><span class="btn">Je refuse de participer</span></div></div></div></div>
+    </div>
+  </section>
+</main>
+<footer>MindCraft Research · rendus reproduits à partir du parcours participant de l'application</footer>
+
+<script>
+// Filtres par groupe
+const groups=[...document.querySelectorAll('.grp')];
+const chips=document.getElementById('chips');
+['Tous',...groups.map(g=>g.dataset.g)].forEach((n,i)=>{
+  const c=document.createElement('button');c.className='chip'+(i?'':' on');c.textContent=n;
+  c.onclick=()=>{chips.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+    groups.forEach(g=>g.classList.toggle('hide',n!=='Tous'&&g.dataset.g!==n));window.scrollTo({top:0,behavior:'smooth'})};
+  chips.appendChild(c)});
+// Choix (unique ou multiple)
+document.querySelectorAll('.chl,.bg,.media').forEach(list=>{
+  const one=list.classList.contains('one');
+  list.querySelectorAll('.chi,span,.mi').forEach(o=>{if(o.parentElement!==list)return;
+    o.addEventListener('click',()=>{if(one)list.querySelectorAll(':scope>*').forEach(x=>x!==o&&x.classList.remove('on'));o.classList.toggle('on',one?true:!o.classList.contains('on'))})})});
+document.querySelectorAll('.lk').forEach(l=>l.querySelectorAll('b').forEach(b=>b.onclick=()=>{l.querySelectorAll('b').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+document.querySelectorAll('.mr').forEach(r=>r.onclick=()=>{
+  const tr=r.closest('tr'),tb=r.closest('table');
+  // pour « Deux échelles côte à côte », chaque critère est indépendant
+  const th=tb.querySelector('th[colspan]');
+  let peers=[...tr.querySelectorAll('.mr')];
+  if(th){const cells=[...tr.children],idx=cells.indexOf(r.parentElement);peers=cells.filter((c,i)=>(i<4)===(idx<4)).map(c=>c.querySelector('.mr')).filter(Boolean)}
+  peers.forEach(x=>x.classList.remove('on'));r.classList.add('on')});
+// Cascade
+const villes={Bretagne:['Rennes','Brest','Vannes'],Normandie:['Caen','Rouen','Le Havre']};
+document.getElementById('dd1').onchange=e=>{document.getElementById('dd2').innerHTML=villes[e.target.value].map(v=>'<option>'+v+'</option>').join('')};
+// Liste de mots
+document.getElementById('wladd').onclick=()=>{const wl=document.getElementById('wl');const n=wl.children.length+1;if(n>6)return;
+  const d=document.createElement('div');d.innerHTML='<span>'+n+'.</span><input class="inp" placeholder="Votre mot…">';wl.appendChild(d);d.querySelector('input').focus()};
+// Calcul automatique (IMC)
+const imc=()=>{const t=+document.getElementById('ct').value/100,w=+document.getElementById('cw').value;document.getElementById('cr').value=t&&w?(w/(t*t)).toFixed(1).replace('.',','):'—'};
+document.querySelectorAll('.cp').forEach(i=>i.oninput=imc);imc();
+// Somme constante
+const cs=()=>{const s=[...document.querySelectorAll('.csi')].reduce((a,i)=>a+(+i.value||0),0);const t=document.getElementById('cst');
+  t.textContent=s+' / 100';t.style.color=s===100?'var(--teal)':s>100?'#DC2626':'var(--g600)';
+  const b=document.getElementById('csb');b.style.width=Math.min(100,s)+'%';b.style.background=s>100?'#DC2626':'var(--teal)'};
+document.querySelectorAll('.csi').forEach(i=>i.oninput=cs);cs();
+// Clic sur une image
+const hs=document.getElementById('hs');
+hs.onclick=e=>{if(e.target.classList.contains('pt')){e.target.remove();return}
+  const r=hs.getBoundingClientRect();const p=document.createElement('span');p.className='pt';p.title='Cliquer pour retirer ce point';
+  p.style.left=((e.clientX-r.left)/r.width*100)+'%';p.style.top=((e.clientY-r.top)/r.height*100)+'%';hs.appendChild(p)};
+// Classement
+let drag=null;const rk=document.getElementById('rk');
+rk.querySelectorAll('div').forEach(d=>{d.ondragstart=()=>drag=d;d.ondragover=e=>{e.preventDefault();if(drag&&drag!==d){const after=[...rk.children].indexOf(drag)<[...rk.children].indexOf(d);rk.insertBefore(drag,after?d.nextSibling:d)}};
+  d.ondragend=()=>{[...rk.children].forEach((x,i)=>x.querySelector('em').textContent=i+1);drag=null}});
+// Code aléatoire
+document.getElementById('cpy').onclick=e=>{e.target.textContent='✓ Copié';setTimeout(()=>e.target.textContent='📋 Copier le code',1500)};
+</script>
+</body>
+</html>
