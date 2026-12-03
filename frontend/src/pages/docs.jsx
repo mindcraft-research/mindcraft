@@ -311,6 +311,19 @@ export default function DocsPage() {
           </div>
         </nav>
 
+        {/* ─── PRÉSENTATION ANIMÉE (à l'écran, tant qu'aucune section n'est ouverte) ─── */}
+        {!active && (
+          <div className={styles.presentation}>
+            <div className={styles.presentationHead}>
+              <h2 className={styles.presentationTitle}>Le parcours d'une recherche, en présentation animée</h2>
+              <a className="btn btn-secondary btn-sm" href="/docs/presentation/parcours-chercheur.html" target="_blank" rel="noopener">Plein écran</a>
+            </div>
+            <div className={styles.presentationFrame}>
+              <iframe src="/docs/presentation/parcours-chercheur.html" title="Présentation animée de MindCraft Research" loading="lazy" allow="fullscreen" />
+            </div>
+          </div>
+        )}
+
         {/* ── 1. DÉMARRAGE ── */}
         <section id="section-1" className={styles.section}>
           <h2 className={styles.sectionTitle}>
@@ -753,7 +766,7 @@ export default function DocsPage() {
             4. Types de questions
           </h2>
 
-          <EnBref>Le type de question fixe la façon de répondre : cocher, écrire, déplacer un curseur… Chaque question a un <strong>code</strong> (par exemple <code>AGE</code>) qui devient le nom de sa colonne dans vos données : choisissez-le court et parlant. Les codes servent aussi aux conditions d'affichage (section 9).</EnBref>
+          <EnBref>Le type de question fixe la façon de répondre : cocher, écrire, déplacer un curseur… Chaque question a un <strong>code</strong> (par exemple <code>AGE</code>) qui devient le nom de sa colonne dans vos données : choisissez-le court et parlant. Les codes servent aussi aux conditions d'affichage (section 9). <a href="/docs/presentation/types-de-questions.html" target="_blank" rel="noopener" className={styles.link}>Voir le rendu de chaque type côté participant</a>.</EnBref>
 
           <p className={styles.p}>
             Les types de questions sont organisés en cinq catégories : choix, texte, numérique, échelles &amp; matrices, et spécial. Chaque question peut être marquée comme obligatoire et ses choix peuvent être randomisés (sauf les choix ancrés).
@@ -1450,7 +1463,7 @@ export default function DocsPage() {
             5. Tâche comportementale
           </h2>
 
-          <EnBref>Une tâche présente des images, des sons ou des mots les uns après les autres et enregistre la touche pressée et le <strong>temps de réaction</strong>. Chaque présentation s'appelle un <em>essai</em>. Pour un simple questionnaire, vous n'en avez pas besoin.</EnBref>
+          <EnBref>Une tâche présente des images, des sons ou des mots les uns après les autres et enregistre la touche pressée et le <strong>temps de réaction</strong>. Chaque présentation s'appelle un <em>essai</em>. Pour un simple questionnaire, vous n'en avez pas besoin. <a href="/docs/presentation/etapes-de-tache.html" target="_blank" rel="noopener" className={styles.link}>Voir chaque étape côté participant</a>.</EnBref>
 
           <p className={styles.p}>
             Le bloc Tâche permet de créer des paradigmes comportementaux (amorçage, catégorisation, temps de réaction). Il se configure via 4 onglets dans l'inspecteur de droite.

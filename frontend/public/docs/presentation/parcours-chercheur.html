@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MindCraft Research · Le parcours d'un chercheur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#4F46E5; --brand-hover:#4338CA; --brand-light:#6366F1; --brand-pale:#EEF2FF; --brand-border:#C7D2FE;
+  --ink:#101828; --sb:#0B0C17; --bg:#F7F8FA;
+  --g50:#F7F8FA; --g100:#F0F2F5; --g200:#E4E7EC; --g300:#D0D5DD; --g400:#98A2B3; --g500:#667085; --g600:#475467; --g700:#344054;
+  --head:'Plus Jakarta Sans',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0B0C17;overflow:hidden}
+body{font-family:var(--body);color:var(--ink);-webkit-font-smoothing:antialiased}
+svg.ti{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ── Scène 1600×900 mise à l'échelle ───────────────────────────── */
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:
+  radial-gradient(1200px 700px at 15% 10%,rgba(79,70,229,.18),transparent 60%),#0B0C17}
+#stage{width:1600px;height:900px;position:relative;flex:none;transform-origin:center;background:#F7F8FA;overflow:hidden;
+  border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#stage header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;border-bottom:1px solid var(--g200);background:#fff}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .mk{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#4F46E5,#6366F1);box-shadow:0 4px 16px rgba(79,70,229,.3)}
+.brand b{font-family:var(--head);font-weight:700;font-size:19px;letter-spacing:-.01em;white-space:nowrap}
+.brand span.sep{color:var(--g300);margin:0 4px}
+.brand em{font-style:normal;color:var(--g500);font-size:15px;white-space:nowrap}
+.count{font-size:14px;color:var(--g500);white-space:nowrap}
+.count b{color:var(--brand);font-weight:600}
+
+/* ── Diapositives ──────────────────────────────────────────────── */
+#slides{position:absolute;top:72px;left:0;right:0;bottom:100px}
+.slide{position:absolute;inset:0;display:flex;gap:36px;padding:30px 40px 0;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .55s ease,transform .55s ease,visibility 0s .55s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .55s ease,transform .55s ease}
+.slide.before{transform:translateX(-40px)}
+.txt{width:460px;flex:none;padding-top:26px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-pale);padding:6px 12px;border-radius:999px}
+.kicker svg{font-size:16px}
+.txt h2{font-family:var(--head);font-size:40px;line-height:1.12;letter-spacing:-.02em;margin:20px 0 14px;font-weight:700}
+.txt .lead{font-size:18px;line-height:1.55;color:var(--g600);text-wrap:pretty}
+.pts{list-style:none;margin-top:28px;display:flex;flex-direction:column;gap:14px}
+.pts li{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--g700);white-space:nowrap}
+.pts li i{width:28px;height:28px;border-radius:8px;background:#fff;border:1px solid var(--brand-border);color:var(--brand);display:grid;place-items:center;font-size:16px;flex:none}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.slide.on .reveal{opacity:1;transform:none}
+.slide.on .reveal.d1{transition-delay:.15s}.slide.on .reveal.d2{transition-delay:.3s}.slide.on .reveal.d3{transition-delay:.45s}
+.slide.on .reveal.d4{transition-delay:.6s}.slide.on .reveal.d5{transition-delay:.75s}.slide.on .reveal.d6{transition-delay:.9s}
+
+/* Cadre navigateur */
+.frame{width:1024px;height:674px;flex:none;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--g200);box-shadow:0 24px 60px rgba(16,24,40,.16),0 2px 6px rgba(16,24,40,.06);position:relative}
+.bar{height:34px;background:#F0F2F5;border-bottom:1px solid var(--g200);display:flex;align-items:center;gap:7px;padding:0 14px}
+.bar i{width:11px;height:11px;border-radius:50%;background:#D0D5DD}
+.bar .url{margin-left:14px;flex:1;max-width:520px;height:22px;border-radius:6px;background:#fff;border:1px solid var(--g200);font-size:12px;color:var(--g500);display:flex;align-items:center;padding:0 10px;white-space:nowrap}
+.fb{position:relative;width:1024px;height:640px;overflow:hidden}
+.app{width:1280px;height:800px;transform:scale(.8);transform-origin:0 0;display:flex;background:var(--bg);font-size:14px;position:relative;overflow:hidden}
+.app *{white-space:nowrap}
+
+/* Curseur animé */
+.cursor{position:absolute;left:900px;top:560px;width:26px;height:26px;z-index:50;pointer-events:none;transition:left .75s cubic-bezier(.4,0,.2,1),top .75s cubic-bezier(.4,0,.2,1),opacity .3s;opacity:0}
+.cursor.vis{opacity:1}
+.cursor svg{width:26px;height:26px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.cursor .rip{position:absolute;left:-14px;top:-14px;width:30px;height:30px;border-radius:50%;background:rgba(79,70,229,.35);transform:scale(0);opacity:0}
+.cursor.clk .rip{animation:rip .45s ease-out}
+@keyframes rip{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.6);opacity:0}}
+
+/* ── Interface MindCraft Research (maquettes) ──────────────────── */
+.sb{width:212px;flex:none;background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/32px 32px,var(--sb);color:rgba(255,255,255,.45);display:flex;flex-direction:column;position:relative}
+.sb .logo{display:flex;align-items:center;gap:10px;padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.055)}
+.lmk{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(79,70,229,.95),#6366F1)}
+.lname{display:inline-flex;flex-direction:column;line-height:1.05;font-family:var(--head);font-weight:700;color:#fff;font-size:17px}
+.lname small{font-family:var(--body);font-size:.5em;font-weight:500;letter-spacing:.2em;opacity:.75;margin-top:1px}
+.sb nav{padding:12px 10px}
+.sb .it{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:8px;font-size:14px;font-weight:500;color:#fff;background:rgba(79,70,229,.22);border-left:2px solid #4F46E5}
+.sb .it svg{font-size:16px}
+.av{padding:14px 18px 0;border-top:1px solid rgba(255,255,255,.055);margin-top:4px}
+.av .h{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:10px}
+.et{display:flex;gap:10px;padding:6px 0 8px;position:relative}
+.et .p{width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);font-size:10px;display:grid;place-items:center;flex:none;margin-top:1px;color:rgba(255,255,255,.6);transition:all .4s}
+.et.f .p{border-color:#6366F1;color:#A5B4FC}
+.et .t1{display:block;color:rgba(255,255,255,.82);font-size:13px;font-weight:600}
+.et .t2{display:block;font-size:12px;color:rgba(255,255,255,.45);margin-top:1px}
+.sb .foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:14px 18px;border-top:1px solid rgba(255,255,255,.055);color:rgba(255,255,255,.7);font-size:13px}
+.sb .foot .a{width:26px;height:26px;border-radius:50%;background:#4F46E5;color:#fff;display:grid;place-items:center;font-weight:600;font-size:12px}
+.sb .foot svg{margin-left:auto;font-size:16px;color:rgba(255,255,255,.45)}
+.main{flex:1;padding:26px 32px;position:relative;overflow:hidden}
+
+.btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 15px;border-radius:8px;font-size:14px;font-weight:500;border:1px solid var(--g200);background:#fff;color:var(--g700);font-family:var(--body);transition:transform .12s,background .2s,box-shadow .2s}
+.btn.sm{height:30px;padding:0 11px;font-size:13px}
+.btn.pr{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 1px 2px rgba(16,24,40,.08)}
+.btn.dis{opacity:.45}
+.btn.pressed,.pressed{transform:scale(.95)}
+.btn.red{color:#b91c1c}
+.btn.danger{background:#FEF2F2;border-color:#FECACA;color:#B91C1C}
+.badge{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:500}
+.b-gray{background:var(--g100);color:var(--g600)}.b-blue{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE}
+.b-teal{background:#F0FDFA;color:#0F766E}.b-brand{background:var(--brand-pale);color:var(--brand)}
+.lbl{display:block;font-size:13px;font-weight:500;color:var(--g700);margin-bottom:6px}
+.inp{height:40px;border:1px solid var(--g200);border-radius:8px;background:#fff;padding:0 12px;display:flex;align-items:center;font-size:14px;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.inp.ph{color:var(--g400)}
+.inp.focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(79,70,229,.12)}
+.inp.ta{height:auto;min-height:72px;align-items:flex-start;padding-top:10px}
+.caret::after{content:"";display:inline-block;width:1.5px;height:16px;background:var(--brand);margin-left:1px;vertical-align:-3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.hide{display:none!important}
+.pop{animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.ovl{position:absolute;inset:0;background:rgba(16,24,40,.45);display:flex;align-items:center;justify-content:center;z-index:20;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.modal{background:#fff;border-radius:16px;padding:28px;box-shadow:0 20px 50px rgba(16,24,40,.25);animation:pop .3s}
+.modal h3{font-family:var(--head);font-size:20px;font-weight:700;margin-bottom:20px}
+.fg{margin-bottom:16px}
+.acts{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.toast{position:absolute;top:20px;left:50%;transform:translateX(-50%);background:#fff;border-radius:10px;box-shadow:0 8px 24px rgba(16,24,40,.18);padding:10px 16px;font-size:14px;display:flex;align-items:center;gap:8px;z-index:40;animation:pop .3s}
+.toast i{width:18px;height:18px;border-radius:50%;background:#16A34A;color:#fff;display:grid;place-items:center;font-size:12px}
+.card{background:#fff;border:1px solid var(--g200);border-radius:12px}
+.ck{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--g300);background:#fff;display:inline-grid;place-items:center;flex:none;color:#fff;font-size:11px;transition:all .2s}
+.ck.on{background:var(--brand);border-color:var(--brand)}
+.rd{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--g300);flex:none;position:relative;margin-top:2px}
+.rd.on{border-color:var(--brand)}.rd.on::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--brand)}
+.hint{font-size:12.5px;color:var(--g500)}
+
+/* En-tête d'étude */
+.sh{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:14px;border-bottom:1px solid var(--g200)}
+.sh .back{color:var(--brand);font-size:14px;margin-bottom:4px}
+.sh h1{font-family:var(--head);font-size:21px;font-weight:600;letter-spacing:-.01em}
+.sh .meta{font-size:13px;color:var(--g400);margin-top:3px}
+.sh .r{display:flex;gap:8px;align-items:center}
+.stsel{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:8px;font-size:13px;font-weight:500;background:var(--g100);color:var(--g600)}
+.stsel.coll{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE}
+.tabs{display:flex;align-items:center;gap:2px;border-bottom:1px solid var(--g200);margin:12px 0 18px}
+.tab{padding:9px 10px;font-size:14px;color:var(--g500);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s}
+.tab.act{color:var(--brand);border-bottom-color:var(--brand);font-weight:500}
+.tsep{width:1px;height:16px;background:var(--g200);margin:0 4px}
+.h2{font-family:var(--head);font-size:18px;font-weight:600}
+
+/* Constructeur */
+.bld{display:flex;border:1px solid var(--g200);border-radius:12px;background:#fff;height:560px;overflow:hidden}
+.pal{width:94px;border-right:1px solid var(--g200);padding:10px 8px;display:flex;flex-direction:column;gap:8px}
+.pt{border:1px solid var(--g200);border-radius:10px;padding:10px 4px 8px;text-align:center;font-size:11.5px;color:var(--g700);background:#fff;transition:transform .12s,box-shadow .2s}
+.pt .ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;margin:0 auto 6px;font-size:17px}
+.cv{flex:1;background:var(--g50);display:flex;flex-direction:column}
+.cvbar{height:48px;background:#fff;border-bottom:1px solid var(--g200);display:flex;align-items:center;gap:14px;padding:0 12px}
+.cvbar .s{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--brand-border);background:var(--brand-pale);color:var(--brand);font-size:14px}
+.cvbar .s b{background:#E0E7FF;border-radius:6px;padding:1px 7px;font-weight:600;font-size:12px}
+.cvbar .c{color:var(--g400);display:inline-flex;align-items:center;gap:6px}
+.blocks{padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.blk{background:#fff;border:1px solid var(--g200);border-left:4px solid;border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.blk .nm{font-size:15px;font-weight:500}
+.blk .q{font-size:13px;color:var(--g600);display:flex;align-items:center;gap:8px;margin-top:9px}
+.blk code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:var(--g100);border-radius:4px;padding:2px 6px;color:var(--g700)}
+.blk .ctr{margin-left:auto;display:flex;gap:12px;color:var(--g400);font-size:16px}
+.k-w{border-left-color:#6366F1}.k-q{border-left-color:#16A34A}.k-t{border-left-color:#3B82F6}.k-l{border-left-color:#EAB308}.k-f{border-left-color:#98A2B3}
+.bw{background:#EDE9FE;color:#5B21B6}.bq{background:#DCFCE7;color:#15803D}.bt{background:#DBEAFE;color:#1D4ED8}.bl{background:#FEF9C3;color:#A16207}.bf{background:var(--g100);color:var(--g600)}
+
+/* Intro / fin */
+.hero{flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 0 20px}
+.hero .big{width:96px;height:96px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(135deg,#4F46E5,#6366F1);box-shadow:0 18px 40px rgba(79,70,229,.35);margin-bottom:18px}
+.hero h1{font-family:var(--head);font-size:64px;font-weight:800;letter-spacing:-.03em}
+.hero h1 span{color:var(--brand)}
+.hero p.s{font-size:22px;color:var(--g600);margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px;max-width:1180px}
+.chip{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--g200);border-radius:999px;padding:9px 16px 9px 9px;font-size:15px;color:var(--g700);white-space:nowrap;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.chip b{width:26px;height:26px;border-radius:50%;background:var(--brand-pale);color:var(--brand);display:grid;place-items:center;font-size:13px}
+.go{margin-top:30px;height:52px;padding:0 26px;font-size:17px;border-radius:12px;cursor:pointer}
+.small{margin-top:22px;font-size:14px;color:var(--g400)}
+
+.cycle{position:relative;width:560px;height:560px;flex:none;margin-left:40px}
+.cycle .ring{position:absolute;inset:60px;border-radius:50%;border:2px dashed var(--brand-border);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cycle .ctr{position:absolute;inset:170px;border-radius:50%;background:#fff;border:1px solid var(--g200);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(79,70,229,.12)}
+.cycle .ctr b{font-family:var(--head);font-size:18px;margin-top:10px;white-space:nowrap}
+.cycle .ctr span{font-size:13px;color:var(--g500);margin-top:2px;white-space:nowrap}
+.node{position:absolute;width:112px;margin:-38px 0 0 -56px;text-align:center;font-size:13px;font-weight:500;color:var(--g700);white-space:nowrap}
+.node i{width:52px;height:52px;border-radius:14px;margin:0 auto 6px;background:#fff;border:1px solid var(--brand-border);color:var(--brand);display:grid;place-items:center;font-size:24px;box-shadow:0 4px 12px rgba(79,70,229,.12)}
+
+/* ── Barre de navigation ───────────────────────────────────────── */
+#stage footer{position:absolute;left:0;right:0;bottom:0;height:100px;background:#fff;border-top:1px solid var(--g200);display:flex;align-items:center;gap:20px;padding:0 40px}
+.steps{flex:1;display:flex;align-items:center;gap:0}
+.st{display:flex;align-items:center;gap:8px;cursor:pointer;padding:6px 4px;border:0;background:none;font-family:var(--body);color:var(--g400);font-size:13px;white-space:nowrap}
+.st b{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--g300);display:grid;place-items:center;font-size:12px;font-weight:600;background:#fff;transition:all .3s}
+.st.done{color:var(--g600)}.st.done b{background:var(--brand-pale);border-color:var(--brand-border);color:var(--brand)}
+.st.cur{color:var(--ink);font-weight:600}.st.cur b{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 0 0 4px rgba(79,70,229,.15)}
+.ln{flex:1;height:2px;background:var(--g200);min-width:8px;position:relative;overflow:hidden}
+.ln::after{content:"";position:absolute;inset:0;background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.ln.done::after{transform:none}
+.ctl{display:flex;gap:10px}
+.ctl button{height:44px;border-radius:10px;padding:0 18px;font-size:15px;font-weight:500;font-family:var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--g200);background:#fff;color:var(--g700);white-space:nowrap}
+.ctl button:hover{background:var(--g50)}
+.ctl button.pr{background:var(--brand);border-color:var(--brand);color:#fff}
+.ctl button.pr:hover{background:var(--brand-hover)}
+.ctl button:disabled{opacity:.4;cursor:default}
+.ctl button svg{font-size:18px}
+#play.playing{background:var(--brand-pale);border-color:var(--brand-border);color:var(--brand)}
+.pbar{position:absolute;left:0;top:-1px;height:3px;background:var(--brand);width:0}
+/* Inspecteur de bloc */
+.itag{font-size:10px;font-weight:600;color:var(--g500);text-transform:uppercase;letter-spacing:.07em}
+.slbl{font-size:11px;font-weight:600;color:var(--g500);text-transform:uppercase;letter-spacing:.06em;padding-top:10px;border-top:1px solid var(--g200)}
+.tg{width:36px;height:20px;border-radius:999px;background:var(--g300);position:relative;display:inline-block;transition:background .2s;flex:none}
+.tg::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .2s}
+.tg.on{background:var(--brand)}.tg.on::after{left:18px}
+.qi{background:var(--g50);border:1px solid var(--g200);border-radius:8px;display:flex;align-items:center;gap:12px;padding:10px 12px}
+.qi .hd{color:var(--g300);font-size:14px}
+.qi code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:var(--g200);border:1px solid var(--g300);color:var(--g700);padding:2px 8px;border-radius:4px}
+.qi .ty{font-size:11.5px;color:var(--g500)}
+.qi .ob{font-size:11px;background:#FFFAEB;color:#B54708;border:1px solid #FEDF89;padding:1px 8px;border-radius:999px;font-weight:500}
+.qi .tx{font-size:13px;color:var(--g700);margin-top:4px}
+.og{font-weight:600;padding:5px 10px;color:var(--ink)}
+.oi{padding:4px 10px 4px 24px;color:var(--g700)}
+.oi.hl{background:var(--brand);color:#fff}
+.stab{padding:8px 12px;font-size:13px;color:var(--g500);border-bottom:2px solid transparent;margin-bottom:-1px}
+.stab.act{color:var(--brand);border-bottom-color:var(--brand);font-weight:500}
+.ph{display:flex;align-items:center;gap:10px;border:1px solid var(--g200);border-radius:8px;padding:7px 10px;margin-bottom:6px;font-size:13px}
+.ph .n{width:20px;height:20px;border-radius:50%;background:var(--g100);color:var(--g500);font-size:11px;display:grid;place-items:center;font-weight:600}
+.ph .bd{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:6px}
+.ph .ac{margin-left:auto;display:flex;gap:4px;color:var(--g400);font-size:12px}
+.ph .ac span{width:22px;height:22px;border:1px solid var(--g200);border-radius:5px;display:grid;place-items:center}
+.addg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.addg div{border:1.5px solid;border-radius:8px;padding:6px 10px;background:#fff}
+.addg b{display:block;font-size:12.5px;font-weight:600}.addg span{font-size:11px;color:var(--g500)}
+/* Passation (participant) */
+.rn{flex-direction:column;background:var(--g50)}
+.rh{height:52px;flex:none;background:#0B0C17;display:flex;align-items:center;justify-content:space-between;padding:0 130px;box-shadow:0 2px 16px rgba(0,0,0,.35)}
+.rl{display:flex;align-items:center;gap:9px}
+.rli{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(79,70,229,.85),rgba(99,102,241,.95))}
+.rp{flex:1;max-width:280px;display:flex;align-items:center;gap:10px;font-size:12px;color:rgba(255,255,255,.45)}
+.rpb{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.rpf{height:100%;background:var(--brand);border-radius:99px;transition:width .45s}
+.rc{padding:40px 130px;flex:1;position:relative}
+.rcard{background:#fff;border:1px solid var(--g200);border-radius:12px;padding:40px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.rq{display:flex;flex-direction:column;gap:14px;margin-bottom:32px}
+.rqt{font-size:16px;color:#1D2939;line-height:1.6}
+.req{color:#DC2626;margin-right:4px}
+.lk{display:flex}
+.lk b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 6px;border:2px solid var(--g200);border-right-width:1px;background:#fff;font-size:16px;font-weight:600;color:var(--g600);min-height:62px;transition:all .15s}
+.lk small{font-size:10px;font-weight:400;color:var(--g400)}
+.lk b.on{background:#ECFDF5;border-color:#059669;color:#059669}
+.chl{display:flex;flex-direction:column;gap:10px}
+.chi{display:flex;align-items:center;gap:12px;padding:12px 16px;border:2px solid var(--g200);border-radius:8px;background:#fff;font-size:14px;color:var(--g700);transition:all .15s}
+.chr{width:18px;height:18px;border-radius:50%;border:2px solid var(--g300);flex:none;display:grid;place-items:center}
+.chi.on{border-color:#059669;background:#ECFDF5}.chi.on .chr{border-color:#059669;background:#059669}
+.chi.on .chr::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.sl{display:flex;flex-direction:column;gap:12px;padding-top:6px}
+.slt{position:relative;height:6px;border-radius:99px;background:var(--g200)}
+.slf{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#059669;transition:width .9s ease}
+.slk{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#059669;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .9s ease}
+.sll{display:flex;justify-content:space-between;font-size:13px;color:var(--g500)}
+.bg{display:flex;gap:10px}
+.bg span{padding:10px 24px;border:1.5px solid var(--g300);border-radius:8px;background:#fff;color:var(--g700);font-size:14px;font-weight:500;transition:all .15s}
+.bg span.on{border-color:var(--brand);background:var(--brand);color:#fff;font-weight:600}
+.mx{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+.mx th{font-size:12px;font-weight:500;color:var(--g500);padding:8px 4px;text-align:center}
+.mx td{padding:13px 4px;border-top:1px solid var(--g100);text-align:center;color:var(--g700)}
+.mx td:first-child{text-align:left;font-size:14px}
+.mr{width:20px;height:20px;border-radius:50%;border:2px solid var(--g300);display:inline-grid;place-items:center;transition:all .15s;vertical-align:middle}
+.mr.on{border-color:#059669;background:#059669}.mr.on::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.rnav{display:block;width:100%;padding:16px;border-radius:8px;border:0;background:#101828;color:#fff;font-size:15px;font-weight:600;font-family:var(--body);text-align:center}
+/* Tâche (participant) */
+.ks{position:absolute;left:0;right:0;top:3px;bottom:0;display:flex;align-items:center;justify-content:center}
+.ks kbd{display:inline-block;padding:2px 10px;border:1.5px solid #4cc9f0;border-radius:5px;font-family:monospace;font-size:15px;color:#4cc9f0;background:rgba(76,201,240,.1);margin:0 2px}
+.kb{padding:12px 28px;background:#1D9E75;color:#fff;border:0;border-radius:8px;font-size:15px;font-weight:500;font-family:var(--body)}
+.kw{font-family:var(--head);font-size:56px;font-weight:700;color:#fff}
+.kc{width:38px;height:38px;border:1.5px solid #9CA3AF;border-radius:7px;display:grid;place-items:center;color:#fff;font-family:ui-monospace,Consolas,monospace;font-size:17px;box-shadow:0 3px 0 #4B5563}
+.osp{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;padding:6px 6px 6px 12px;background:var(--brand-pale);border:1px solid var(--brand-border);border-radius:8px;font-size:12.5px;color:var(--g700)}
+.osr{display:flex;gap:12px;padding:4px 0}.osr span:first-child{width:180px;color:var(--g500);flex:none}
+.mk label{display:block;font-size:12px;color:var(--g500);margin-bottom:4px}.mk .inp{height:30px;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<header>
+  <div class="brand">
+    <span class="mk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" class="flask"></svg></span>
+    <b>MindCraft Research</b><span class="sep">·</span><em>Le parcours d'un chercheur</em>
+  </div>
+  <div class="count" id="count"></div>
+</header>
+
+<div id="slides">
+
+<!-- ═════════ 0. Accueil ═════════ -->
+<section class="slide hero" data-seq="intro">
+  <div class="big reveal"><svg width="58" height="58" viewBox="0 0 24 24" fill="none" class="flask"></svg></div>
+  <h1 class="reveal d1">MindCraft <span>Research</span></h1>
+  <p class="s reveal d2">Le parcours d'un chercheur, de la création du compte au dépôt des données.</p>
+  <div class="chips reveal d3">
+    <span class="chip"><b>1</b>Créer un compte</span><span class="chip"><b>2</b>Créer un projet</span><span class="chip"><b>3</b>Créer une étude</span>
+    <span class="chip"><b>4</b>Préenregistrer</span><span class="chip"><b>5</b>Construire l'étude</span><span class="chip"><b>6</b>Diffuser le lien</span>
+    <span class="chip"><b>7</b>Tenir le cahier de laboratoire</span><span class="chip"><b>8</b>Exporter les données</span><span class="chip"><b>9</b>Préparer le dépôt</span>
+  </div>
+  <button class="btn pr go reveal d4" onclick="go(1)">Commencer <i data-i="arrowR"></i></button>
+  <p class="small reveal d5">Plateforme libre (AGPL v3) · Flèches du clavier pour avancer, Espace pour la lecture automatique</p>
+</section>
+
+<!-- ═════════ 1. Compte ═════════ -->
+<section class="slide" data-seq="compte">
+  <div class="txt">
+    <span class="kicker reveal"><i data-i="userPlus"></i>Étape 1</span>
+    <h2 class="reveal d1">Créer un compte</h2>
+    <p class="lead reveal d2">Un nom d'utilisateur, une adresse e-mail et un mot de passe suffisent pour commencer.</p>
+    <ul class="pts">
+      <li class="reveal d3"><i data-i="mail"></i>Lien de vérification envoyé par e-mail</li>
+      <li class="reveal d4"><i data-i="shield"></i>Données stockées conformément au RGPD</li>
+      <li class="reveal d5"><i data-i="lock"></i>Double authentification (2FA) possible</li>
+    </ul>
+  </div>
+  <div class="frame reveal d2">
+    <div class="bar"><i></i><i></i><i></i><span class="url">mindcraft-research.fr/auth/register</span></div>
+    <div class="fb"><div class="app" style="background:#fff">
+      <div style="width:520px;flex:none;position:relative;color:#fff;padding:34px 48px;display:flex;flex-direction:column;background:radial-gradient(500px 360px at 80% 20%,rgba(79,70,229,.35),transparent 70%),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/32px 32px,#0B0C17">
+        <div style="display:flex;align-items:center;gap:10px"><span class="lmk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="flask0"></svg></span><span class="lname">MindCraft<small>research</small></span></div>
+        <div style="margin-top:150px">
+          <div style="font-family:var(--head);font-size:30px;font-weight:700;line-height:1.25;letter-spacing:-.02em">Bienvenue dans la communauté<br>MindCraft research</div>
+          <div style="margin-top:34px;display:flex;flex-direction:column;gap:14px;font-size:15px;color:rgba(255,255,255,.8)">
+            <div>🔒&nbsp;&nbsp;Préenregistrement verrouillé et vérifiable</div>
+            <div>🧪&nbsp;&nbsp;Questionnaires et tâches, sans code</div>
+            <div>📓&nbsp;&nbsp;Cahier de laboratoire daté et signé</div>
+            <div>📦&nbsp;&nbsp;Données prêtes à déposer, conformes au RGPD</div>
+          </div>
+        </div>
+        <div style="margin-top:auto;font-size:12px;color:rgba(255,255,255,.4)">© 2026 MindCraft research · AGPL-3.0 · CGU non-commerciales</div>
+      </div>
+      <div style="flex:1;display:flex;align-items:center;justify-content:center">
+        <div style="width:440px" id="c-form">
+          <div style="font-family:var(--head);font-size:28px;font-weight:700;letter-spacing:-.02em">Créer un compte</div>
+          <div style="color:var(--g500);margin:6px 0 26px;font-size:15px">Commencez à concevoir vos études</div>
+          <div class="fg"><span class="lbl">Nom d'utilisateur</span><div class="inp ph" id="c-user">ex: dupont_m</div></div>
+          <div class="fg"><span class="lbl">Adresse e-mail</span><div class="inp ph" id="c-mail">vous@exemple.fr</div></div>
+          <div class="fg"><span class="lbl">Mot de passe</span><div class="inp ph" id="c-pw">Minimum 8 caractères</div></div>
+          <div class="fg"><span class="lbl">Confirmer le mot de passe</span><div class="inp ph" id="c-pw2">••••••••</div></div>
+          <button class="btn pr" id="c-btn" style="width:100%;justify-content:center;height:44px;margin-top:8px;font-size:15px">Créer mon compte</button>
+          <div style="text-align:center;margin-top:18px;color:var(--g500)">Déjà un compte ? <span style="color:var(--brand)">Se connecter</span></div>
+        </div>
+        <div style="width:460px;text-align:center" id="c-ok" class="hide">
+          <div style="font-size:48px;margin-bottom:16px">📧</div>
+          <div style="font-family:var(--head);font-size:26px;font-weight:700">Vérifiez votre boîte e-mail</div>
+          <div style="color:var(--g500);margin:10px 0 24px">Un lien de vérification a été envoyé à <b style="color:var(--ink)">camille@exemple.fr</b>.</div>
+          <span style="color:var(--brand)">Aller à la page de connexion →</span>
+        </div>
+      </div>
+    </div><div class="cursor"><span class="rip"></span><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.5L9.5 19z" fill="#101828" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
+  </div>
+</section>
+
+<!-- ═════════ 2. Projet ═════════ -->
+<section class="slide" data-seq="projet">
+  <div class="txt">
+    <span class="kicker reveal"><i data-i="folderPlus"></i>Étape 2</span>
+    <h2 class="reveal d1">Créer un projet</h2>
+    <p class="lead reveal d2">Un projet regroupe les études d'une même recherche. On lui donne un nom, et une description si on le souhaite.</p>
+    <ul class="pts">
+      <li class="reveal d3"><i data-i="grid"></i>Tous les projets sur la page « Mes projets »</li>
+      <li class="reveal d4"><i data-i="users"></i>Collaborateurs : Éditeur ou Lecteur</li>
+      <li class="reveal d5"><i data-i="share"></i>Section « Partagés avec moi »</li>
+    </ul>
+  </div>
+  <div class="frame reveal d2">
+    <div class="bar"><i></i><i></i><i></i><span class="url">mindcraft-research.fr/dashboard</span></div>
+    <div class="fb"><div class="app">
+      <aside class="sb SB"></aside>
+      <div class="main">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div><div style="font-family:var(--head);font-size:28px;font-weight:700;letter-spacing:-.02em">Mes projets</div>
+          <div style="color:var(--g500);margin-top:4px;font-size:15px" id="p-sub">Créez votre premier projet pour commencer</div></div>
+          <button class="btn pr" id="p-new"><i data-i="plus"></i>Nouveau projet</button>
+        </div>
+        <div id="p-empty" style="margin-top:110px;text-align:center">
+          <div style="width:64px;height:64px;border-radius:16px;background:var(--brand-pale);color:var(--brand);display:grid;place-items:center;margin:0 auto 18px;font-size:30px"><i data-i="folder"></i></div>
+          <div style="font-family:var(--head);font-size:20px;font-weight:600">Aucun projet pour l'instant</div>
+          <div style="color:var(--g500);margin-top:8px">Créez votre premier projet pour commencer à concevoir vos études expérimentales.</div>
+        </div>
+        <div id="p-list" class="hide pop" style="margin-top:34px">
+          <div style="font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--g500);margin-bottom:14px">MES PROJETS</div>
+          <div class="card" style="width:400px;overflow:hidden;box-shadow:0 1px 3px rgba(16,24,40,.06)">
+            <div style="height:5px;background:#4F46E5"></div>
+            <div style="padding:20px 22px">
+              <div style="width:44px;height:44px;border-radius:10px;background:#4F46E5;color:#fff;display:grid;place-items:center;font-weight:600;font-size:18px">A</div>
+              <div style="font-family:var(--head);font-size:16px;font-weight:600;margin-top:14px">Attitudes envers le changement climatique</div>
+              <div style="color:var(--g500);margin-top:6px">Projet de thèse en psychologie sociale</div>
+              <div style="display:flex;gap:16px;color:var(--g500);font-size:13px;border-top:1px solid var(--g100);margin-top:18px;padding-top:14px"><span>0 études</span><span>1 membre</span><span style="margin-left:auto">3 déc.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ovl hide" id="p-modal"><div class="modal" style="width:520px">
+        <h3>Nouveau projet</h3>
+        <div class="fg"><span class="lbl">Nom du projet *</span><div class="inp ph" id="p-name">Ex : Attitudes envers le changement climatique</div></div>
+        <div class="fg"><span class="lbl">Description (optionnelle) <span style="font-weight:400;color:var(--g500);font-size:11px;margin-left:8px" id="p-cnt">0 / 500</span></span><div class="inp ta ph" id="p-desc">Contexte, objectifs, participants visés…</div></div>
+        <div class="acts"><button class="btn">Annuler</button><button class="btn pr" id="p-create">Créer le projet</button></div>
+      </div></div>
+    </div><div class="cursor"><span class="rip"></span><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.5L9.5 19z" fill="#101828" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
+  </div>
+</section>
+
+<!-- ═════════ 3. Étude ═════════ -->
+<section class="slide" data-seq="etude">
+  <div class="txt">
+    <span class="kicker reveal"><i data-i="filePlus"></i>Étape 3</span>
+    <h2 class="reveal d1">Créer une étude</h2>
+    <p class="lead reveal d2">Dans le projet, le bouton « Nouvelle étude » crée une étude vierge, en statut Brouillon.</p>
+    <ul class="pts">
+      <li class="reveal d3"><i data-i="upload"></i>Import possible : LimeSurvey ou Qualtrics</li>
+      <li class="reveal d4"><i data-i="users"></i>Équipe du projet visible à droite</li>
+      <li class="reveal d5"><i data-i="copy"></i>Étude dupliquable en un clic</li>
+    </ul>
+  </div>
+  <div class="frame reveal d2">
+    <div class="bar"><i></i><i></i><i></i><span class="url">mindcraft-research.fr/projects/…</span></div>
+    <div class="fb"><div class="app">
+      <aside class="sb SB"></aside>
+      <div class="main">
+        <div style="font-size:13px;color:var(--g500)"><span>Mes projets</span><span style="margin:0 8px;color:var(--g300)">/</span><span style="color:var(--g700)">Attitudes envers le changement climatique</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:18px 0 26px">
+          <div style="display:flex;gap:14px;align-items:center">
+            <div style="width:48px;height:48px;border-radius:12px;background:#4F46E5;color:#fff;display:grid;place-items:center;font-weight:600;font-size:20px">A</div>
+            <div><div style="font-family:var(--head);font-size:22px;font-weight:700">Attitudes envers le changement climatique</div><div style="color:var(--g500);margin-top:3px">Projet de thèse en psychologie sociale</div></div>
+          </div>
+          <div style="display:flex;gap:10px"><button class="btn"><i data-i="upload"></i>Importer une étude</button><button class="btn pr" id="e-new"><i data-i="plus"></i>Nouvelle étude</button></div>
+        </div>
+        <div style="display:flex;gap:22px">
+          <div style="flex:1">
+            <div class="h2" style="margin-bottom:12px">Études</div>
+            <div class="card" id="e-empty" style="padding:44px;text-align:center;color:var(--g500)">
+              <div>Aucune étude pour l'instant.</div>
+              <div style="display:flex;gap:8px;justify-content:center;margin-top:16px"><button class="btn sm">Créer la première étude</button><button class="btn sm">Importer une étude</button></div>
+            </div>
+            <div class="card hide pop" id="e-row" style="padding:16px 18px;display:flex;align-items:center;gap:12px">
+              <span style="font-weight:500;font-size:15px">Étude pilote — Attitudes climatiques</span><span class="badge b-gray">Brouillon</span>
+              <span style="margin-left:auto;display:flex;gap:8px;align-items:center;color:var(--g400)"><button class="btn sm" id="e-open">Ouvrir</button><i data-i="copy" style="font-size:16px"></i><i data-i="trash" style="font-size:16px"></i></span>
+            </div>
+          </div>
+          <div style="width:380px;display:flex;flex-direction:column;gap:14px">
+            <div class="card" style="padding:16px 18px"><div style="font-weight:600;margin-bottom:12px">Équipe</div>
+              <div style="display:flex;align-items:center;gap:10px"><span style="width:28px;height:28px;border-radius:50%;background:#4F46E5;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600">C</span>camille<span class="badge b-blue" style="margin-left:auto">Propriétaire</span></div></div>
+            <div class="card" style="padding:16px 18px"><div style="font-weight:600;margin-bottom:10px">Activité récente</div><div id="e-act" style="color:var(--g400);font-size:13px">Aucune activité.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ovl hide" id="e-modal"><div class="modal" style="width:520px">
+        <h3>Nouvelle étude</h3>
+        <div class="fg"><span class="lbl">Nom de l'étude *</span><div class="inp ph" id="e-name">Ex : Étude pilote — Attitudes climatiques</div></div>
+        <div class="fg"><span class="lbl">Description (optionnelle)</span><div class="inp ta ph">Objectifs, paradigme, participants visés…</div></div>
+        <div class="acts"><button class="btn">Annuler</button><button class="btn pr" id="e-create">Créer l'étude</button></div>
+      </div></div>
+    </div><div class="cursor"><span class="rip"></span><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.5L9.5 19z" fill="#101828" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
+  </div>
+</section>
+
+<!-- ═════════ 4. Préenregistrement ═════════ -->
+<section class="slide" data-seq="prereg">
+  <div class="txt">
+    <span class="kicker reveal"><i data-i="clip"></i>Étape 4</span>
+    <h2 class="reveal d1">Ouvrir l'onglet Préenregistrement</h2>
+    <p class="lead reveal d2">Premier onglet de l'étude : on y décrit hypothèses, plan et analyses avant la collecte, puis on verrouille.</p>
+    <ul class="pts">
+      <li class="reveal d3"><i data-i="file"></i>Modèle adapté d'OSF Preregistration</li>
+      <li class="reveal d4"><i data-i="lock"></i>Verrouillage daté, avec empreinte du texte</li>
+      <li class="reveal d5"><i data-i="mail"></i>PDF envoyé par e-mail, si on le souhaite</li>
+      <li class="reveal d6"><i data-i="link"></i>Lien pour relecture anonyme, lien public</li>
+    </ul>
+  </div>
+  <div class="frame reveal d2">
+    <div class="bar"><i></i><i></i><i></i><span class="url">mindcraft-research.fr/studies/…</span></div>
+    <div class="fb"><div class="app">
+      <aside class="sb SB" data-etapes="prereg"></aside>
+      <div class="main">
+        <div class="SH" data-status="Brouillon" data-blocs="4"></div>
+        <div class="TABS" data-act="builder"></div>
+        <div id="r-builder" style="color:var(--g400);text-align:center;padding-top:150px">
+          <div style="font-size:40px;color:var(--g300)"><i data-i="grid"></i></div>
+          <div style="margin-top:10px">Constructeur de l'étude</div>
+        </div>
+        <div id="r-panel" class="hide pop" style="height:610px;overflow:hidden;position:relative">
+        <div id="r-scroll" style="max-width:900px;transition:transform 1.4s cubic-bezier(.4,0,.2,1)">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">
+            <div><div class="h2">Préenregistrement</div>
+            <div style="font-size:13px;color:var(--g500);margin-top:6px">Modèle adapté d’OSF Preregistration <span style="color:var(--g400)">ⓘ</span> · <span id="r-state">Brouillon · brouillon enregistré</span></div></div>
+            <div style="display:flex;gap:8px"><button class="btn sm" id="r-pdf">Aperçu PDF</button><button class="btn sm hide" id="r-pdfa">PDF anonyme</button></div>
+          </div>
+
+          <!-- ── Brouillon ── -->
+          <div id="r-draft">
+            <div class="card" style="padding:16px 18px;margin-bottom:14px">
+              <div style="font-weight:600;margin-bottom:10px">Où se fait le préenregistrement de cette étude ?</div>
+              <div style="display:flex;flex-direction:column;gap:9px">
+                <div style="display:flex;gap:8px"><span class="rd on"></span><span>Sur MindCraft research<span class="hint" style="display:block">Rédigez et verrouillez le préenregistrement ci-dessous.</span></span></div>
+                <div style="display:flex;gap:8px"><span class="rd"></span><span>Fait ailleurs<span class="hint" style="display:block">AsPredicted, OSF… Indiquez le lien : il figurera dans le codebook et l’onglet Open Science.</span></span></div>
+                <div style="display:flex;gap:8px"><span class="rd"></span><span>Pas de préenregistrement<span class="hint" style="display:block">Par exemple une étude pilote ou exploratoire. MindCraft research ne le signalera plus au passage « En collecte ».</span></span></div>
+              </div>
+            </div>
+            <div class="card" style="padding:12px 18px;margin-bottom:14px;display:flex;align-items:center;gap:14px;font-size:13.5px">
+              Langue du préenregistrement<div class="inp" style="width:130px;height:34px;justify-content:space-between">Français<i data-i="chevron" style="color:var(--g400)"></i></div><span style="color:var(--g400)">ⓘ</span>
+              <button class="btn sm">Pré-remplir depuis la conception (4)</button>
+              <span class="hint" style="margin-left:auto">3 / 22 questions remplies</span>
+            </div>
+            <div class="card" style="padding:16px 18px;margin-bottom:14px">
+              <div style="font-family:var(--head);font-weight:600;font-size:15.5px;margin-bottom:12px">Informations sur l’étude <span class="hint" style="font-style:italic;font-weight:400">· Study information</span></div>
+              <div style="margin-bottom:14px"><b>Titre</b><span style="color:#DC2626"> *</span> <span class="hint" style="font-style:italic">Title</span>
+                <div class="inp" style="margin-top:6px">Étude pilote — Attitudes climatiques</div></div>
+              <div style="margin-bottom:14px"><b>Auteurs</b> <span class="hint" style="font-style:italic">Authors</span>
+                <div class="hint" style="margin:2px 0 6px">Nom et affiliation de chaque auteur.</div>
+                <div style="display:flex;gap:8px;margin-bottom:8px"><div class="inp" style="flex:1">Camille Martin</div><div class="inp" style="flex:1">Université de Lorvane</div><div class="inp ph" style="flex:1">E-mail (facultatif)</div><button class="btn sm" style="height:40px">Retirer</button></div>
+                <div style="display:flex;gap:8px;margin-bottom:8px"><div class="inp" style="flex:1">Jean Dupont</div><div class="inp" style="flex:1">Université de Lorvane</div><div class="inp" style="flex:1">j.dupont@exemple.fr</div><button class="btn sm" style="height:40px">Retirer</button></div>
+                <button class="btn sm">+ Ajouter un auteur</button></div>
+              <div style="margin-bottom:14px"><b>Description</b> <span class="hint" style="font-style:italic">Description</span>
+                <div class="hint" style="margin:2px 0 6px">Contexte et objectif de l’étude, en quelques phrases.</div>
+                <div class="inp">Effet du cadrage d’un message sur les attitudes envers le changement climatique.</div></div>
+              <div><b>Hypothèses</b><span style="color:#DC2626"> *</span> <span class="hint" style="font-style:italic">Hypotheses</span>
+                <div class="hint" style="margin:2px 0 6px">Chaque hypothèse, numérotée (H1, H2…), avec la direction de l’effet attendu si elle est prévue.</div>
+                <div class="inp ta" id="r-hyp" style="min-height:52px"></div></div>
+            </div>
+            <div class="card" style="padding:16px 18px;margin-bottom:14px">
+              <div style="font-family:var(--head);font-weight:600;font-size:15.5px;margin-bottom:12px">Plan de l’étude <span class="hint" style="font-style:italic;font-weight:400">· Design plan</span></div>
+              <b>Type d’étude</b> <span class="hint" style="font-style:italic">Study type</span>
+              <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;font-size:13.5px">
+                <div style="display:flex;gap:8px"><span class="rd on"></span>Expérience : au moins une variable est manipulée, avec attribution aléatoire aux conditions</div>
+                <div style="display:flex;gap:8px"><span class="rd"></span>Étude observationnelle : aucune manipulation</div>
+              </div>
+            </div>
+            <div class="card" style="padding:16px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:12px">
+              <div><div style="font-size:13.5px;font-weight:600;color:var(--g700)">Brouillon enregistré le 3 décembre 2026 à 14:28.</div>
+                <div class="hint" style="margin-top:4px">Le brouillon s’enregistre aussi automatiquement et reste modifiable.</div>
+                <div class="hint">Verrouiller est définitif : à faire quand le texte est prêt, de préférence avant le premier participant.</div></div>
+              <div style="display:flex;gap:8px"><button class="btn pr">Enregistrer le brouillon</button><button class="btn" id="r-lock">Verrouiller définitivement…</button></div>
+            </div>
+          </div>
+
+          <!-- ── Verrouillé ── -->
+          <div id="r-locked" class="hide pop">
+            <div class="card" style="padding:16px 18px;margin-bottom:14px;background:#F0FDFA;border-color:#99F6E4">
+              <div style="font-weight:600;color:#0F766E">Verrouillé le 3 décembre 2026 à 14:32 par camille. Le texte ne peut plus être modifié.</div>
+              <div class="hint" style="margin-top:4px">Empreinte du texte : 3f9a 2c1b 7e4d 0a96</div>
+              <div class="hint" style="margin-top:4px">PDF envoyé par e-mail le 3 décembre 2026 à 14:32 à : camille@exemple.fr, j.dupont@exemple.fr.</div>
+              <div style="margin-top:14px;font-size:13.5px;font-weight:600">Lien pour relecture anonyme <span style="color:var(--g400);font-weight:400">ⓘ</span></div>
+              <div style="display:flex;gap:8px;margin-top:4px"><div class="inp" style="flex:1;height:34px;font-size:12.5px">https://www.mindcraft-research.fr/prereg/r8k2xq7mv4tb</div><button class="btn sm">Copier</button></div>
+              <div style="margin-top:12px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:10px">Lien public <span style="color:var(--g400);font-weight:400">ⓘ</span>
+                <span style="width:36px;height:20px;border-radius:999px;background:var(--g300);position:relative;display:inline-block"><span style="position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)"></span></span>
+                <span class="hint" style="font-weight:400">désactivé</span></div>
+              <div class="hint" style="margin-top:12px">Comme sur AsPredicted, pas de DOI : le préenregistrement est identifié par son lien, sa date de verrouillage et son empreinte.</div>
+            </div>
+            <div class="card" style="padding:16px 18px;margin-bottom:14px">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                <div><div style="font-weight:600;font-size:15.5px">Écarts au préenregistrement <span style="color:var(--g400);font-weight:400">ⓘ</span></div>
+                  <div style="display:flex;gap:6px;margin-top:6px;font-size:12px;font-weight:600">
+                    <span style="padding:2px 8px;border-radius:6px;background:#FEE2E2;color:#991B1B">Majeur : 0</span><span style="padding:2px 8px;border-radius:6px;background:#FEF3C7;color:#92400E">Mineur : 0</span><span style="padding:2px 8px;border-radius:6px;background:#EFF6FF;color:#1D4ED8">Précision : 0</span><span style="padding:2px 8px;border-radius:6px;background:var(--g100);color:var(--g600)">Sans objet : 0</span></div></div>
+                <div style="display:flex;gap:8px"><button class="btn sm">Exporter (ODT)</button><button class="btn sm">CSV</button></div>
+              </div>
+              <div class="hint" style="margin:10px 0 12px">Aucun export des données depuis le verrouillage.</div>
+              <div style="color:var(--g500);margin-bottom:12px">Aucun écart détecté ni déclaré pour l’instant.</div>
+              <button class="btn sm">+ Déclarer un écart</button>
+            </div>
+            <div class="card" style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:13.5px;color:var(--g600)">Texte verrouillé : 25 questions, en 6 parties.</span><button class="btn sm">Afficher le texte</button>
+            </div>
+          </div>
+        </div></div>
+      </div>
+      <div class="ovl hide" id="r-dlg"><div class="modal" style="width:760px">
+        <h3 style="margin-bottom:12px">Verrouiller le préenregistrement ?</h3>
+        <div style="font-size:14px;color:var(--g600)">Une fois verrouillé :</div>
+        <ul style="padding-left:18px;margin:6px 0 10px;font-size:13.5px;line-height:1.6;color:var(--ink)">
+          <li>MindCraft research enregistre la date et l’heure, et calcule une empreinte du texte ;</li>
+          <li>le texte ne peut <b>plus jamais être modifié</b> : les ajouts se font par amendements datés ;</li>
+          <li>un PDF, un lien pour relecteur anonyme et un lien public (désactivé au départ) sont créés ;</li>
+          <li>le préenregistrement est conservé même si l’étude ou votre compte est supprimé.</li>
+        </ul>
+        <div style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:13.5px"><span class="ck" id="r-mail" style="margin-top:2px"></span>
+          <span>Envoyer le PDF par e-mail à vous et aux auteurs dont l’e-mail est indiqué (j.dupont@exemple.fr).
+          <span style="display:block;font-size:12px;color:var(--g500)">Facultatif. Un seul message ; les auteurs sont en copie cachée et ne voient pas les adresses des autres.</span></span></div>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13.5px"><span class="ck" id="r-ck"></span>J’ai relu le texte et je comprends qu’il ne pourra plus être modifié.</div>
+        <div class="acts"><button class="btn">Annuler</button><button class="btn pr dis" id="r-go">Verrouiller</button></div>
+      </div></div>
+    </div><div class="cursor"><span class="rip"></span><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.5L9.5 19z" fill="#101828" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
+  </div>
+</section>
+
+<!-- ═════════ 5. Constructeur ═════════ -->
+<section class="slide" data-seq="constructeur">
+  <div class="txt">
+    <span class="kicker reveal"><i data-i="grid"></i>Étape 5 · Constructeur</span>
+    <h2 class="reveal d1">Construire l'étude</h2>
+    <p class="lead reveal d2">Dans l'onglet Constructeur, l'étude se monte avec des blocs, sans écrire de code.</p>
+    <ul class="pts">
+      <li class="reveal d3"><i data-i="list"></i>Questionnaires, tâches, logique</li>
+      <li class="reveal d4"><i data-i="eye"></i>Bouton « Prévisualiser » à tout moment</li>
+      <li class="reveal d5"><i data-i="layers"></i>Onglet Design pour les conditions</li>
+    </ul>
+  </div>
+  <div class="frame reveal d2">
+    <div class="bar"><i></i><i></i><i></i><span class="url">mindcraft-research.fr/studies/…</span></div>
+    <div class="fb"><div class="app">
+      <aside class="sb SB" data-etapes="lock"></aside>
+      <div class="main">
+        <div class="SH" data-status="Brouillon" data-blocs="3" id="b-sh"></div>
+        <div class="TABS" data-act="builder"></div>
+        <div class="bld">
+          <div class="pal">
+            <div class="pt"><div class="ic" style="background:#EDE9FE;color:#6D28D9"><i data-i="msg"></i></div>Message<br>d'accueil</div>
+            <div class="pt"><div class="ic" style="background:#DCFCE7;color:#15803D"><i data-i="list"></i></div>Questionnaire</div>
+            <div class="pt" id="b-task"><div class="ic" style="background:#DBEAFE;color:#1D4ED8"><i data-i="photo"></i></div>Tâche</div>
+            <div class="pt"><div class="ic" style="background:#FEF9C3;color:#A16207"><i data-i="branch"></i></div>Logique</div>
+            <div class="pt"><div class="ic" style="background:var(--g100);color:var(--g600)"><i data-i="circleCheck"></i></div>Message de<br>fin</div>
+          </div>
+          <div class="cv">
+            <div class="cvbar"><span class="s"><i data-i="grid"></i>Structure <b id="b-n">3</b></span><span class="c"><i data-i="settings"></i>Configurer</span></div>
+            <div class="blocks">
+              <div class="blk k-w"><span class="badge bw">Message d'accueil</span><span class="nm">Message d'accueil</span><span class="ctr"><i data-i="up"></i><i data-i="down"></i><i data-i="copy"></i><i data-i="x"></i></span></div>
+              <div class="blk k-q" style="display:block"><div style="display:flex;align-items:center;gap:12px"><span class="badge bq">Questionnaire</span><span class="nm">Bloc question "consentement"</span><span class="ctr"><i data-i="up"></i><i data-i="down"></i><i data-i="copy"></i><i data-i="x"></i></span></div>
+                <div class="q"><code>Consent</code>Consentez-vous à participer à cette étude ?</div></div>
+              <div class="blk k-q" style="display:block"><div style="display:flex;align-items:center;gap:12px"><span class="badge bq">Questionnaire</span><span class="nm">Attitudes envers l'environnement</span><span class="ctr"><i data-i="up"></i><i data-i="down"></i><i data-i="copy"></i><i data-i="x"></i></span></div>
+                <div class="q"><code>NEP1</code>Les humains abusent gravement de l'environnement.</div></div>
+              <div class="blk k-t hide pop" id="b-new"><span class="badge bt">Tâche</span><span class="nm">Tâche</span><span class="ctr"><i data-i="up"></i><i data-i="down"></i><i data-i="copy"></i><i data-i="x"></i></span></div>
+              <div class="blk k-f"><span class="badge bf">Message de fin</span><span class="nm">Message de fin</span><span class="ctr"><i data-i="up"></i><i data-i="down"></i><i data-i="copy"></i><i data-i="x"></i></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><div class="cursor"><span class="rip"></span><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.5L9.5 19z" fill="#101828" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
+  </div>
+</section>
+
+<!-- ═════════ 5b. Bloc Questionnaire ═════════ -->
+<section class="slide" data-seq="questionnaire" data-step="5">
+  <div class="txt">
+    <span class="kicker reveal"><i data-i="list"></i>Étape 5 · Bloc Questionnaire</span>
+    <h2 class="reveal d1">Le bloc Questionnaire</h2>
+    <p class="lead reveal d2">On ajoute des éléments au bloc. Chaque question a un type, un code et un texte.</p>
+    <ul class="pts">
+      <li class="reveal d3"><i data-i="list"></i>38 types de questions, en 8 familles</li>
+      <li class="reveal d4"><i data-i="tag"></i>Le code devient la colonne de l'export</li>
+      <li class="reveal d5"><i data-i="check"></i>Réponse obligatoire, si on le souhaite</li>
+      <li class="reveal d6"><i data-i="refresh"></i>Ordre des éléments aléatoire possible</li>
+    </ul>
+  </div>
+  <div class="frame reveal d2">
+    <div class="bar"><i></i><i></i><i></i><span class="url">mindcraft-research.fr/studies/…</span></div>
+    <div class="fb"><div class="app">
+      <aside class="sb SB" data-etapes="lock"></aside>
+      <div class="main">
+        <div class="SH" data-status="Brouillon" data-blocs="4"></div>
+        <div class="TABS" data-act="builder"></div>
+        <div class="bld">
+          <div class="PAL"></div>
+          <div class="cv" style="background:#fff">
+            <div class="cvbar"><span class="c" style="color:var(--g500)"><i data-i="grid"></i>Structure <b style="background:var(--g100);border-radius:6px;padding:1px 7px;font-size:12px">4</b></span><span class="s"><i data-i="settings"></i>Configurer · Questionnaire</span></div>
+            <!-- Inspecteur du bloc -->
+            <div id="q-insp" style="padding:16px 22px;display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;align-items:center;gap:10px"><span class="itag">Questionnaire</span><span style="font-weight:600;font-size:15px">Attitudes envers l'environnement</span><i data-i="eye" style="margin-left:auto;color:var(--g400);font-size:17px"></i></div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--g700)">Groupe de randomisation <span style="color:var(--g400)">ⓘ</span><div class="inp" style="height:32px;width:190px;justify-content:space-between;font-size:13px">Aucun (position fixe)<i data-i="chevron" style="color:var(--g400)"></i></div><span class="hint" style="font-size:11.5px">enregistré automatiquement</span></div>
+              <div class="hint">Les réglages de ce bloc s'enregistrent automatiquement. Une question s'enregistre avec son bouton « Enregistrer ».</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--g700)">Randomiser l'ordre des éléments <span class="tg"></span></div>
+              <div class="slbl">Éléments (<span id="q-n">2</span>)</div>
+              <div class="QI" data-c="NEP1" data-t="Échelle de Likert" data-x="Les humains abusent gravement de l'environnement."></div>
+              <div class="QI" data-c="NEP2" data-t="Échelle de Likert" data-x="Les plantes et les animaux ont autant le droit d'exister que les humains."></div>
+              <div class="QI hide pop" id="q-new" data-c="ATT1" data-t="Échelle de Likert" data-x="Le changement climatique est une menace pour ma région."></div>
+              <button class="btn pr" id="q-add" style="width:100%;justify-content:center">+ Ajouter un élément</button>
+            </div>
+            <!-- Formulaire « Nouvel élément » -->
+            <div id="q-form" class="hide pop" style="display:flex;flex-direction:column;height:510px;position:relative">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 22px;border-bottom:1px solid var(--g200)"><b style="font-size:14px">Nouvel élément</b><i data-i="x" style="color:var(--g400)"></i></div>
+              <div style="padding:14px 22px;display:flex;flex-direction:column;gap:11px">
+                <div><span class="lbl">Type</span><div class="inp" id="q-type" style="justify-content:space-between;position:relative"><span id="q-type-v">Boutons radio</span><i data-i="chevron" style="color:var(--g400)"></i></div></div>
+                <div class="hint" id="q-desc" style="background:var(--g50);border:1px solid var(--g200);border-radius:8px;padding:8px 12px">Un seul choix parmi plusieurs options, affiché sous forme de boutons radio.</div>
+                <div style="display:flex;gap:12px">
+                  <div style="width:180px"><span class="lbl">Code <span style="color:var(--g400)">ⓘ</span></span><div class="inp ph" id="q-code">ex: Q1</div></div>
+                  <div style="flex:1"><span class="lbl">Texte de la question</span><div class="inp" id="q-text" style="height:40px"></div></div>
+                </div>
+                <div id="q-likert" class="hide pop">
+                  <div style="display:flex;gap:12px;margin-bottom:10px">
+                    <div style="width:180px"><span class="lbl">Nombre de points</span><div class="inp">7</div></div>
+                    <div style="width:180px"><span class="lbl">Valeur de départ <span style="color:var(--g400)">ⓘ</span></span><div class="inp">1</div></div>
+                  </div>
+                  <span class="lbl">Libellés des points <span style="color:var(--g400)">ⓘ</span></span>
+                  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px">
+                    <div class="inp" style="font-size:11.5px;padding:0 6px;height:34px">Pas du tout</div><div class="inp ph" style="height:34px">2</div><div class="inp ph" style="height:34px">3</div><div class="inp ph" style="height:34px">4</div><div class="inp ph" style="height:34px">5</div><div class="inp ph" style="height:34px">6</div><div class="inp" style="font-size:11.5px;padding:0 6px;height:34px">Tout à fait</div>
+                  </div>
+                </div>
+                <div style="font-size:11px;font-weight:600;color:var(--g500);letter-spacing:.05em;margin-top:2px">PARAMÈTRES</div>
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--g700)">Réponse obligatoire <span style="color:var(--g400)">ⓘ</span><span class="tg" id="q-req" style="margin-left:auto"></span></div>
+              </div>
+              <div style="margin-top:auto;display:flex;justify-content:flex-end;gap:8px;padding:12px 22px;border-top:1px solid var(--g200)"><button class="btn sm">Annuler</button><button class="btn pr sm" id="q-save">Ajouter</button></div>
+              <!-- Liste du menu « Type » -->
+              <div id="q-menu" class="hide" style="position:absolute;left:22px;top:98px;width:420px;background:#fff;border:1px solid var(--g300);border-radius:8px;box-shadow:0 12px 30px rgba(16,24,40,.18);padding:4px 0;font-size:13px;z-index:5;max-height:380px;overflow:hidden">
+                <div class="og">Choix unique</div><div class="oi">Boutons radio</div><div class="oi">Liste déroulante</div><div class="oi">Boutons côte à côte</div><div class="oi">Choix avec image / audio / vidéo</div>
+                <div class="og">Choix multiple</div><div class="oi">Cases à cocher</div><div class="oi">Cases à cocher avec médias</div>
+                <div class="og">Texte libre</div><div class="oi">Texte court / long</div><div class="oi">Liste de mots (évocation)</div>
+                <div class="og">Échelles et curseurs</div><div class="oi" id="q-opt">Échelle de Likert</div><div class="oi">Matrice Likert (tableau)</div><div class="oi">Curseur (échelle visuelle analogique)</div><div class="oi">Différentiel sémantique</div>
+                <div class="og">Numérique</div><div class="oi">Saisie numérique</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><div class="cursor"><span class="rip"></span><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.5L9.5 19z" fill="#101828" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
+  </div>
+</section>
+
+<!-- ═════════ 5c. Bloc Tâche ═════════ -->
+<section class="slide" data-seq="vueq" data-step="5">
+  <div class="txt">
+    <span class="kicker reveal"><i data-i="eye"></i>Étape 5 · Côté participant</span>
+    <h2 class="reveal d1">Ce que voit le participant : les questions</h2>
+    <p class="lead reveal d2">Chaque page du questionnaire s'affiche sur fond clair, avec une barre de progression.</p>
+    <ul class="pts">
+      <li class="reveal d3"><i data-i="list"></i>Likert, choix, curseur, matrice…</li>
+      <li class="reveal d4"><i data-i="device"></i>Sur ordinateur, tablette ou mobile</li>
+      <li class="reveal d5"><i data-i="eye"></i>Le même rendu avec « Prévisualiser »</li>
+    </ul>
+    <a class="reveal d5" href="types-de-questions.html" target="_blank" rel="opener" style="display:inline-flex;align-items:center;gap:8px;margin-top:26px;padding:12px 20px;border-radius:10px;background:var(--brand-pale);border:1px solid var(--brand-border);color:var(--brand);font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap">Voir les 38 types de questions →</a>
+  </div>
+  <div class="frame reveal d2">
+    <div class="bar"><i></i><i></i><i></i><span class="url">mindcraft-research.fr/run/cmx37jyzz</span></div>
+    <div class="fb"><div class="app rn">
+      <div class="rh"><div class="rl"><span class="rli"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" class="flask0"></svg></span><span class="lname" style="font-size:15px">MindCraft<small>research</small></span></div>
+        <div class="rp"><div class="rpb"><div class="rpf" id="v-prog" style="width:30%"></div></div><span id="v-pct">30%</span></div></div>
+      <div class="rc">
+        <!-- Page 1 : Likert + choix unique -->
+        <div class="rcard" id="v-p1">
+          <div class="rq"><div class="rqt"><span class="req">*</span>Le changement climatique est une menace pour ma région.</div>
+            <div class="lk" id="v-lk"><b>1<small>Pas du tout d'accord</small></b><b>2</b><b>3</b><b>4</b><b id="v-l6">5</b><b>6</b><b>7<small>Tout à fait d'accord</small></b></div></div>
+          <div class="rq"><div class="rqt"><span class="req">*</span>Quel environnement naturel préférez-vous ?</div>
+            <div class="chl"><div class="chi"><span class="chr"></span>La forêt</div><div class="chi" id="v-c2"><span class="chr"></span>La montagne</div><div class="chi"><span class="chr"></span>Le bord de mer</div></div></div>
+          <button class="rnav" id="v-n1">Suivant</button>
+        </div>
+        <!-- Page 2 : curseur + boutons côte à côte -->
+        <div class="rcard hide pop" id="v-p2">
+          <div class="rq"><div class="rqt"><span class="req">*</span>À quel point êtes-vous inquiet·e pour l'avenir de la planète ?</div>
+            <div class="sl"><div class="slt"><div class="slf" id="v-slf" style="width:50%"></div><span class="slk" id="v-slk" style="left:50%"></span></div><div class="sll"><span>Pas du tout inquiet·e</span><span>Extrêmement inquiet·e</span></div></div></div>
+          <div class="rq"><div class="rqt">Avez-vous déjà participé à une action pour le climat ?</div>
+            <div class="bg"><span id="v-b1">Oui</span><span>Non</span><span>Je ne sais pas</span></div></div>
+          <button class="rnav" id="v-n2">Suivant</button>
+        </div>
+        <!-- Page 3 : matrice Likert -->
+        <div class="rcard hide pop" id="v-p3">
+          <div class="rq"><div class="rqt"><span class="req">*</span>Indiquez votre accord avec chaque affirmation.</div>
+            <table class="mx"><thead><tr><th style="width:44%"></th><th>Pas du tout d'accord</th><th>Plutôt pas d'accord</th><th>Plutôt d'accord</th><th>Tout à fait d'accord</th></tr></thead>
+              <tbody><tr><td>Je trie mes déchets.</td><td><span class="mr"></span></td><td><span class="mr"></span></td><td><span class="mr"></span></td><td><span class="mr" id="v-m1"></span></td></tr>
+              <tr><td>Je prends les transports en commun.</td><td><span class="mr"></span></td><td><span class="mr" id="v-m2"></span></td><td><span class="mr"></span></td><td><span class="mr"></span></td></tr>
+              <tr><td>Je limite ma consommation d'énergie.</td><td><span class="mr"></span></td><td><span class="mr"></span></td><td><span class="mr" id="v-m3"></span></td><td><span class="mr"></span></td></tr></tbody></table></div>
+          <button class="rnav" id="v-n3">Suivant</button>
+        </div>
+      </div>
+    </div><div class="cursor"><span class="rip"></span><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.5L9.5 19z" fill="#101828" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
+  </div>
+</section>
+
+<!-- ═════════ 5e. Côté participant : tâche ═════════ -->
+<section class="slide" data-seq="tache" data-step="5">
+  <div class="txt">
+    <span class="kicker reveal"><i data-i="photo"></i>Étape 5 · Bloc Tâche</span>
+    <h2 class="reveal d1">Le bloc Tâche</h2>
+    <p class="lead reveal d2">Une tâche se décrit en phases (consigne, entraînement, test, pause), puis en étapes d'un essai.</p>
+    <ul class="pts">
+      <li class="reveal d3"><i data-i="plus"></i>Croix de fixation, stimulus, réponse clavier</li>
+      <li class="reveal d4"><i data-i="clock"></i>Temps de réaction en millisecondes</li>
+      <li class="reveal d5"><i data-i="photo"></i>Images, sons, vidéos ou mots</li>
+      <li class="reveal d6"><i data-i="code"></i>Ou une tâche externe (HTML, URL)</li>
+    </ul>
+  </div>
+  <div class="frame reveal d2">
+    <div class="bar"><i></i><i></i><i></i><span class="url">mindcraft-research.fr/studies/…</span></div>
+    <div class="fb"><div class="app">
+      <aside class="sb SB" data-etapes="lock"></aside>
+      <div class="main">
+        <div class="SH" data-status="Brouillon" data-blocs="5"></div>
+        <div class="TABS" data-act="builder"></div>
+        <div class="bld">
+          <div class="PAL"></div>
+          <div class="cv" style="background:#fff">
+            <div class="cvbar"><span class="c" style="color:var(--g500)"><i data-i="grid"></i>Structure <b style="background:var(--g100);border-radius:6px;padding:1px 7px;font-size:12px">5</b></span><span class="s"><i data-i="settings"></i>Configurer · Tâche</span></div>
+            <div style="padding:14px 22px">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span class="itag">Tâche</span><span style="font-weight:600;font-size:15px">Catégorisation Nature / Ville</span><i data-i="eye" style="margin-left:auto;color:var(--g400);font-size:17px"></i></div>
+              <div style="display:flex;gap:4px;border-bottom:1px solid var(--g200);margin-bottom:14px">
+                <span class="stab act" id="t-tab1">Structure</span><span class="stab" id="t-tab2">Essai (séquence)</span><span class="stab">Stimuli (12)</span><span class="stab">Paramètres</span><span class="stab" style="color:#2563EB">Tâche externe</span>
+              </div>
+              <div id="t-struct">
+                <div class="slbl" style="border:0;padding:0;margin-bottom:8px">Phases de la tâche</div>
+                <div style="display:flex;gap:14px;font-size:12.5px;color:var(--g600);background:var(--g50);border:1px solid var(--g200);border-radius:8px;padding:7px 12px;margin-bottom:8px"><span>8 essais d'entraînement</span><span>48 essais de test</span><span>2 blocs de test</span></div>
+                <div class="PH" data-p="purple|Instruction|Instruction"></div>
+                <div class="PH" data-p="amber|Bloc d'entraînement|Bloc d'entraînement · 8 essais"></div>
+                <div class="PH" data-p="teal|Bloc de test|Bloc de test 1 · 24 essais"></div>
+                <div class="PH" data-p="gray|Pause|Pause"></div>
+                <div class="PH" data-p="teal|Bloc de test|Bloc de test 2 · 24 essais"></div>
+                <div class="slbl" style="border:0;padding:0;margin:12px 0 8px">Ajouter une phase</div>
+                <div class="ADD" data-a="purple|Instruction|Texte + bouton pour continuer;amber|Bloc d'entraînement|Essais de pratique (non enregistrés);teal|Bloc de test|Essais expérimentaux enregistrés;gray|Pause|Écran de repos entre blocs"></div>
+              </div>
+              <div id="t-seq" class="hide pop">
+                <div class="slbl" style="border:0;padding:0;margin-bottom:8px">Étapes d'un essai (boucle)</div>
+                <div class="PH" data-p="gray|Croix de fixation|"></div>
+                <div class="PH" data-p="teal|Stimulus|"></div>
+                <div class="PH" data-p="coral|Réponse clavier + RT|"></div>
+                <div class="PH" data-p="amber|Feedback|"></div>
+                <div class="PH" data-p="gray|ITI|"></div>
+                <div class="slbl" style="border:0;padding:0;margin:12px 0 8px">Ajouter une étape</div>
+                <div class="ADD" data-a="purple|Page d'instruction|Texte + bouton pour continuer;gray|Attente active|Symbole + touche pour démarrer;gray|Croix de fixation|+ affiché pendant X ms;gray|Écran vide|Pause entre étapes;teal|Stimulus|Image / vidéo / audio;coral|Réponse clavier + RT|Capture touche + temps de réaction;amber|Feedback|Correct / incorrect / timeout;blue|Question post-essai|Likert, slider, choix…;gray|ITI|Inter-trial interval"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><div class="cursor"><span class="rip"></span><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.5L9.5 19z" fill="#101828" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
+  </div>
+</section>
+
+<!-- ═════════ 5d. Côté participant : questions ═════════ -->
+<section class="slide" data-seq="vuet" data-step="5">
+  <div class="txt">
+    <span class="kicker reveal"><i data-i="eye"></i>Étape 5 · Côté participant</span>
+    <h2 class="reveal d1">Ce que voit le participant : la tâche</h2>
+    <p class="lead reveal d2">La tâche s'affiche en plein écran, sur fond noir. Le participant répond avec les touches du clavier.</p>
+    <ul class="pts">
+      <li class="reveal d3"><i data-i="refresh"></i>Essais de pratique, puis essais de test</li>
+      <li class="reveal d4"><i data-i="check"></i>Feedback correct ou incorrect</li>
+      <li class="reveal d5"><i data-i="clock"></i>Temps de réaction noté à chaque essai</li>
+    </ul>
+    <a class="reveal d5" href="etapes-de-tache.html" target="_blank" rel="opener" style="display:inline-flex;align-items:center;gap:8px;margin-top:26px;padding:12px 20px;border-radius:10px;background:var(--brand-pale);border:1px solid var(--brand-border);color:var(--brand);font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap">Voir les étapes d'une tâche →</a>
+  </div>
+  <div class="frame reveal d2">
+    <div class="bar"><i></i><i></i><i></i><span class="url">mindcraft-research.fr/run/cmx37jyzz</span></div>
+    <div class="fb"><div class="app" style="background:#000;display:block;color:#fff">
+      <div style="height:3px;background:#222"><div id="k-prog" style="height:100%;width:0;background:#1D9E75;transition:width .3s"></div></div>
+      <div id="k-count" class="hide" style="position:absolute;top:12px;right:18px;font-size:13px;color:#555;font-family:ui-monospace,Consolas,monospace">Pratique</div>
+      <!-- Consigne -->
+      <div class="ks" id="k-start"><div style="max-width:640px;display:flex;flex-direction:column;align-items:center;gap:16px">
+        <div style="font-size:16px;color:#ddd;line-height:1.8;text-align:left">
+          <div style="font-family:var(--head);font-size:24px;font-weight:600;color:#fff;margin-bottom:16px">Consigne</div>
+          Des mots vont s'afficher au centre de l'écran.<br>
+          Appuyez sur <kbd>F</kbd> si le mot évoque la <b style="color:#fff">nature</b>.<br>
+          Appuyez sur <kbd>J</kbd> si le mot évoque la <b style="color:#fff">ville</b>.<br>
+          Répondez le plus vite possible, sans vous tromper.</div>
+        <button class="kb" id="k-go">Commencer par les essais de pratique (8)</button>
+        <button class="kb" style="background:transparent;border:1px solid #555;color:#888">Passer la pratique</button>
+      </div></div>
+      <div class="ks hide" id="k-fix"><span style="font-size:48px;font-weight:300">+</span></div>
+      <div class="ks hide" id="k-w1"><span class="kw">FORÊT</span></div>
+      <div class="ks hide" id="k-ok"><span style="font-size:52px;font-weight:500;color:#1D9E75">✓</span></div>
+      <div class="ks hide" id="k-w2"><span class="kw">IMMEUBLE</span></div>
+      <div class="ks hide" id="k-w3"><span class="kw">RIVIÈRE</span></div>
+      <div class="ks hide" id="k-ko"><span style="font-size:52px;font-weight:500;color:#DC2626">✗</span></div>
+      <div class="ks hide" id="k-blank"></div>
+      <!-- Touche pressée (démonstration, hors interface) -->
+      <div id="k-key" class="hide" style="position:absolute;left:50%;bottom:70px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;font-size:15px;color:#9CA3AF">Touche pressée<span class="kc" id="k-keyv">F</span></div>
+    </div><div class="cursor"><span class="rip"></span><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.5L9.5 19z" fill="#101828" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
+  </div>
+</section>
+
+<!-- ═════════ 5f. Mise en forme et langues ═════════ -->
+<section class="slide" data-seq="langues" data-step="5">
+  <div class="txt">
+    <span class="kicker reveal"><i data-i="world"></i>Étape 5 · Mise en forme et langues</span>
+    <h2 class="reveal d1">Régler l'affichage et traduire l'étude</h2>
+    <p class="lead reveal d2">Un même onglet règle l'apparence de toute l'étude et ses traductions.</p>
+    <ul class="pts">
+      <li class="reveal d3"><i data-i="eye"></i>Taille du texte, largeur, couleur, police</li>
+      <li class="reveal d4"><i data-i="world"></i>Une même étude en plusieurs langues</li>
+      <li class="reveal d5"><i data-i="link"></i>Un lien par langue, un seul export</li>
+    </ul>
+  </div>
+  <div class="frame reveal d2">
+    <div class="bar"><i></i><i></i><i></i><span class="url">mindcraft-research.fr/studies/…</span></div>
+    <div class="fb"><div class="app">
+      <aside class="sb SB" data-etapes="lock"></aside>
+      <div class="main">
+        <div class="SH" data-status="Brouillon" data-blocs="5"></div>
+        <div class="TABS" data-act="format"></div>
+        <div style="height:600px;overflow:hidden;position:relative">
+        <div id="m-scroll" style="transition:transform 1.4s cubic-bezier(.4,0,.2,1)">
+          <!-- Mise en forme -->
+          <div style="display:grid;grid-template-columns:400px 1fr;gap:28px;align-items:start">
+            <div>
+              <div class="h2">Mise en forme</div>
+              <div style="font-size:13px;color:var(--g600);margin:4px 0 16px">Ces réglages s'appliquent à <b>toute l'étude</b>.</div>
+              <span class="lbl">Taille des énoncés</span>
+              <div class="hint" style="margin-bottom:8px">Taille du texte des questions (leur intitulé).</div>
+              <div style="display:flex;gap:6px;margin-bottom:16px"><button class="btn sm">85 %</button><button class="btn sm pr" id="m-100">100 %</button><button class="btn sm" id="m-115">115 %</button><button class="btn sm">130 %</button></div>
+              <span class="lbl">Largeur du contenu</span>
+              <div style="display:flex;gap:6px;margin-bottom:16px"><button class="btn sm">Étroite</button><button class="btn sm pr">Standard</button><button class="btn sm">Large</button></div>
+              <span class="lbl">Couleur d'accent</span>
+              <div class="hint" style="margin-bottom:8px">Sélection des réponses, barre de progression et liens.</div>
+              <div style="display:flex;gap:8px;align-items:center;margin-bottom:16px"><span id="m-sw" style="width:44px;height:34px;border:1px solid var(--g200);border-radius:6px;padding:3px;background:#fff;display:inline-block"><span id="m-swc" style="display:block;width:100%;height:100%;border-radius:3px;background:#059669;transition:background .3s"></span></span><div class="inp ph" id="m-hex" style="width:150px;height:34px;font-size:13px">#059669 (défaut)</div></div>
+              <span class="lbl">Police du texte</span>
+              <div class="inp" style="height:34px;width:220px;justify-content:space-between;font-size:13px;margin-bottom:16px">Par défaut (Inter)<i data-i="chevron" style="color:var(--g400)"></i></div>
+              <div style="display:flex;gap:10px;align-items:center"><button class="btn pr dis" id="m-save">Enregistrer</button><button class="btn sm">Tout réinitialiser</button></div>
+            </div>
+            <div>
+              <div class="itag" style="margin-bottom:8px">Aperçu</div>
+              <div style="border:1px solid var(--g200);border-radius:12px;padding:20px;background:var(--g50)">
+                <div class="itag" style="font-size:10px;color:var(--g400);margin-bottom:8px">Message d'accueil / de fin</div>
+                <div style="font-size:21px;font-weight:600;color:var(--ink);margin-bottom:6px">Bienvenue dans l'étude</div>
+                <div style="font-size:14px;color:var(--g600)">Merci de votre participation. Cliquez pour commencer.</div>
+                <div style="border-top:1px dashed var(--g200);margin:16px 0"></div>
+                <div class="itag" style="font-size:10px;color:var(--g400);margin-bottom:8px">Questions</div>
+                <div id="m-q" style="font-size:14px;color:#1D2939;margin-bottom:10px;transition:font-size .3s">À quelle fréquence pratiquez-vous une activité physique ?</div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <div style="display:flex;align-items:center;gap:10px;border:1px solid var(--g200);border-radius:8px;padding:9px 12px;background:#fff;font-size:13.5px;color:var(--g700)"><span style="width:15px;height:15px;border-radius:50%;border:2px solid var(--g300)"></span>Jamais</div>
+                  <div style="display:flex;align-items:center;gap:10px;border:1px solid var(--g200);border-radius:8px;padding:9px 12px;background:#fff;font-size:13.5px;color:var(--g700)"><span style="width:15px;height:15px;border-radius:50%;border:2px solid var(--g300)"></span>Parfois</div>
+                  <div id="m-opt" style="display:flex;align-items:center;gap:10px;border:1px solid #059669;border-radius:8px;padding:9px 12px;background:#E6F5F0;font-size:13.5px;color:var(--g700);transition:all .3s"><span id="m-dot" style="width:15px;height:15px;border-radius:50%;border:2px solid #059669;background:#059669;transition:all .3s"></span>Souvent</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Langues -->
+          <div style="border-top:1px solid var(--g200);margin:30px 0 22px"></div>
+          <div style="margin-bottom:12px"><div class="h2">Langues <span style="color:var(--g400);font-weight:400;font-size:14px">ⓘ</span></div>
+              <div style="font-size:13px;color:var(--g600);margin-top:4px">Langue d'origine : <b>Français</b>. Ajoutez une langue, traduisez chaque texte, puis enregistrez.</div>
+              </div>
+          <div style="display:flex;gap:8px;position:relative;margin-bottom:4px">
+              <div class="inp" id="l-add" style="height:30px;font-size:13px;gap:6px">+ Ajouter une langue…<i data-i="chevron" style="color:var(--g400)"></i></div>
+              <div id="l-menu" class="hide pop" style="position:absolute;top:34px;left:0;width:190px;background:#fff;border:1px solid var(--g200);border-radius:8px;box-shadow:0 10px 30px rgba(16,24,40,.15);padding:4px;z-index:5;font-size:13px">
+                <div id="l-en" style="padding:7px 10px;border-radius:6px;background:var(--brand-pale);color:var(--brand)">English (en)</div><div style="padding:7px 10px">Deutsch (de)</div><div style="padding:7px 10px">Español (es)</div><div style="padding:7px 10px">Italiano (it)</div></div>
+              <button class="btn sm">Exporter les textes</button><button class="btn sm" id="l-imp">Importer…</button><button class="btn sm dis" id="l-save">Enregistré</button>
+            </div>
+          <div id="l-info" class="hide pop" style="font-size:12.5px;color:#9A3412;background:#FFF7ED;border:1px solid #FED7AA;border-radius:8px;padding:8px 12px;margin-top:10px">🔗 Le lien de participation en English (<code>?lang=en</code>) sera visible dans <b>« Lien participation »</b> dès que vous aurez cliqué sur <b>Enregistrer</b>.</div>
+              <div id="l-info2" class="hide pop" style="font-size:12.5px;color:var(--g600);background:var(--g50);border:1px solid var(--g200);border-radius:8px;padding:8px 12px;margin-top:10px">🔗 Le lien de participation en English (<code>?lang=en</code>) est disponible dans <b>« Lien participation »</b>, en haut de la page.</div>
+          <div style="height:14px"></div>
+          <div id="l-empty" style="border:1px dashed var(--g300);border-radius:12px;padding:24px;text-align:center;color:var(--g500);font-size:14px;line-height:1.7">Cette étude est pour l'instant en <b>Français</b> uniquement.<br>Ajoutez une langue pour commencer à traduire — 46 textes à traduire.</div>
+          <div id="l-tr" class="hide pop">
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><span class="btn sm" style="background:var(--ink);color:#fff;border-color:var(--ink)">English <span id="l-cnt" style="font-size:11px;opacity:.8">0/46</span><span id="l-okk" class="hide">✓</span></span><span class="btn sm" style="color:#DC2626;border-color:#FCA5A5">Retirer English</span></div>
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+              <div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--g600);margin-bottom:4px"><span>English : <b id="l-n">0 / 46</b> textes traduits</span><span id="l-pct">0 %</span></div>
+                <div style="height:6px;background:var(--g200);border-radius:3px;overflow:hidden"><div id="l-bar" style="width:0;height:100%;background:var(--brand);transition:width .4s"></div></div>
+                <div id="l-warn" style="font-size:12px;color:#E06000;margin-top:4px">La mise en collecte sera refusée tant que cette langue n'est pas complète.</div></div>
+              <span style="display:flex;gap:6px;align-items:center;font-size:13px"><span class="ck"></span>Seulement les manquants</span>
+              <div class="inp ph" style="width:200px;height:32px;font-size:13px">Rechercher un texte…</div>
+            </div>
+            <div class="itag" style="font-size:11.5px;margin-bottom:6px">Bloc 1 · Message d'accueil</div>
+            <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.5px">
+              <tr style="font-size:11px;color:var(--g500);text-align:left"><th style="width:22%;padding:4px 8px;font-weight:600">Élément</th><th style="width:39%;padding:4px 8px;font-weight:600">Français</th><th style="width:39%;padding:4px 8px;font-weight:600">English</th></tr>
+              <tr style="border-top:1px solid var(--g100)"><td style="padding:8px;color:var(--g700)">Titre</td><td style="padding:8px;color:var(--g600)">Bienvenue</td><td style="padding:5px 8px"><div class="inp" id="l-t1" style="height:32px;font-size:12.5px"></div></td></tr>
+              <tr style="border-top:1px solid var(--g100)"><td style="padding:8px;color:var(--g700)">Contenu</td><td style="padding:8px;color:var(--g600)">Merci de participer à cette étude.</td><td style="padding:5px 8px"><div class="inp" id="l-t2" style="height:32px;font-size:12.5px"></div></td></tr>
+            </table>
+            <div class="itag" style="font-size:11.5px;margin:14px 0 6px">Bloc 3 · Attitudes envers l'environnement</div>
+            <table style="width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.5px">
+              <tr style="border-top:1px solid var(--g100)"><td style="width:22%;padding:8px;color:var(--g700)">NEP1 — énoncé</td><td style="width:39%;padding:8px;color:var(--g600)">Les humains abusent de l'environnement.</td><td style="width:39%;padding:5px 8px"><div class="inp" id="l-t3" style="height:32px;font-size:12.5px"></div></td></tr>
+            </table>
+          </div>
+        </div></div>
+      </div>
+    </div><div class="cursor"><span class="rip"></span><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.5L9.5 19z" fill="#101828" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
+  </div>
+</section>
+
+<!-- ═════════ 5g. Mesures physio : équipement ═════════ -->
+<section class="slide" data-seq="physio" data-step="5">
+  <div class="txt">
+    <span class="kicker reveal"><i data-i="clock"></i>Étape 5 · Mesures physio</span>
+    <h2 class="reveal d1">Préparer des mesures physiologiques</h2>
+    <p class="lead reveal d2">Pour une étude avec EEG, ECG, activité électrodermale ou eye-tracking.</p>
+    <ul class="pts">
+      <li class="reveal d3"><i data-i="clock"></i>Chaque événement horodaté, sous la milliseconde</li>
+      <li class="reveal d4"><i data-i="settings"></i>L'équipement décrit avec l'étude</li>
+      <li class="reveal d5"><i data-i="table"></i>Les horodatages inclus dans l'export</li>
+    </ul>
+  </div>
+  <div class="frame reveal d2">
+    <div class="bar"><i></i><i></i><i></i><span class="url">mindcraft-research.fr/studies/…</span></div>
+    <div class="fb"><div class="app">
+      <aside class="sb SB" data-etapes="lock"></aside>
+      <div class="main">
+        <div class="SH" data-status="Brouillon" data-blocs="5"></div>
+        <div class="TABS" data-act="physio"></div>
+        <div style="max-width:800px">
+          <div style="font-family:var(--head);font-weight:700;font-size:20px">Mesures physiologiques</div>
+          <div style="font-size:14px;color:var(--g500);margin:4px 0 16px">Configurez l'intégration avec vos outils d'acquisition physiologique (EEG, ECG, Eye-tracking, etc.)</div>
+          <div class="card" style="padding:16px 22px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center">
+            <div><div style="font-size:14px;font-weight:600">Activer les mesures physiologiques</div><div style="font-size:11.5px;color:var(--g400);margin-top:2px">Les événements de l'étude seront horodatés avec une précision sub-milliseconde</div></div>
+            <span class="tg" id="ph-on"></span>
+          </div>
+          <div id="ph-body" class="hide pop">
+            <div style="display:flex;gap:12px;padding:12px 16px;background:rgba(29,158,117,.06);border:1px solid rgba(29,158,117,.15);border-radius:10px;margin-bottom:14px">
+              <div style="font-size:20px">⏱</div>
+              <div><div style="font-size:13px;font-weight:600">Horodatage haute précision : toujours actif</div>
+                <div style="font-size:12px;color:var(--g600);margin-top:3px">Chaque événement (bloc, question, réponse, tâche) est horodaté via <code style="font-size:11px;background:rgba(0,0,0,.05);padding:1px 5px;border-radius:3px">performance.now()</code>.</div>
+                <div style="font-size:12px;color:var(--g600)">Ces timestamps sont inclus dans les données exportées.</div></div>
+            </div>
+            <div class="card" style="padding:16px 22px">
+              <div style="font-size:15px;font-weight:600;margin-bottom:12px">Équipement</div>
+              <span class="lbl">Type d'outil physiologique</span>
+              <div style="position:relative">
+                <div class="inp" id="ph-tool" style="height:36px;font-size:13.5px;justify-content:space-between"><span id="ph-toolv">— Sélectionner —</span><i data-i="chevron" style="color:var(--g400)"></i></div>
+                <div id="ph-menu" class="hide pop" style="position:absolute;top:40px;left:0;width:330px;background:#fff;border:1px solid var(--g200);border-radius:8px;box-shadow:0 10px 30px rgba(16,24,40,.15);padding:4px;z-index:5;font-size:13px">
+                  <div id="ph-eeg" style="padding:7px 10px;border-radius:6px;background:var(--brand-pale);color:var(--brand)">EEG (Électroencéphalographie)</div><div style="padding:7px 10px">ECG (Électrocardiographie)</div><div style="padding:7px 10px">EDA / GSR (Activité électrodermale)</div><div style="padding:7px 10px">Eye-tracking</div><div style="padding:7px 10px">Autre</div></div>
+              </div>
+              <div id="ph-hint" class="hint hide pop" style="margin-top:5px">Logiciels courants : BrainVision Recorder, OpenBCI GUI, EEGLAB, NetStation</div>
+              <div id="ph-row" class="hide pop" style="display:flex;gap:10px;margin-top:12px">
+                <div style="flex:1"><span class="lbl">Logiciel d'acquisition</span><div class="inp ph" id="ph-sw" style="height:36px;font-size:13.5px">BrainVision Recorder</div></div>
+                <div style="width:130px"><span class="lbl">Version</span><div class="inp ph" id="ph-ver" style="height:36px;font-size:13.5px">ex : 2.2.1</div></div>
+                <div style="width:160px"><span class="lbl">Fréq. échantillonnage</span><div class="inp ph" id="ph-hz" style="height:36px;font-size:13.5px">ex : 500 Hz</div></div>
+              </div>
+              <span class="lbl" style="margin-top:12px">Notes techniques (optionnel)</span>
+              <div class="inp ph" id="ph-notes" style="height:40px;font-size:13px">Informations complémentaires : placement des électrodes, calibration, montage, filtres...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><div class="cursor"><span class="rip"></span><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.5L9.5 19z" fill="#101828" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
+  </div>
+</section>
+
+<!-- ═════════ 5h. Mesures physio : marqueurs LSL ═════════ -->
+<section class="slide" data-seq="lsl" data-step="5">
+  <div class="txt">
+    <span class="kicker reveal"><i data-i="share"></i>Étape 5 · Mesures physio</span>
+    <h2 class="reveal d1">Synchroniser avec des marqueurs LSL</h2>
+    <p class="lead reveal d2">Les marqueurs partent en temps réel vers votre logiciel d'acquisition, via Lab Streaming Layer.</p>
+    <ul class="pts">
+      <li class="reveal d3"><i data-i="code"></i>Un petit relais local (script Python)</li>
+      <li class="reveal d4"><i data-i="layers"></i>Un marqueur par bloc, page, question, réponse</li>
+      <li class="reveal d5"><i data-i="settings"></i>Des noms de marqueurs modifiables</li>
+    </ul>
+  </div>
+  <div class="frame reveal d2">
+    <div class="bar"><i></i><i></i><i></i><span class="url">mindcraft-research.fr/studies/…</span></div>
+    <div class="fb"><div class="app">
+      <aside class="sb SB" data-etapes="lock"></aside>
+      <div class="main">
+        <div class="SH" data-status="Brouillon" data-blocs="5"></div>
+        <div class="TABS" data-act="physio"></div>
+        <div style="height:600px;overflow:hidden;position:relative">
+        <div id="ls-scroll" style="max-width:800px;transition:transform 1.4s cubic-bezier(.4,0,.2,1)">
+          <div class="card" style="padding:16px 22px;margin-bottom:14px">
+            <div style="font-size:15px;font-weight:600;margin-bottom:6px">Marqueurs LSL (Lab Streaming Layer)</div>
+            <div style="font-size:13px;color:var(--g500)">Les marqueurs sont envoyés en temps réel via WebSocket vers un serveur relay local.</div>
+            <div style="font-size:13px;color:var(--g500);margin-bottom:14px">Cela permet la synchronisation avec votre logiciel d'acquisition.</div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div><div style="font-size:14px;font-weight:600">Activer les marqueurs LSL</div><div style="font-size:11.5px;color:var(--g400);margin-top:2px">Nécessite le script relay Python (voir documentation)</div></div>
+              <span class="tg" id="ls-on"></span>
+            </div>
+            <div id="ls-body" class="hide pop">
+              <span class="lbl" style="margin-top:14px">Port WebSocket du relay</span>
+              <div class="inp" style="height:34px;width:180px;font-size:13.5px">12345</div>
+              <div style="font-size:13px;font-weight:600;color:var(--g600);margin:16px 0 4px">Marqueurs globaux (tous les blocs)</div>
+              <div class="hint">Envoyés automatiquement à chaque transition, même sans bloc Tâche.</div>
+              <div class="hint" style="margin-bottom:10px">Exemple : <code style="font-size:11.5px">BLOCK_START idx=3 id=… nom=Attitudes type=QUESTION</code></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 14px">
+                <div class="MK" data-l="Début de l'étude" data-v="STUDY_START"></div><div class="MK" data-l="Fin de l'étude" data-v="STUDY_END"></div>
+                <div class="MK" data-l="Début d'un bloc" data-v="BLOCK_START"></div><div class="MK" data-l="Fin d'un bloc" data-v="BLOCK_END"></div>
+                <div class="MK" data-l="Début d'une page" data-v="PAGE_START"></div><div class="MK" data-l="Fin d'une page" data-v="PAGE_END"></div>
+                <div class="MK" data-l="Affichage question" data-v="Q_SHOW"></div><div class="MK" data-l="Réponse participant" data-v="Q_RESP" data-id="ls-resp"></div>
+              </div>
+              <div style="display:flex;gap:12px;padding:12px 16px;background:rgba(29,158,117,.06);border:1px solid rgba(29,158,117,.15);border-radius:10px;margin-top:14px;font-size:12.5px;color:var(--g700)">
+                <div style="font-size:18px">💡</div><div><b>Les marqueurs des blocs Tâche</b> (fixation, stimulus, réponse, feedback) se règlent dans chaque bloc Tâche.</div></div>
+            </div>
+          </div>
+          <button class="btn pr" id="ls-save" style="width:100%;justify-content:center;height:44px">Enregistrer la configuration</button>
+        </div></div>
+      </div>
+    </div><div class="cursor"><span class="rip"></span><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.5L9.5 19z" fill="#101828" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
+  </div>
+</section>
+
+<!-- ═════════ 6. Lien de participation ═════════ -->
+<section class="slide" data-seq="lien">
+  <div class="txt">
+    <span class="kicker reveal"><i data-i="link"></i>Étape 6</span>
+    <h2 class="reveal d1">Diffuser le lien de participation</h2>
+    <p class="lead reveal d2">La collecte ouverte, le bouton « Lien participation » donne les adresses à envoyer aux participants.</p>
+    <ul class="pts">
+      <li class="reveal d3"><i data-i="world"></i>En ligne, y compris via Prolific</li>
+      <li class="reveal d4"><i data-i="device"></i>En présentiel, sur un poste partagé</li>
+      <li class="reveal d5"><i data-i="eye"></i>Lien d'aperçu pour les collègues</li>
+    </ul>
+  </div>
+  <div class="frame reveal d2">
+    <div class="bar"><i></i><i></i><i></i><span class="url">mindcraft-research.fr/studies/…</span></div>
+    <div class="fb"><div class="app">
+      <aside class="sb SB" data-etapes="collecte"></aside>
+      <div class="main">
+        <div class="SH" data-status="En collecte" data-blocs="5"></div>
+        <div class="TABS" data-act="builder"></div>
+        <div class="bld" style="opacity:.55"><div class="pal"></div><div class="cv"><div class="cvbar"><span class="s"><i data-i="grid"></i>Structure <b>5</b></span></div>
+          <div class="blocks"><div class="blk k-w"><span class="badge bw">Message d'accueil</span><span class="nm">Message d'accueil</span></div><div class="blk k-q"><span class="badge bq">Questionnaire</span><span class="nm">Bloc question "consentement"</span></div><div class="blk k-q"><span class="badge bq">Questionnaire</span><span class="nm">Attitudes envers l'environnement</span></div><div class="blk k-t"><span class="badge bt">Tâche</span><span class="nm">Tâche</span></div></div></div></div>
+        <div class="card hide pop" id="l-pan" style="position:absolute;top:140px;left:32px;width:620px;box-shadow:0 20px 50px rgba(16,24,40,.22);z-index:10">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--g200)"><b>Portail participant</b><i data-i="x" style="color:var(--g400)"></i></div>
+          <div style="padding:16px 18px">
+            <div style="display:flex;gap:10px;margin-bottom:16px"><span class="badge b-blue">• En collecte</span><button class="btn sm danger" style="height:24px">Fermer la collecte</button></div>
+            <div class="LINK" data-t="🌐  URL PASSATION EN LIGNE" data-n="1 poste = 1 participant·e." data-id="l-copy"></div>
+            <div style="font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--g600);margin-bottom:8px">🌍  LIENS PAR LANGUE</div>
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><span style="width:76px;font-size:12px;font-weight:600;color:var(--g600)">Français</span><div class="inp" style="flex:1;height:30px;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--g700)">https://www.mindcraft-research.fr/run/cmx37jyzz?lang=fr</div><button class="btn sm">Copier</button></div>
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><span style="width:76px;font-size:12px;font-weight:600;color:var(--g600)">English</span><div class="inp" style="flex:1;height:30px;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--g700)">https://www.mindcraft-research.fr/run/cmx37jyzz?lang=en</div><button class="btn sm">Copier</button></div>
+            <div style="font-size:12.5px;color:var(--g500);margin:2px 0 16px">La langue est <b>fixée par le lien</b> : le·la participant·e ne la choisit pas.</div>
+            <div class="LINK" data-t="🖥️  URL PASSATION EN PRÉSENTIEL (POSTE PARTAGÉ)" data-q="?kiosk=1" data-n="1 poste = N participant·e·s."></div>
+            <div class="LINK" data-t="👀  LIEN D'APERÇU (POUR RELIRE L'ÉTUDE)" data-n="Montre l'étude, même en brouillon, sans enregistrer de réponses."></div>
+          </div>
+        </div>
+      </div>
+    </div><div class="cursor"><span class="rip"></span><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.5L9.5 19z" fill="#101828" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
+  </div>
+</section>
+
+<!-- ═════════ 7. Cahier de laboratoire ═════════ -->
+<section class="slide" data-seq="cahier">
+  <div class="txt">
+    <span class="kicker reveal"><i data-i="notebook"></i>Étape 7</span>
+    <h2 class="reveal d1">Tenir le cahier de laboratoire</h2>
+    <p class="lead reveal d2">Chaque passation, décision ou incident y est noté. Chaque entrée est datée et ne se modifie plus.</p>
+    <ul class="pts">
+      <li class="reveal d3"><i data-i="tag"></i>Passation, écart, décision, incident, note</li>
+      <li class="reveal d4"><i data-i="robot"></i>Entrées automatiques de la plateforme</li>
+      <li class="reveal d5"><i data-i="pdf"></i>Export en PDF, pour l'article ou l'éthique</li>
+    </ul>
+  </div>
+  <div class="frame reveal d2">
+    <div class="bar"><i></i><i></i><i></i><span class="url">mindcraft-research.fr/studies/…</span></div>
+    <div class="fb"><div class="app">
+      <aside class="sb SB" data-etapes="collecte"></aside>
+      <div class="main">
+        <div class="SH" data-status="En collecte" data-blocs="5"></div>
+        <div class="TABS" data-act="notebook"></div>
+        <div style="max-width:860px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div class="h2">Cahier de laboratoire</div><div style="font-size:13px;color:var(--g500);margin-top:5px" id="n-cnt">2 entrées</div></div><button class="btn sm">Exporter en PDF</button></div>
+          <div class="card" style="padding:16px 18px;margin-top:12px">
+            <div style="display:flex;gap:10px"><div class="inp" style="width:170px;justify-content:space-between">Passation<i data-i="chevron" style="color:var(--g400)"></i></div><div class="inp ph" style="flex:1" id="n-part">Participants concernés (facultatif). Exemple : P12, P15</div></div>
+            <div class="hint" style="margin:8px 0 6px">Déroulé d’une séance : groupe, lieu, nombre de participants, ce qui s’est passé.</div>
+            <div class="inp ta ph" id="n-txt" style="min-height:50px">Exemple : TD groupe 3, salle B12 : 26 étudiants, 2 arrivés en retard ont commencé après la consigne.</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span style="font-size:12px;color:var(--g400)">Une fois ajoutée, l’entrée ne pourra plus être modifiée.</span><button class="btn pr sm" id="n-add">Ajouter l’entrée</button></div>
+          </div>
+          <div style="display:flex;gap:6px;margin:14px 0 12px">
+            <span class="badge b-brand">Toutes</span><span class="badge b-gray">Passation</span><span class="badge b-gray">Écart</span><span class="badge b-gray">Décision</span><span class="badge b-gray">Incident</span><span class="badge b-gray">Note</span><span class="badge b-gray">Automatiques</span>
+          </div>
+          <div class="card hide pop" id="n-new" style="padding:13px 16px;margin-bottom:10px;border-color:var(--brand-border)">
+            <div style="display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--g500)"><span class="badge" style="background:#EFF6FF;color:#1D4ED8">Passation</span>03/12/2026 14:32 · camille · P12, P15</div>
+            <div style="margin-top:8px">TD groupe 3, salle B12 : 26 étudiants.</div>
+          </div>
+          <div class="card" style="padding:13px 16px;margin-bottom:10px">
+            <div style="display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--g500)"><span class="badge b-gray">Automatique</span>02/12/2026 09:15 · camille</div>
+            <div style="margin-top:8px">Statut : Brouillon → En collecte.</div>
+          </div>
+          <div class="card" style="padding:13px 16px">
+            <div style="display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--g500)"><span class="badge b-gray">Automatique</span>01/12/2026 17:48 · camille</div>
+            <div style="margin-top:8px">Préenregistrement verrouillé (modèle OSF Preregistration, empreinte 3f9a 2c1b 7e4d 0a96).</div>
+          </div>
+        </div>
+      </div>
+    </div><div class="cursor"><span class="rip"></span><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.5L9.5 19z" fill="#101828" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
+  </div>
+</section>
+
+<!-- ═════════ 8. Export ═════════ -->
+<section class="slide" data-seq="export">
+  <div class="txt">
+    <span class="kicker reveal"><i data-i="download"></i>Étape 8</span>
+    <h2 class="reveal d1">Exporter les données</h2>
+    <p class="lead reveal d2">L'onglet Export donne les données dans des formats ouverts, prêts pour R, Python ou SPSS.</p>
+    <ul class="pts">
+      <li class="reveal d3"><i data-i="table"></i>CSV, Excel (.xlsx) et format ouvert (.ods)</li>
+      <li class="reveal d4"><i data-i="book"></i>Codebook PDF de toutes les variables</li>
+      <li class="reveal d5"><i data-i="refresh"></i>Structure de l'étude réimportable</li>
+    </ul>
+  </div>
+  <div class="frame reveal d2">
+    <div class="bar"><i></i><i></i><i></i><span class="url">mindcraft-research.fr/studies/…</span></div>
+    <div class="fb"><div class="app">
+      <aside class="sb SB" data-etapes="fin"></aside>
+      <div class="main">
+        <div class="SH" data-status="Archivée" data-blocs="5"></div>
+        <div class="TABS" data-act="export"></div>
+        <div class="h2" style="font-size:20px">Export des données</div>
+        <div style="display:flex;align-items:center;gap:8px;padding:12px 16px;margin:12px 0 16px;border:1px solid var(--g200);border-radius:10px;background:var(--g50);font-size:13.5px;color:var(--g700)"><span class="ck" id="x-ck"></span>Uniquement les participants ayant terminé<span style="color:var(--g500)">(exclut les passations en cours ou abandonnées)</span></div>
+        <div class="XG" data-t="Les réponses aux questionnaires" data-c="CSV|Réponses aux questionnaires (CSV)|x-dl"></div>
+        <div class="XG" data-t="Tout dans un seul fichier" data-c="XLSX|Classeur Excel (.xlsx);ODS|Classeur au format ouvert (.ods)"></div>
+        <div class="XG" data-t="Pour documenter, archiver ou réutiliser l’étude" data-c="PDF|Codebook (PDF);JSON|Structure de l'étude (JSON);ZIP|Structure + fichiers (ZIP)"></div>
+      </div>
+    </div><div class="cursor"><span class="rip"></span><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.5L9.5 19z" fill="#101828" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
+  </div>
+</section>
+
+<!-- ═════════ 9a. Open Science ═════════ -->
+<section class="slide" data-seq="opensci" data-step="9">
+  <div class="txt">
+    <span class="kicker reveal"><i data-i="book"></i>Étape 9 · Open Science</span>
+    <h2 class="reveal d1">Décrire l'étude et ses données</h2>
+    <p class="lead reveal d2">Ces informations vont dans le codebook et préparent le dépôt dans un entrepôt de données.</p>
+    <ul class="pts">
+      <li class="reveal d3"><i data-i="files"></i>Projet, auteurs, licence, période de collecte</li>
+      <li class="reveal d4"><i data-i="circleCheck"></i>Des propositions déduites de l'étude</li>
+      <li class="reveal d5"><i data-i="lock"></i>Le préenregistrement est relié</li>
+    </ul>
+  </div>
+  <div class="frame reveal d2">
+    <div class="bar"><i></i><i></i><i></i><span class="url">mindcraft-research.fr/studies/…</span></div>
+    <div class="fb"><div class="app">
+      <aside class="sb SB" data-etapes="fin"></aside>
+      <div class="main">
+        <div class="SH" data-status="Archivée" data-blocs="5"></div>
+        <div class="TABS" data-act="openscience"></div>
+        <div style="height:600px;overflow:hidden;position:relative">
+        <div id="o-scroll" style="transition:transform 1.4s cubic-bezier(.4,0,.2,1)">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">
+            <div><div class="h2" style="font-size:20px">🔬 Open Science</div><div style="font-size:13px;color:var(--g600);margin-top:4px">Décrivez l'étude et ses données : elles figurent dans le codebook et servent au dépôt.</div></div>
+            <button class="btn sm pr" id="o-add">Ajouter des métadonnées</button>
+          </div>
+          <div class="card" style="padding:12px 16px;margin-bottom:16px;font-size:13px">
+            <div style="display:flex;gap:14px"><span style="width:140px;color:var(--g500);font-weight:500;flex:none">Préenregistrement</span><span>Sur MindCraft research, verrouillé le 03/12/2026 · lien pour relecture anonyme (le lien public n'est pas activé)</span></div>
+            <div style="display:flex;gap:14px;margin-top:4px"><span style="width:140px;flex:none"></span><span><span style="color:var(--brand)">https://www.mindcraft-research.fr/prereg/r8k2xq7mv4tb</span> · <span style="color:var(--brand)">modifier dans l'onglet Préenregistrement</span></span></div>
+          </div>
+          <!-- Vide -->
+          <div id="o-empty" style="text-align:center;padding:36px 20px;color:var(--g500);font-size:14px">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--g300)" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+            <div style="margin-top:8px">Aucune métadonnée renseignée.</div>
+            <div style="font-size:12px;margin-top:4px">Ajoutez le projet, les auteurs, la licence, la période de collecte… MindCraft research propose ce qu'elle peut déduire de l'étude.</div>
+          </div>
+          <!-- Formulaire -->
+          <div id="o-form" class="hide pop">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--g50);border:1px solid var(--g200);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:12.5px;color:var(--g600)">
+              <span>Tous les champs sont facultatifs. Les propositions de MindCraft research sont sous les champs.</span><button class="btn sm" id="o-all">Utiliser les propositions dans les champs vides (5)</button></div>
+            <div class="slbl" style="border:0;padding:0;margin-bottom:8px">Projet de recherche</div>
+            <span class="lbl">Titre du projet</span>
+            <div class="inp ph" id="o-f1" style="height:34px;font-size:13px">Attitudes envers le changement climatique</div>
+            <div class="OSP" id="o-p1" data-t="Attitudes envers le changement climatique"></div>
+            <span class="lbl" style="margin-top:12px">N° d'avis éthique (CER / CPP)</span>
+            <div class="inp ph" id="o-eth" style="height:34px;font-size:13px">Ex. CER-2024-001 ou CPP 24.XX.XX.XXXXX</div>
+            <div class="slbl" style="border:0;padding:0;margin:18px 0 8px">Jeu de données</div>
+            <span class="lbl">Auteurs</span>
+            <div style="display:flex;gap:8px"><div class="inp ph" id="o-a1" style="flex:1;height:34px;font-size:13px">Nom et prénom</div><div class="inp ph" id="o-a2" style="flex:1;height:34px;font-size:13px">Affiliation</div><div class="inp ph" style="flex:1;height:34px;font-size:13px">ORCID (facultatif)</div><button class="btn sm" style="height:34px">✕</button></div>
+            <div id="o-arow2" class="hide pop" style="display:flex;gap:8px;margin-top:8px"><div class="inp" style="flex:1;height:34px;font-size:13px">Jean Dupont</div><div class="inp" style="flex:1;height:34px;font-size:13px">Université de Lorvane</div><div class="inp ph" style="flex:1;height:34px;font-size:13px">ORCID (facultatif)</div><button class="btn sm" style="height:34px">✕</button></div>
+            <div class="OSP" id="o-p2" data-t="Camille Martin (Université de Lorvane) ; Jean Dupont (Université de Lorvane)"></div>
+            <span class="lbl" style="margin-top:12px">Contact</span>
+            <div style="display:flex;gap:8px"><div class="inp ph" id="o-c1" style="flex:1;height:34px;font-size:13px">Nom</div><div class="inp ph" id="o-c2" style="flex:1;height:34px;font-size:13px">E-mail</div></div>
+            <div class="OSP" id="o-p3" data-t="Camille Martin · camille@exemple.fr"></div>
+            <span class="lbl" style="margin-top:12px">Discipline</span>
+            <div class="inp ph" id="o-d" style="height:34px;font-size:13px"></div>
+            <div class="OSP" id="o-p4" data-t="Psychologie sociale (d'après votre profil)"></div>
+            <span class="lbl" style="margin-top:12px">Licence des données</span>
+            <div class="hint" style="margin-bottom:6px">Elle dit ce que les autres ont le droit de faire de vos données.</div>
+            <div class="inp" id="o-lic" style="height:34px;font-size:13px;justify-content:space-between;width:320px"><span id="o-licv">— Choisir —</span><i data-i="chevron" style="color:var(--g400)"></i></div>
+            <span class="lbl" style="margin-top:12px">Période de collecte</span>
+            <div style="display:flex;gap:8px;width:420px"><div class="inp ph" id="o-d1" style="flex:1;height:34px;font-size:13px">jj/mm/aaaa</div><div class="inp ph" style="flex:1;height:34px;font-size:13px">jj/mm/aaaa</div></div>
+            <div class="OSP" id="o-p5" data-t="du 04/12/2026 (collecte en cours)"></div>
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px"><button class="btn sm">Annuler</button><button class="btn sm pr" id="o-save">Enregistrer</button></div>
+          </div>
+          <!-- Vue après enregistrement -->
+          <div id="o-view" class="hide pop" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div class="card" style="padding:14px 16px;font-size:13px"><div class="itag" style="margin-bottom:8px">Projet</div>
+              <div class="OSR" data-l="Titre du projet" data-v="Attitudes envers le changement climatique"></div>
+              <div class="OSR" data-l="N° d'avis éthique (CER / CPP)" data-v="CER-2026-014"></div></div>
+            <div class="card" style="padding:14px 16px;font-size:13px"><div class="itag" style="margin-bottom:8px">Jeu de données</div>
+              <div class="OSR" data-l="Auteurs" data-v="Camille Martin ; Jean Dupont"></div>
+              <div class="OSR" data-l="Contact" data-v="Camille Martin &lt;camille@exemple.fr&gt;"></div>
+              <div class="OSR" data-l="Discipline" data-v="Psychologie sociale"></div>
+              <div class="OSR" data-l="Licence" data-v="CC-BY 4.0"></div>
+              <div class="OSR" data-l="Période de collecte" data-v="04/12/2026 – en cours"></div></div>
+          </div>
+        </div></div>
+      </div>
+    </div><div class="cursor"><span class="rip"></span><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.5L9.5 19z" fill="#101828" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
+  </div>
+</section>
+
+<!-- ═════════ 9. Dépôt ═════════ -->
+<section class="slide" data-seq="depot">
+  <div class="txt">
+    <span class="kicker reveal"><i data-i="archive"></i>Étape 9</span>
+    <h2 class="reveal d1">Préparer le dépôt des données</h2>
+    <p class="lead reveal d2">Dans l'onglet Open Science, une archive (.zip) rassemble tout ce qu'il faut déposer dans un entrepôt.</p>
+    <ul class="pts">
+      <li class="reveal d3"><i data-i="files"></i>Données, codebook, préenregistrement, README</li>
+      <li class="reveal d4"><i data-i="user"></i>Participants renommés P001, P002…</li>
+      <li class="reveal d5"><i data-i="building"></i>Recherche Data Gouv, Nakala ou Zenodo</li>
+    </ul>
+  </div>
+  <div class="frame reveal d2">
+    <div class="bar"><i></i><i></i><i></i><span class="url">mindcraft-research.fr/studies/…</span></div>
+    <div class="fb"><div class="app">
+      <aside class="sb SB" data-etapes="fin"></aside>
+      <div class="main">
+        <div class="SH" data-status="Archivée" data-blocs="5"></div>
+        <div class="TABS" data-act="openscience"></div>
+        <div style="height:600px;overflow:hidden;position:relative">
+        <div id="d-scroll" style="transition:transform 1.2s cubic-bezier(.4,0,.2,1)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><div class="h2" style="font-size:20px">🔬 Open Science</div><button class="btn sm">Modifier</button></div>
+          <div class="card" style="padding:18px 20px">
+            <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:600;font-size:16px">Préparer le dépôt</div><button class="btn sm">Replier</button></div>
+            <div style="font-weight:600;margin:14px 0 4px">1. Fichiers</div>
+            <div class="DF" data-f="donnees_questionnaires.csv|48 Ko|Réponses aux questionnaires : une ligne par participant.;codebook.pdf|96 Ko|Codebook : description de l’étude et de chaque variable.;preenregistrement.pdf|71 Ko|Préenregistrement verrouillé sur MindCraft research.;cahier_de_labo.pdf|39 Ko|Cahier de laboratoire : historique daté de l’étude.;structure_etude.json|22 Ko|Structure complète de l’étude (blocs, questions, plan).;README.md|4 Ko|Ce fichier : description du jeu de données."></div>
+            <div style="font-weight:600;margin:16px 0 8px">2. Données</div>
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;font-size:13.5px"><span class="ck on">✓</span>Uniquement les participants ayant terminé</div>
+            <div style="display:flex;gap:8px;align-items:center;font-size:13.5px"><span class="ck" id="d-ps"></span>Remplacer les identifiants des participants par des numéros (P001, P002…), les mêmes dans tous les fichiers.</div>
+            <div style="font-weight:600;margin:16px 0 4px">3. README</div>
+            <div class="hint">Le README décrit le jeu de données pour ceux qui le réutiliseront.</div>
+            <div style="font-weight:600;margin:16px 0 8px">4. Vérifier et télécharger</div>
+            <div style="display:flex;justify-content:space-between;align-items:center"><span class="hint">6 fichiers dans l’archive.</span><button class="btn pr sm" id="d-dl">Télécharger l’archive (.zip)</button></div>
+            <div id="d-ok" class="hide pop" style="margin-top:10px;font-size:13px;color:#0f766e">Archive « depot_etude-pilote_2026-12-03.zip » téléchargée. Déposez-la sur l’entrepôt de votre choix (ci-dessous).</div>
+          </div>
+          <div class="card" style="padding:18px 20px;margin-top:14px">
+            <div style="font-weight:600;font-size:16px;margin-bottom:10px">Déposer</div>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:13.5px">
+              <div><b style="color:var(--brand)">Recherche Data Gouv</b><span style="color:var(--g600)"> — L’entrepôt national français des données de recherche.</span></div>
+              <div><b style="color:var(--brand)">Nakala</b><span style="color:var(--g600)"> — L’entrepôt d’Huma-Num (CNRS) pour les sciences humaines et sociales.</span></div>
+              <div><b style="color:var(--brand)">Zenodo</b><span style="color:var(--g600)"> — Entrepôt généraliste international (CERN).</span></div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </div><div class="cursor"><span class="rip"></span><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.5L9.5 19z" fill="#101828" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
+  </div>
+</section>
+
+<!-- ═════════ 10. Fin ═════════ -->
+<section class="slide" data-seq="fin" style="align-items:center;justify-content:center;gap:80px;padding-top:0">
+  <div style="width:560px">
+    <span class="kicker reveal"><i data-i="refresh"></i>Le cycle complet</span>
+    <h2 class="reveal d1" style="font-family:var(--head);font-size:48px;line-height:1.1;letter-spacing:-.02em;margin:22px 0 16px">Toute l'étude au même endroit</h2>
+    <p class="reveal d2" style="font-size:19px;line-height:1.55;color:var(--g600)">Du préenregistrement au dépôt des données, chaque étape laisse une trace datée. Les données sont prêtes à partager.</p>
+    <div class="reveal d3" style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap">
+      <span class="chip"><b><i data-i="world"></i></b>www.mindcraft-research.fr</span>
+      <span class="chip"><b><i data-i="code"></i></b>Libre, sous licence AGPL v3</span>
+    </div>
+    <button class="btn go reveal d4" onclick="go(1)" style="cursor:pointer"><i data-i="refresh"></i>Revoir depuis le début</button>
+  </div>
+  <div class="cycle reveal d2" id="cycle"><div class="ring"></div>
+    <div class="ctr"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" class="flask" style="background:linear-gradient(135deg,#4F46E5,#6366F1);border-radius:12px;padding:8px;box-sizing:content-box"></svg><b>MindCraft Research</b><span>une étude, de bout en bout</span></div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="pbar" id="pbar"></div>
+  <div class="steps" id="steps"></div>
+  <div class="ctl">
+    <button id="prev"><i data-i="arrowL"></i>Précédent</button>
+    <button id="play"><i data-i="play"></i><span>Lecture auto</span></button>
+    <button id="next" class="pr">Suivant<i data-i="arrowR"></i></button>
+  </div>
+</footer>
+
+</div></div>
+
+<script>
+/* ── Icônes Tabler (tracés d'origine, licence MIT) ─────────────── */
+const I = {
+  arrowL:'<path d="M5 12l14 0"/><path d="M5 12l6 6"/><path d="M5 12l6 -6"/>',
+  arrowR:'<path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/>',
+  play:'<path d="M7 4v16l13 -8z"/>',
+  pause:'<path d="M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z"/><path d="M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z"/>',
+  userPlus:'<path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M16 19h6"/><path d="M19 16v6"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4"/>',
+  user:'<path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/>',
+  users:'<path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/>',
+  folderPlus:'<path d="M12 19h-7a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2h4l3 3h7a2 2 0 0 1 2 2v3.5"/><path d="M16 19h6"/><path d="M19 16v6"/>',
+  folder:'<path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"/>',
+  filePlus:'<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/><path d="M12 11l0 6"/><path d="M9 14l6 0"/>',
+  file:'<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/><path d="M9 9l1 0"/><path d="M9 13l6 0"/><path d="M9 17l6 0"/>',
+  files:'<path d="M15 3v4a1 1 0 0 0 1 1h4"/><path d="M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2z"/><path d="M16 17v2a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2"/>',
+  clip:'<path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><path d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M9 12h6"/><path d="M9 16h6"/>',
+  lock:'<path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/>',
+  shield:'<path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/><path d="M9 12l2 2l4 -4"/>',
+  mail:'<path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z"/><path d="M3 7l9 6l9 -6"/>',
+  grid:'<path d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M14 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/>',
+  share:'<path d="M6 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M18 6m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M18 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M8.7 10.7l6.6 -3.4"/><path d="M8.7 13.3l6.6 3.4"/>',
+  plus:'<path d="M12 5l0 14"/><path d="M5 12l14 0"/>',
+  upload:'<path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 9l5 -5l5 5"/><path d="M12 4l0 12"/>',
+  download:'<path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/>',
+  copy:'<path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z"/><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"/>',
+  trash:'<path d="M4 7l16 0"/><path d="M10 11l0 6"/><path d="M14 11l0 6"/><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"/><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"/>',
+  link:'<path d="M9 15l6 -6"/><path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .463"/><path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"/>',
+  eye:'<path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"/>',
+  list:'<path d="M13 5h8"/><path d="M13 9h5"/><path d="M13 15h8"/><path d="M13 19h5"/><path d="M3 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/><path d="M3 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z"/>',
+  layers:'<path d="M12 4l-8 4l8 4l8 -4l-8 -4"/><path d="M4 12l8 4l8 -4"/><path d="M4 16l8 4l8 -4"/>',
+  msg:'<path d="M8 9h8"/><path d="M8 13h6"/><path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12z"/>',
+  photo:'<path d="M15 8h.01"/><path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12z"/><path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5"/><path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3"/>',
+  branch:'<path d="M7 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M7 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M7 8l0 8"/><path d="M7 8a4 4 0 0 0 4 4h2a4 4 0 0 0 4 -4"/>',
+  circleCheck:'<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M9 12l2 2l4 -4"/>',
+  settings:'<path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/>',
+  up:'<path d="M12 5l0 14"/><path d="M18 11l-6 -6"/><path d="M6 11l6 -6"/>',
+  down:'<path d="M12 5l0 14"/><path d="M18 13l-6 6"/><path d="M6 13l6 6"/>',
+  x:'<path d="M18 6l-12 12"/><path d="M6 6l12 12"/>',
+  chevron:'<path d="M6 9l6 6l6 -6"/>',
+  check:'<path d="M5 12l5 5l10 -10"/>',
+  world:'<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/>',
+  device:'<path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10z"/><path d="M7 20h10"/><path d="M9 16v4"/><path d="M15 16v4"/>',
+  notebook:'<path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-11a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1m3 0v18"/><path d="M13 8l2 0"/><path d="M13 12l2 0"/>',
+  tag:'<path d="M7.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3z"/>',
+  robot:'<path d="M6 6a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -4"/><path d="M12 2v2"/><path d="M9 12v9"/><path d="M15 12v9"/><path d="M5 16l4 -2"/><path d="M15 14l4 2"/><path d="M9 18h6"/><path d="M10 8v.01"/><path d="M14 8v.01"/>',
+  pdf:'<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M5 12v-7a2 2 0 0 1 2 -2h7l5 5v4"/><path d="M5 18h1.5a1.5 1.5 0 0 0 0 -3h-1.5v6"/><path d="M17 18h2"/><path d="M20 15h-3v6"/><path d="M11 15v6h1a2 2 0 0 0 2 -2v-2a2 2 0 0 0 -2 -2h-1z"/>',
+  table:'<path d="M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14z"/><path d="M3 10h18"/><path d="M10 3v18"/>',
+  book:'<path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/>',
+  refresh:'<path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/>',
+  archive:'<path d="M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10"/><path d="M10 12l4 0"/>',
+  building:'<path d="M3 21l18 0"/><path d="M3 10l18 0"/><path d="M5 6l7 -3l7 3"/><path d="M4 10l0 11"/><path d="M20 10l0 11"/><path d="M8 14l0 3"/><path d="M12 14l0 3"/><path d="M16 14l0 3"/>',
+  code:'<path d="M7 8l-4 4l4 4"/><path d="M17 8l4 4l-4 4"/><path d="M14 4l-4 16"/>',
+  clock:'<path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M12 7v5l3 3"/>',
+  logout:'<path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2"/><path d="M9 12h12l-3 -3"/><path d="M18 15l3 -3"/>'
+};
+const ico = n => `<svg class="ti" viewBox="0 0 24 24">${I[n]||''}</svg>`;
+
+/* Logo MindCraft Research (fiole) */
+const FLASK = '<path d="M9 3.5h6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M10 3.5v5.8L4.8 19.1a1.6 1.6 0 0 0 1.45 2.4h11.5a1.6 1.6 0 0 0 1.45-2.4L14 9.3V3.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="rgba(255,255,255,0.06)"/><path d="M7.2 15.2h9.6l2.1 4a1.6 1.6 0 0 1-1.45 2.3h-11a1.6 1.6 0 0 1-1.45-2.3z" fill="rgba(255,255,255,0.32)"/><circle cx="10.3" cy="19.4" r=".95" fill="#fff"/><circle cx="13.7" cy="18.1" r=".7" fill="rgba(255,255,255,.85)"/><circle cx="12.4" cy="16.7" r=".5" fill="rgba(255,255,255,.85)"/>';
+
+/* ── Gabarits répétés ──────────────────────────────────────────── */
+function sidebar(el){
+  const mode = el.dataset.etapes;
+  let et = '';
+  if (mode){
+    const d = {
+      prereg:[['','1','Préenregistrement','Non commencé','r-e1'],['','2','Conception','En cours · modifiée le 03/12'],['','3','Collecte','Pas commencée'],['','4','Science ouverte','Dépôt à faire']],
+      lock:[['f','✓','Préenregistrement','Verrouillé le 03/12'],['','2','Conception','En cours · modifiée le 03/12'],['','3','Collecte','Pas commencée'],['','4','Science ouverte','Dépôt à faire']],
+      collecte:[['f','✓','Préenregistrement','Verrouillé le 03/12'],['f','✓','Conception','Version enregistrée le 04/12'],['','3','Collecte','En collecte (12/60)'],['','4','Science ouverte','Dépôt à faire']],
+      fin:[['f','✓','Préenregistrement','Verrouillé le 03/12'],['f','✓','Conception','Version enregistrée le 04/12'],['f','✓','Collecte','Terminée · 58 ayant terminé'],['','4','Science ouverte','Dépôt à faire']]
+    }[mode];
+    et = '<div class="av"><div class="h">Avancement de l’étude</div>' + d.map(r=>`<div class="et ${r[0]}" ${r[4]?`id="${r[4]}"`:''}><span class="p">${r[1]}</span><span><span class="t1">${r[2]}</span><span class="t2">${r[3]}</span></span></div>`).join('') + '</div>';
+  }
+  el.innerHTML = `<div class="logo"><span class="lmk"><svg width="16" height="16" viewBox="0 0 24 24" fill="none">${FLASK}</svg></span><span class="lname">MindCraft<small>research</small></span></div>
+  <nav><div class="it">${ico('grid')}Projets</div></nav>${et}
+  <div class="foot"><span class="a">C</span>camille${ico('logout')}</div>`;
+}
+function studyHeader(el){
+  const st = el.dataset.status, coll = st==='En collecte';
+  const col = {Brouillon:'var(--g600)','En collecte':'#1D4ED8','Archivée':'#C2410C'}[st];
+  el.className='sh'; if(coll){ el.style.flexDirection='column'; el.style.gap='12px'; }
+  el.innerHTML = `<div><div class="back">← Attitudes envers le changement climatique</div><h1>Étude pilote — Attitudes climatiques</h1><div class="meta">v1 · ${el.dataset.blocs} blocs</div></div>
+  <div class="r">${coll?'<button class="btn sm">Terminer la collecte</button>':''}<span class="stsel ${coll?'coll':''}" style="${coll?'':'background:none;color:'+col}">• ${st} ${ico('chevron')}</span><button class="btn sm" id="${el.closest('.slide').dataset.seq}-lien">Lien participation</button><button class="btn sm">Prévisualiser</button><button class="btn sm red">🧹 Réinitialiser les données</button></div>`;
+}
+function tabs(el){
+  const a = el.dataset.act, s = el.closest('.slide').dataset.seq;
+  const t = (k,l)=>`<span class="tab ${a===k?'act':''}" id="${s}-t-${k}">${l}</span>`;
+  el.className='tabs';
+  el.innerHTML = t('prereg','Préenregistrement')+'<span class="tsep"></span>'+t('builder','Constructeur')+t('design','Design')+t('format','Mise en forme et langues')+t('physio','Mesures physio')+'<span class="tsep"></span>'+t('notebook','Cahier de labo')+'<span class="tsep"></span>'+t('export','Export')+t('openscience','Open Science');
+}
+function linkGroup(el){
+  el.innerHTML = `<div style="font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--g600);margin-bottom:8px">${el.dataset.t}</div>
+  <div style="display:flex;gap:8px"><div class="inp" style="flex:1;height:34px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--g700)">https://www.mindcraft-research.fr/run/cmx37jyzz${el.dataset.q||''}</div><button class="btn sm" ${el.dataset.id?`id="${el.dataset.id}"`:''}>Copier</button><button class="btn sm">Ouvrir</button></div>
+  <div style="font-size:12.5px;color:var(--g500);margin:6px 0 16px"><b>${el.dataset.n}</b></div>`;
+}
+function exportGroup(el){
+  el.innerHTML = `<div style="font-family:var(--head);font-weight:600;font-size:16px;margin:4px 0 10px">${el.dataset.t}</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px">${el.dataset.c.split(';').map(c=>{const [x,l,id]=c.split('|');return `<div class="card" style="padding:14px 16px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:11px;font-weight:700;color:var(--brand);background:var(--brand-pale);border-radius:5px;padding:3px 7px">${x}</span><span style="font-weight:600;font-size:13.5px">${l}</span></div><button class="btn pr sm" style="align-self:flex-start" ${id?`id="${id}"`:''}>${ico('download')}<span>Télécharger</span></button></div>`}).join('')}</div>`;
+}
+function depotFiles(el){
+  el.innerHTML = el.dataset.f.split(';').map(f=>{const [n,t,d]=f.split('|');return `<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--g100)"><span class="ck on">✓</span><div style="flex:1"><div style="font-size:13.5px;font-weight:600">${n}<span style="font-weight:400;color:var(--g400);margin-left:8px;font-size:12px">${t}</span></div><div style="font-size:12.5px;color:var(--g500)">${d}</div></div><button class="btn sm">Aperçu</button><button class="btn sm">Remplacer</button></div>`}).join('');
+}
+document.querySelectorAll('.SB').forEach(sidebar);
+document.querySelectorAll('.SH').forEach(studyHeader);
+document.querySelectorAll('.TABS').forEach(tabs);
+document.querySelectorAll('.LINK').forEach(linkGroup);
+document.querySelectorAll('.XG').forEach(exportGroup);
+document.querySelectorAll('.DF').forEach(depotFiles);
+const PALHTML = document.querySelector('.slide[data-seq="constructeur"] .pal').outerHTML;
+document.querySelectorAll('.PAL').forEach(e=>e.outerHTML=PALHTML);
+document.querySelectorAll('.QI').forEach(e=>{ e.className=e.className.replace('QI','qi'); e.innerHTML=`<span class="hd">⋮⋮</span><div style="flex:1"><div style="display:flex;gap:8px;align-items:center"><code>${e.dataset.c}</code><span class="ty">${e.dataset.t}</span><span class="ob">obligatoire</span></div><div class="tx">${e.dataset.x}</div></div><button class="btn sm">Modifier</button><button class="btn sm danger">Supprimer</button>`; });
+const COLS={purple:['#EEEDFE','#3C3489'],teal:['#E1F5EE','#085041'],coral:['#FAECE7','#712B13'],amber:['#FAEEDA','#633806'],blue:['#E6F1FB','#0C447C'],gray:['#F1EFE8','#444441']};
+document.querySelectorAll('.slide').forEach(sl=>{ let n=0; sl.querySelectorAll('.PH').forEach(e=>{ if(e.previousElementSibling&&!e.previousElementSibling.classList.contains('ph')&&!e.previousElementSibling.classList.contains('PH')) n=0; n++; const [c,l,nm]=e.dataset.p.split('|'); const [bg,fg]=COLS[c]; e.className='ph'; e.innerHTML=`<span class="n">${n}</span><span class="bd" style="background:${bg};color:${fg}">${l}</span>${nm&&nm!==l?`<span style="color:var(--g700)">${nm}</span>`:''}<span class="ac"><span>⚙</span><span>▲</span><span>▼</span><span>✕</span></span>`; }); });
+document.querySelectorAll('.ADD').forEach(e=>{ e.className='addg'; e.innerHTML=e.dataset.a.split(';').map(x=>{const [c,l,d]=x.split('|');const [bg,fg]=COLS[c];return `<div style="border-color:${bg}"><b style="color:${fg}">${l}</b><span>${d}</span></div>`}).join(''); });
+document.querySelectorAll('i[data-i]').forEach(e=>e.innerHTML=ico(e.dataset.i));
+document.querySelectorAll('svg.flask').forEach(s=>s.innerHTML=FLASK);
+document.querySelectorAll('.MK').forEach(e=>{e.className='mk';e.innerHTML='<label>'+e.dataset.l+'</label><div class="inp"'+(e.dataset.id?' id="'+e.dataset.id+'"':'')+'>'+e.dataset.v+'</div>'});
+document.querySelectorAll('.OSP').forEach(e=>{e.className='osp';e.innerHTML='<span><b>Proposition de MindCraft research :</b> '+e.dataset.t+'</span><button class="btn sm">Utiliser</button>'});
+document.querySelectorAll('.OSR').forEach(e=>{e.className='osr';const l=document.createElement('span'),v=document.createElement('span');l.textContent=e.dataset.l;v.textContent=e.dataset.v;e.replaceChildren(l,v)});
+document.querySelectorAll('svg.flask0').forEach(s=>s.innerHTML=FLASK);
+
+/* Cycle final */
+(function(){
+  const c = document.getElementById('cycle');
+  const n = [['userPlus','Compte'],['folderPlus','Projet'],['filePlus','Étude'],['clip','Préenregistrement'],['grid','Constructeur'],['link','Lien'],['notebook','Cahier'],['download','Export'],['archive','Dépôt']];
+  n.forEach(([i,l],k)=>{const a=-Math.PI/2+k*2*Math.PI/n.length, R=220;
+    const d=document.createElement('div');d.className='node';d.style.left=(280+R*Math.cos(a))+'px';d.style.top=(280+R*Math.sin(a))+'px';
+    d.innerHTML=`<i>${ico(i)}</i>${l}`;c.appendChild(d);});
+})();
+
+/* ── Scénarios animés ──────────────────────────────────────────── */
+const SEQ = {
+  physio:[['wait',900],['click','#ph-on'],['cls','#ph-on','on'],['show','#ph-body'],['wait',900],['click','#ph-tool'],['show','#ph-menu'],['wait',500],['click','#ph-eeg'],['set','#ph-toolv','EEG (Électroencéphalographie)'],['show','#ph-hint','#ph-menu'],['show','#ph-row'],['type','#ph-sw','BrainVision Recorder',35],['type','#ph-ver','1.25',60],['type','#ph-hz','500 Hz',60],['type','#ph-notes','64 électrodes, système 10-20, référence Cz.',30],['wait',2500]],
+  lsl:[['wait',900],['click','#ls-on'],['cls','#ls-on','on'],['show','#ls-body'],['wait',1400],['scroll','#ls-scroll',-180],['wait',1500],['type','#ls-resp','RESPONSE',70],['wait',600],['click','#ls-save'],['toast','Configuration physio enregistrée'],['wait',2600]],
+  langues:[['wait',900],['click','#m-115'],['uncls','#m-100','pr'],['cls','#m-115','pr'],['css','#m-q','fontSize','16px'],['wait',500],['click','#m-sw'],['css','#m-swc','background','#4F46E5'],['set','#m-hex','#4F46E5'],['uncls','#m-hex','ph'],['css','#m-opt','borderColor','#4F46E5'],['css','#m-opt','background','#EEF2FF'],['css','#m-dot','borderColor','#4F46E5'],['css','#m-dot','background','#4F46E5'],['uncls','#m-save','dis'],['wait',700],['click','#m-save'],['cls','#m-save','dis'],['toast','Mise en forme enregistrée'],['wait',1200],['scroll','#m-scroll',-480],['wait',1600],['click','#l-add'],['show','#l-menu'],['wait',600],['click','#l-en'],['show','#l-tr','#l-menu,#l-empty'],['show','#l-info'],['set','#l-save','Enregistrer'],['uncls','#l-save','dis'],['cls','#l-save','pr'],['wait',700],
+    ['type','#l-t1','Welcome',50],['set','#l-cnt','1/46'],['set','#l-n','1 / 46'],['set','#l-pct','2 %'],['css','#l-bar','width','2%'],
+    ['type','#l-t2','Thank you for taking part in this study.',30],['set','#l-cnt','2/46'],['set','#l-n','2 / 46'],['set','#l-pct','4 %'],['css','#l-bar','width','4%'],['wait',600],
+    ['click','#l-imp'],['toast','44 traductions importées. Pensez à enregistrer.'],['set','#l-t3','Humans are abusing the environment.'],['set','#l-cnt','46/46'],['set','#l-n','46 / 46'],['set','#l-pct','100 %'],['css','#l-bar','width','100%'],['css','#l-bar','background','#059669'],['show','#l-okk','#l-warn'],['wait',1600],
+    ['click','#l-save'],['set','#l-save','Enregistré'],['uncls','#l-save','pr'],['cls','#l-save','dis'],['show','#l-info2','#l-info'],['set','#langues-t-format','Mise en forme et langues · 2'],['toast','Traductions enregistrées — lien par langue disponible dans « Lien participation »'],['wait',3200]],
+  opensci:[['wait',900],['click','#o-add'],['show','#o-form','#o-empty,#o-add'],['wait',1300],['click','#o-all'],
+    ['set','#o-f1','Attitudes envers le changement climatique'],['uncls','#o-f1','ph'],['set','#o-a1','Camille Martin'],['uncls','#o-a1','ph'],['set','#o-a2','Université de Lorvane'],['uncls','#o-a2','ph'],['show','#o-arow2'],
+    ['set','#o-c1','Camille Martin'],['uncls','#o-c1','ph'],['set','#o-c2','camille@exemple.fr'],['uncls','#o-c2','ph'],['set','#o-d','Psychologie sociale'],['set','#o-d1','04/12/2026'],['uncls','#o-d1','ph'],
+    ['show','','#o-p1,#o-p2,#o-p3,#o-p4,#o-p5'],['wait',500],['type','#o-eth','CER-2026-014'],['scroll','#o-scroll',-300],['wait',1500],['click','#o-lic'],['set','#o-licv','CC-BY 4.0 (recommandée)'],['wait',600],['click','#o-save'],
+    ['show','#o-view','#o-form'],['set','#o-add','Modifier'],['show','#o-add'],['scroll','#o-scroll',0],['wait',3500]],
+
+  intro:[['wait',5000]],
+  compte:[['wait',900],['type','#c-user','camille'],['type','#c-mail','camille@exemple.fr'],['type','#c-pw','••••••••••',40],['type','#c-pw2','••••••••••',40],['click','#c-btn'],['show','#c-ok','#c-form'],['wait',2600]],
+  projet:[['wait',900],['click','#p-new'],['show','#p-modal'],['type','#p-name','Attitudes envers le changement climatique'],['type','#p-desc','Projet de thèse en psychologie sociale'],['set','#p-cnt','38 / 500'],['click','#p-create'],['show','#p-list','#p-modal,#p-empty'],['set','#p-sub','1 projet au total'],['wait',2600]],
+  etude:[['wait',900],['click','#e-new'],['show','#e-modal'],['type','#e-name','Étude pilote — Attitudes climatiques'],['click','#e-create'],['show','#e-row','#e-modal,#e-empty'],['toast','Étude "Étude pilote — Attitudes climatiques" créée !'],['set','#e-act','Étude "Étude pilote — Attitudes climatiques" créée'],['wait',900],['click','#e-open'],['wait',2000]],
+  prereg:[['wait',900],['click','#prereg-t-prereg'],['tab','prereg','prereg'],['show','#r-panel','#r-builder'],['wait',1200],['scroll','#r-scroll',-250],['wait',1500],['type','#r-hyp','H1 : le message de gain rend l’attitude envers l’environnement plus favorable.',22],['scroll','#r-scroll',-530],['wait',1500],['click','#r-lock'],['show','#r-dlg'],['wait',1200],['click','#r-mail'],['cls','#r-mail','on','✓'],['wait',500],['click','#r-ck'],['cls','#r-ck','on','✓'],['uncls','#r-go','dis'],['wait',400],['click','#r-go'],['set','#r-go','Verrouillage…'],['wait',800],['show','','#r-dlg'],['show','#r-locked','#r-draft'],['scroll','#r-scroll',0],['set','#r-state','<b style="color:#0f766e">Verrouillé</b>'],['set','#r-pdf','PDF'],['show','#r-pdfa'],['etape','#r-e1','Verrouillé le 03/12'],['toast','Préenregistrement verrouillé'],['wait',3500]],
+  constructeur:[['wait',1000],['click','#b-task'],['show','#b-new'],['set','#b-n','4'],['toast','Bloc ajouté'],['wait',2600]],
+  lien:[['wait',900],['click','#lien-lien'],['show','#l-pan'],['wait',800],['click','#l-copy'],['toast','Copié !'],['wait',2600]],
+  cahier:[['wait',900],['type','#n-part','P12, P15'],['type','#n-txt','TD groupe 3, salle B12 : 26 étudiants.'],['click','#n-add'],['show','#n-new'],['set','#n-cnt','3 entrées'],['toast','Entrée ajoutée'],['wait',2600]],
+  export:[['wait',900],['click','#x-ck'],['cls','#x-ck','on','✓'],['click','#x-dl'],['set','#x-dl span','Génération…'],['wait',1100],['set','#x-dl span','Télécharger'],['wait',2400]],
+  depot:[['wait',900],['click','#d-ps'],['cls','#d-ps','on','✓'],['wait',400],['scroll','#d-scroll',-250],['wait',1300],['click','#d-dl'],['show','#d-ok'],['wait',3000]],
+  questionnaire:[['wait',1000],['click','#q-add'],['show','#q-form','#q-insp'],['click','#q-type'],['show','#q-menu'],['wait',500],['move','#q-opt'],['cls','#q-opt','hl'],['wait',300],['click','#q-opt'],['show','','#q-menu'],['set','#q-type-v','Échelle de Likert'],['set','#q-desc','Échelle de N points pour évaluer un accord ou une intensité. Pour une batterie de plusieurs items sur la même échelle, utilisez la Matrice Likert.'],['show','#q-likert'],['type','#q-code','ATT1',70],['type','#q-text','Le changement climatique est une menace pour ma région.',22],['click','#q-req'],['cls','#q-req','on'],['click','#q-save'],['show','#q-insp','#q-form'],['show','#q-new'],['set','#q-n','3'],['toast','Question enregistrée'],['wait',3000]],
+  tache:[['wait',2600],['click','#t-tab2'],['cls','#t-tab2','act'],['uncls','#t-tab1','act'],['show','#t-seq','#t-struct'],['wait',4000]],
+  vueq:[['wait',900],['click','#v-l6'],['cls','#v-l6','on'],['click','#v-c2'],['cls','#v-c2','on'],['click','#v-n1'],['show','#v-p2','#v-p1'],['css','#v-prog','width','55%'],['set','#v-pct','55%'],['click','#v-slk'],['css','#v-slk','left','78%'],['css','#v-slf','width','78%'],['move','#v-slk'],['wait',300],['click','#v-b1'],['cls','#v-b1','on'],['click','#v-n2'],['show','#v-p3','#v-p2'],['css','#v-prog','width','80%'],['set','#v-pct','80%'],['click','#v-m1'],['cls','#v-m1','on'],['click','#v-m2'],['cls','#v-m2','on'],['click','#v-m3'],['cls','#v-m3','on'],['wait',2500]],
+  vuet:[['wait',2500],['click','#k-go'],['nocursor'],['show','#k-fix','#k-start'],['show','#k-count'],['css','#k-prog','width','12.5%'],
+    ['show','#k-w1','#k-fix'],['wait',300],['key','F'],['show','#k-ok','#k-w1'],['wait',200],['show','#k-blank','#k-ok'],
+    ['show','#k-fix','#k-blank'],['css','#k-prog','width','25%'],['show','#k-w2','#k-fix'],['wait',400],['key','J'],['show','#k-ok','#k-w2'],['wait',200],['show','#k-blank','#k-ok'],
+    ['show','#k-fix','#k-blank'],['css','#k-prog','width','37.5%'],['show','#k-w3','#k-fix'],['wait',200],['key','J'],['show','#k-ko','#k-w3'],['wait',800],['show','#k-blank','#k-ko'],['show','#k-fix','#k-blank'],['wait',1500]],
+  fin:[['wait',6000]]
+};
+
+const slides=[...document.querySelectorAll('.slide')];
+const ORIG = slides.map(s=>s.querySelector('.fb')?.innerHTML);
+let cur=-1, token=0, playing=false, autoTimer=null;
+const stage=document.getElementById('stage');
+let S=1;
+function fit(){S=Math.min(innerWidth/1640,innerHeight/940);stage.style.transform=`scale(${S})`}
+addEventListener('resize',fit);fit();
+
+/* Barre d'étapes */
+const LBL=['Compte','Projet','Étude','Préenregistrement','Constructeur','Lien','Cahier','Export','Dépôt'];
+const stepsEl=document.getElementById('steps');
+LBL.forEach((l,k)=>{ if(k) stepsEl.insertAdjacentHTML('beforeend','<span class="ln"></span>');
+  const b=document.createElement('button');b.className='st';b.innerHTML=`<b>${k+1}</b>${l}`;b.onclick=()=>go(slides.findIndex(s=>STEP[s.dataset.seq]===k+1));stepsEl.appendChild(b);});
+
+const sleep=(ms,t)=>new Promise((res,rej)=>setTimeout(()=>t===token?res():rej('stop'),ms));
+async function run(i,t){
+  const s=slides[i], fb=s.querySelector('.fb'), cu=s.querySelector('.cursor');
+  const $=q=>q?fb.querySelector(q):null;
+  const move=async el=>{ if(!el) return; const r=el.getBoundingClientRect(), f=fb.getBoundingClientRect();
+    cu.classList.add('vis'); cu.style.left=((r.left+r.width/2-f.left)/S-4)+'px'; cu.style.top=((r.top+r.height/2-f.top)/S-3)+'px'; await sleep(800,t); };
+  await sleep(700,t);
+  for(const [a,b,c,d] of SEQ[s.dataset.seq]){
+    if(a==='wait') await sleep(b,t);
+    else if(a==='click'){ const el=$(b); await move(el); cu.classList.remove('clk'); void cu.offsetWidth; cu.classList.add('clk'); el.classList.add('pressed'); await sleep(180,t); el.classList.remove('pressed'); await sleep(250,t); }
+    else if(a==='show'){ if(c) c.split(',').forEach(q=>$(q)?.classList.add('hide')); if(b){ const el=$(b); el.classList.remove('hide'); } await sleep(500,t); }
+    else if(a==='type'){ const el=$(b); await move(el); el.classList.remove('ph'); el.classList.add('focus','caret'); el.textContent='';
+      for(const ch of c){ el.textContent+=ch; await sleep(d||45,t); } await sleep(250,t); el.classList.remove('focus','caret'); }
+    else if(a==='set'){ $(b).innerHTML=c; }
+    else if(a==='cls'){ $(b).classList.add(c); if(d) $(b).textContent=d; await sleep(250,t); }
+    else if(a==='uncls'){ $(b).classList.remove(c); }
+    else if(a==='tab'){ fb.querySelectorAll('.tab').forEach(x=>x.classList.toggle('act',x.id===`${b}-t-${c}`)); }
+    else if(a==='etape'){ const e=$(b); e.classList.add('f'); e.querySelector('.p').textContent='✓'; e.querySelector('.t2').textContent=c; }
+    else if(a==='scroll'){ $(b).style.transform=`translateY(${c}px)`; }
+    else if(a==='css'){ $(b).style[c]=d; }
+    else if(a==='move'){ await move($(b)); }
+    else if(a==='nocursor'){ cu.classList.remove('vis'); }
+    else if(a==='key'){ $('#k-keyv').textContent=b; $('#k-key').classList.remove('hide'); await sleep(450,t); $('#k-key').classList.add('hide'); }
+    else if(a==='toast'){ fb.querySelector('.app').insertAdjacentHTML('beforeend',`<div class="toast"><i>${ico('check')}</i>${b}</div>`); const x=fb.querySelector('.toast:last-child'); setTimeout(()=>x&&x.remove(),2200); }
+  }
+  if(cu) cu.classList.remove('vis');
+  if(playing && t===token) autoTimer=setTimeout(()=>{ if(t===token) go(i<slides.length-1?i+1:0); },1200);
+}
+const STEP={intro:0,compte:1,projet:2,etude:3,prereg:4,constructeur:5,questionnaire:5,tache:5,vueq:5,vuet:5,langues:5,physio:5,lsl:5,lien:6,cahier:7,export:8,opensci:9,depot:9,fin:10};
+function go(i){
+  if(i<0||i>=slides.length) return;
+  token++; clearTimeout(autoTimer);
+  slides.forEach((s,k)=>{ s.classList.toggle('on',k===i); s.classList.toggle('before',k<i); });
+  // remet la maquette dans son état de départ
+  const fb=slides[i].querySelector('.fb'); if(fb){ fb.innerHTML=ORIG[i]; }
+  cur=i; const n=STEP[slides[i].dataset.seq];
+  document.getElementById('count').innerHTML = n===0?'Présentation' : n===10?'Récapitulatif' : `Étape <b>${n}</b> sur 9`;
+  const st=[...stepsEl.querySelectorAll('.st')], ln=[...stepsEl.querySelectorAll('.ln')];
+  st.forEach((b,k)=>{ b.className='st'+(k+1<n||n===10?' done':'')+(k+1===n?' cur':''); });
+  ln.forEach((l,k)=>l.classList.toggle('done',k+1<n||n===10));
+  document.getElementById('pbar').style.width=(i/(slides.length-1)*100)+'%';
+  document.getElementById('pbar').style.transition='width .5s';
+  document.getElementById('prev').disabled=i===0;
+  document.getElementById('next').disabled=i===slides.length-1;
+  const t=token; run(i,t).catch(()=>{});
+}
+function setPlay(p){ playing=p; const b=document.getElementById('play'); b.classList.toggle('playing',p);
+  b.innerHTML=(p?ico('pause'):ico('play'))+`<span>${p?'Pause':'Lecture auto'}</span>`;
+  if(p){ go(cur>=slides.length-1?0:cur); } else clearTimeout(autoTimer); }
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('play').onclick=()=>setPlay(!playing);
+addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='PageDown') go(cur+1); else if(e.key==='ArrowLeft'||e.key==='PageUp') go(cur-1); else if(e.key===' '){ e.preventDefault(); setPlay(!playing);} else if(e.key==='Home') go(0); });
+const q=new URLSearchParams(location.search);
+const diapo=slides.findIndex(sl=>sl.dataset.seq===q.get('diapo'));
+go(diapo>=0?diapo:+(q.get('etape')||0));
+if(q.has('auto')) setPlay(true);
+</script>
+</body>
+</html>
