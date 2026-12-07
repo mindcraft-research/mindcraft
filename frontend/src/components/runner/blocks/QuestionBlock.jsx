@@ -453,33 +453,57 @@ export default function QuestionBlock({ block, studyId, participantId, onComplet
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [limiteSec, block.id])
 
+  // Enregistrement page par page : les réponses d'une page partent au clic
+  // sur « Suivant », sans attendre la fin du bloc. Avant, rien n'était
+  // enregistré avant la dernière page : une personne qui s'arrêtait page 3
+  // perdait les réponses des pages 1 et 2. Chaque réponse n'est envoyée
+  // qu'une fois (sauf si elle a changé) : pas de doublon à la fin du bloc.
+  const envoyeesRef = useRef({})                    // code → valeur envoyée (JSON)
+  const envoiRef = useRef(Promise.resolve())        // envois enchaînés, dans l'ordre
+  const envoyerReponses = (qs) => {
+    // En mode prévisualisation chercheur : ne pas enregistrer en base
+    // (la garde côté serveur — voir backend/src/routes/run.js — refuse de
+    // toute façon les écritures marquées ?preview=1, mais on évite ici
+    // une requête réseau inutile et on tient la promesse du bandeau UI).
+    if (isPreview) return envoiRef.current
+    // Ne pas envoyer les réponses des questions masquées par condition
+    const visibleCodes = new Set(qs.filter(q => isQuestionVisible(q)).map(q => q.code))
+    const aEnvoyer = Object.entries(responses)
+      .filter(([questionCode, value]) => visibleCodes.has(questionCode) && envoyeesRef.current[questionCode] !== JSON.stringify(value))
+    if (aEnvoyer.length === 0) return envoiRef.current
+    const payload = aEnvoyer.map(([questionCode, value]) => ({
+      questionCode,
+      value,
+      rtMs: answeredAtRef.current[questionCode] != null
+        ? Math.round(answeredAtRef.current[questionCode] - shownAtRef.current)
+        : null,
+    }))
+    for (const [code, value] of aEnvoyer) envoyeesRef.current[code] = JSON.stringify(value)
+    envoiRef.current = envoiRef.current
+      .then(() => fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3002'}/api/run/${studyId}/responses/questions`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ participantId, blockId: block.id, responses: payload }),
+      }))
+      .then((res) => { if (!res.ok) throw new Error(String(res.status)) })
+      .catch(() => {
+        // Échec : ces réponses seront renvoyées à la fin du bloc.
+        for (const [code, value] of aEnvoyer) {
+          if (envoyeesRef.current[code] === JSON.stringify(value)) delete envoyeesRef.current[code]
+        }
+      })
+    return envoiRef.current
+  }
+
   const handleSubmit = async ({ force = false } = {}) => {
     if ((!canSubmit && !force) || submitting) return
     setSubmitting(true)
     if (limiteSec && !isPreview) { try { sessionStorage.removeItem(cleEcheance) } catch { /* stockage indisponible */ } }
     try {
-      // Ne pas envoyer les réponses des questions masquées par condition
-      const visibleCodes = new Set(questions.filter(q => isQuestionVisible(q)).map(q => q.code))
-      const payload = Object.entries(responses)
-        .filter(([questionCode]) => visibleCodes.has(questionCode))
-        .map(([questionCode, value]) => ({
-          questionCode,
-          value,
-          rtMs: answeredAtRef.current[questionCode] != null
-            ? Math.round(answeredAtRef.current[questionCode] - shownAtRef.current)
-            : null,
-        }))
-      // En mode prévisualisation chercheur : ne pas enregistrer en base
-      // (la garde côté serveur — voir backend/src/routes/run.js — refuse de
-      // toute façon les écritures marquées ?preview=1, mais on évite ici
-      // une requête réseau inutile et on tient la promesse du bandeau UI).
-      if (!isPreview) {
-        await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3002'}/api/run/${studyId}/responses/questions`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ participantId, blockId: block.id, responses: payload }),
-        })
-      }
+      // Attendre les envois des pages précédentes, puis envoyer le reste
+      // (dernière page, et pages dont l'envoi aurait échoué).
+      await envoiRef.current
+      await envoyerReponses(questions)
     } catch { /* ne pas bloquer */ }
     setSubmitting(false)
     onComplete(responses)
@@ -669,6 +693,7 @@ export default function QuestionBlock({ block, studyId, participantId, onComplet
             }
             // Bloc paginé : avancer à la page suivante avant de soumettre.
             if (!isLastPage) {
+              envoyerReponses(pageQuestions) // en arrière-plan : la page suivante s'affiche tout de suite
               setShowErrors(false)
               setCurrentPage((p) => p + 1)
               if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'instant' })
