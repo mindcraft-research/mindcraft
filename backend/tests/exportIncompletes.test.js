@@ -47,6 +47,14 @@ describe('Export CSV : passations incomplètes', () => {
       { participantId: `${NOM}a`, studyId: etude.id, blockId: b2.id, questionCode: 'Q2', value: 'non' },
       { participantId: `${NOM}b`, studyId: etude.id, blockId: b1.id, questionCode: 'Q1', value: 'peut-etre' },
     ] })
+    // b a rechargé la page une fois : deux arrivées sur le 1er bloc.
+    await prisma.pageVisit.createMany({ data: [
+      { participantId: `${NOM}a`, studyId: etude.id, blockId: b1.id, visitedAt: new Date(Date.now() - 60000) },
+      { participantId: `${NOM}a`, studyId: etude.id, blockId: b2.id, visitedAt: new Date(Date.now() - 30000) },
+      { participantId: `${NOM}b`, studyId: etude.id, blockId: b1.id, visitedAt: new Date(Date.now() - 50000) },
+      { participantId: `${NOM}b`, studyId: etude.id, blockId: b2.id, visitedAt: new Date(Date.now() - 40000) },
+      { participantId: `${NOM}b`, studyId: etude.id, blockId: b1.id, visitedAt: new Date(Date.now() - 20000) },
+    ] })
     Object.assign(ids, { projet: projet.id, etude: etude.id })
   })
   afterAll(async () => {
@@ -60,6 +68,13 @@ describe('Export CSV : passations incomplètes', () => {
     const t = await csv()
     expect(lignes(t)).toEqual([`${NOM}a,COMPLETED`, `${NOM}b,IN_PROGRESS`, `${NOM}c,IN_PROGRESS`, `${NOM}d,ABANDONED`])
     expect(t).toContain('peut-etre')
+  })
+
+  it('dernière colonne « redemarrages » : 0, 1, ou vide sans page affichée', async () => {
+    const t = await csv()
+    const [entete, ...rangs] = t.split('\n')
+    expect(entete.split(',').at(-1)).toBe('redemarrages')
+    expect(rangs.map((l) => l.split(',').at(-1))).toEqual(['0', '1', '', ''])
   })
 
   it('option cochée : seulement les passations terminées', async () => {

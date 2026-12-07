@@ -107,7 +107,7 @@ export default function ExportPanel({ studyId, studyName, studyStatus }) {
     {
       id: 'csv',
       label: 'Réponses aux questionnaires (CSV)',
-      desc: 'Format large : un participant par ligne, une colonne par code de question. Inclut les conditions expérimentales.',
+      desc: 'Format large : un participant par ligne, une colonne par code de question. Inclut les conditions expérimentales. Dernière colonne, « redemarrages » : nombre de fois où le participant a recommencé l\'étude depuis le début (0 = d\'une traite).',
       icon: '⬛',
       ext: '.csv',
       mime: 'text/csv',
@@ -143,7 +143,7 @@ export default function ExportPanel({ studyId, studyName, studyStatus }) {
     {
       id: 'excel',
       label: 'Classeur Excel (.xlsx)',
-      desc: 'Classeur Excel avec tous les onglets : Sessions, Questions, Stimulus RT, Tâches externes. Format Microsoft (.xlsx).',
+      desc: 'Classeur Excel avec tous les onglets : Sessions, Questions, Stimulus RT, Tâches externes. L\'onglet Sessions indique les redémarrages (colonne « redemarrages »). Format Microsoft (.xlsx).',
       icon: '⬛',
       ext: '.xlsx',
       mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
