@@ -129,6 +129,7 @@ module.exports = async function exportRoutes(fastify) {
       }),
       prisma.participantSession.findMany({
         where: { studyId },
+        orderBy: { participantId: 'asc' },
         include: {
           conditionAssignments: {
             include: { factorLevel: { include: { factor: true } } },
@@ -176,6 +177,17 @@ module.exports = async function exportRoutes(fastify) {
     }
 
     return { questionResponses, trialResponses, externalTaskResponses, sessions, conditionMap }
+  }
+
+  // Participants des exports « une ligne par participant » (CSV questionnaires,
+  // onglet Questions des classeurs) : ceux des sessions retenues, triées par
+  // participantId. Avant, la liste venait des réponses enregistrées : comme
+  // un bloc de questions n'envoie ses réponses qu'à la fin du bloc, une
+  // passation interrompue en plein questionnaire n'en avait souvent aucune et
+  // manquait au fichier, même avec « uniquement les participants ayant
+  // terminé » décoché.
+  function participantsExportes(sessions) {
+    return [...new Set(sessions.map((s) => s.participantId))]
   }
 
   function escapeCSV(v, protegerExcel = false) {
@@ -255,7 +267,7 @@ module.exports = async function exportRoutes(fastify) {
     const study = await loadStudy(id, req.user.id)
     if (!study) return reply.status(404).send({ error: 'Étude introuvable.' })
 
-    const { questionResponses, conditionMap } = await loadResponses(id, { completedOnly: completedOnlyFrom(req), brut: brutDemande(req) })
+    const { questionResponses, sessions, conditionMap } = await loadResponses(id, { completedOnly: completedOnlyFrom(req), brut: brutDemande(req) })
     await noterExportBrut(req, 'CSV')
     const pageVisitsByPid = includePageTimings ? await loadPageVisits(id) : {}
     const factorNames = study.design?.factors.map((f) => f.name) ?? []
@@ -367,8 +379,6 @@ module.exports = async function exportRoutes(fastify) {
       }
     }
 
-    const pids = [...new Set(questionResponses.map((r) => r.participantId))]
-
     // Valeur d'une colonne de reprise pour un·e participant·e (format EVOC).
     // `value` = la réponse à la question de la colonne (tableau pour WORD_LIST
     // et RANKING, objet {w1,w2…} pour MATRIX).
@@ -454,6 +464,9 @@ module.exports = async function exportRoutes(fastify) {
       ...rtCols.map((c) => c.header),
     ]
 
+    // Une ligne par passation retenue (toutes, ou seulement les terminées
+    // avec ?completed=1), même sans aucune réponse enregistrée.
+    const pids = participantsExportes(sessions)
     const rows = pids.map((pid) => {
       const info = conditionMap[pid] || {}
       const startedAt = info.startedAt ? info.startedAt.toISOString() : ''
@@ -942,7 +955,7 @@ module.exports = async function exportRoutes(fastify) {
     styleHeader(wsQ.getRow(1))
     wsQ.views = [{ state: 'frozen', ySplit: 1 }]
 
-    const pids = [...new Set(questionResponses.map((r) => r.participantId))]
+    const pids = participantsExportes(sessions)
     for (const pid of pids) {
       const info = conditionMap[pid] || {}
       const row = {
