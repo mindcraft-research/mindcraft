@@ -13,6 +13,14 @@
 
 export const CHANGELOG = [
   {
+    id: '2026-12-07-export-redemarrages',
+    date: 'Décembre 2026',
+    items: [
+      'Export : le fichier des questionnaires contient maintenant toutes les passations, y compris celles en cours ou abandonnées sans réponse enregistrée. Cochez « Uniquement les participants ayant terminé » pour ne garder que les passations terminées.',
+      'Export : nouvelle dernière colonne « redemarrages ». Elle indique combien de fois un participant a recommencé l’étude depuis le début, par exemple en rechargeant la page (0 = d’une traite). Ses premières réponses sont celles gardées dans le fichier. Signalez ces passations dans votre article, ou faites l’analyse avec et sans elles.',
+    ],
+  },
+  {
     id: '2026-12-02-prereg-mise-en-forme',
     date: 'Décembre 2026',
     items: [
