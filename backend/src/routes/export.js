@@ -17,6 +17,7 @@ const { sourcesFermees, sourceFermeeDe, colonnesFermees, celluleRangFerme, texte
 const { roleDansEtude, ROLES_ECRITURE } = require('../lib/acces')
 const { masquerReponses } = require('../lib/anonymisation')
 const { noterAuto } = require('../lib/notebook')
+const { indexerReponses } = require('../lib/indexReponses')
 
 module.exports = async function exportRoutes(fastify) {
   const { prisma } = fastify
@@ -466,6 +467,7 @@ module.exports = async function exportRoutes(fastify) {
 
     // Une ligne par passation retenue (toutes, ou seulement les terminées
     // avec ?completed=1), même sans aucune réponse enregistrée.
+    const reponseDe = indexerReponses(questionResponses)
     const pids = participantsExportes(sessions)
     const rows = pids.map((pid) => {
       const info = conditionMap[pid] || {}
@@ -493,7 +495,7 @@ module.exports = async function exportRoutes(fastify) {
         for (const ob of orderedBlocks) row.push(positions[ob.slug])
       }
       for (const col of columns) {
-        const r = questionResponses.find((r) => r.participantId === pid && r.questionCode === col.questionCode && (!col.blockId || r.blockId === col.blockId))
+        const r = reponseDe(pid, col)
         if (!r) { row.push(''); continue }
         if (col.itemCode) {
           // Matrix-type: extract individual item value from JSON
@@ -511,7 +513,7 @@ module.exports = async function exportRoutes(fastify) {
       for (const col of pageTimingCols) row.push(visits[col.blockId] ?? '')
       // Temps de réponse par question, si option activée
       for (const col of rtCols) {
-        const r = questionResponses.find((r) => r.participantId === pid && r.questionCode === col.questionCode && (!col.blockId || r.blockId === col.blockId))
+        const r = reponseDe(pid, col)
         row.push(r && r.rtMs != null ? r.rtMs : '')
       }
       return row.map(escapeCSV).join(',')
@@ -955,6 +957,7 @@ module.exports = async function exportRoutes(fastify) {
     styleHeader(wsQ.getRow(1))
     wsQ.views = [{ state: 'frozen', ySplit: 1 }]
 
+    const reponseDe = indexerReponses(questionResponses)
     const pids = participantsExportes(sessions)
     for (const pid of pids) {
       const info = conditionMap[pid] || {}
@@ -963,7 +966,7 @@ module.exports = async function exportRoutes(fastify) {
         ...Object.fromEntries(factorNames.map((f) => [`c_${f}`, info.conds?.[f] ?? ''])),
       }
       for (const col of xlColumns) {
-        const r = questionResponses.find((r) => r.participantId === pid && r.questionCode === col.questionCode && (!col.blockId || r.blockId === col.blockId))
+        const r = reponseDe(pid, col)
         if (!r) { row[col.key] = ''; continue }
         if (col.itemCode) {
           const val = typeof r.value === 'object' ? r.value : (typeof r.value === 'string' ? (() => { try { return JSON.parse(r.value) } catch { return {} } })() : {})
