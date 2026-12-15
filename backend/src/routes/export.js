@@ -7,6 +7,7 @@ const PDFDocument = require('pdfkit')
 const { computeOrderedBlocks, orderInfoForSession } = require('../lib/blockOrder')
 const { marquerAbandons } = require('../lib/abandonment')
 const { appareilDeSession } = require('../lib/device')
+const { redemarragesParParticipant } = require('../lib/redemarrages')
 const { empreinteEtude } = require('../lib/freeze')
 const { noterPremierExport } = require('../lib/deviations')
 const { versionsPourPeriode, texteVersions } = require('../lib/versions')
@@ -17,7 +18,6 @@ const { sourcesFermees, sourceFermeeDe, colonnesFermees, celluleRangFerme, texte
 const { roleDansEtude, ROLES_ECRITURE } = require('../lib/acces')
 const { masquerReponses } = require('../lib/anonymisation')
 const { noterAuto } = require('../lib/notebook')
-const { redemarragesParParticipant } = require('../lib/redemarrages')
 
 module.exports = async function exportRoutes(fastify) {
   const { prisma } = fastify
