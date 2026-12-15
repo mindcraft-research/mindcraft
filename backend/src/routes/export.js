@@ -7,6 +7,7 @@ const PDFDocument = require('pdfkit')
 const { computeOrderedBlocks, orderInfoForSession } = require('../lib/blockOrder')
 const { marquerAbandons } = require('../lib/abandonment')
 const { appareilDeSession } = require('../lib/device')
+const { redemarragesParParticipant } = require('../lib/redemarrages')
 const { empreinteEtude } = require('../lib/freeze')
 const { noterPremierExport } = require('../lib/deviations')
 const { versionsPourPeriode, texteVersions } = require('../lib/versions')
@@ -115,7 +116,7 @@ module.exports = async function exportRoutes(fastify) {
       await marquerAbandons(prisma, studyId, design, { force: true })
     } catch (err) { fastify.log.warn({ err }, 'marquage des abandons impossible') }
 
-    const [questionResponsesRaw, trialResponsesRaw, externalTaskResponsesRaw, sessionsRaw] = await Promise.all([
+    const [questionResponsesRaw, trialResponsesRaw, externalTaskResponsesRaw, sessionsRaw, visites] = await Promise.all([
       prisma.questionResponse.findMany({
         where: { studyId },
         orderBy: [{ participantId: 'asc' }, { createdAt: 'asc' }],
@@ -137,7 +138,13 @@ module.exports = async function exportRoutes(fastify) {
           },
         },
       }),
+      // Arrivées sur les blocs : nombre de redémarrages (lib/redemarrages.js).
+      prisma.pageVisit.findMany({
+        where: { studyId },
+        select: { participantId: true, blockId: true, visitedAt: true },
+      }),
     ])
+    const redemarrages = redemarragesParParticipant(visites)
 
     // Garde anti-pollution prévisualisation : ne retourner que les réponses
     // associées à un *vrai* participant (= ayant une ParticipantSession allouée
@@ -174,6 +181,8 @@ module.exports = async function exportRoutes(fastify) {
         lang: (s.metadata && typeof s.metadata === 'object' && s.metadata.lang) || '',
         appareil: appareilDeSession(s.metadata),
         versionEtude: (s.metadata && typeof s.metadata === 'object' && Number.isInteger(s.metadata.version)) ? s.metadata.version : '',
+        // Vide si aucune arrivée enregistrée (passation sans page affichée).
+        redemarrages: redemarrages[s.participantId] ?? '',
       }
     }
 
@@ -463,6 +472,8 @@ module.exports = async function exportRoutes(fastify) {
       ...columns.map((c) => c.header),
       ...pageTimingCols.map((c) => c.header),
       ...rtCols.map((c) => c.header),
+      // Toujours présente, en dernière colonne : ne décale pas les autres.
+      'redemarrages',
     ]
 
     // Une ligne par passation retenue (toutes, ou seulement les terminées
@@ -516,6 +527,7 @@ module.exports = async function exportRoutes(fastify) {
         const r = reponseDe(pid, col)
         row.push(r && r.rtMs != null ? r.rtMs : '')
       }
+      row.push(info.redemarrages ?? '')
       return row.map(escapeCSV).join(',')
     })
 
@@ -794,6 +806,7 @@ module.exports = async function exportRoutes(fastify) {
             ...orderedBlocks.map((ob) => ({ header: `pos_${ob.slug}`, key: `pos_${ob.slug}`, width: 16 })),
           ]
         : []),
+      { header: 'redemarrages', key: 'redemarrages', width: 14 },
     ]
     wsS.columns = sessionCols
     styleHeader(wsS.getRow(1))
@@ -815,6 +828,7 @@ module.exports = async function exportRoutes(fastify) {
         lang: info.lang ?? '',
         appareil: info.appareil ?? '',
         version_etude: info.versionEtude ?? '',
+        redemarrages: info.redemarrages ?? '',
         ...Object.fromEntries(factorNames.map((f) => [`c_${f}`, info.conds?.[f] ?? ''])),
         ...(orderInfo
           ? {
@@ -1973,11 +1987,13 @@ module.exports = async function exportRoutes(fastify) {
           '<code question> (une colonne par question ; matrices : <code>_<item>, item inversé : _R)',
           'time_block_<n>_<bloc> (option « temps par page » : heure d\'arrivée sur le bloc)',
           'rt_<code question> (option « temps de réponse » : ms)',
+          'redemarrages (dernière colonne : nombre de fois où le participant a recommencé l\'étude depuis le début, par ex. en rechargeant la page ; 0 = d\'une traite)',
         ]) {
           smallText(`  ${col}`, { indent: 14 })
         }
         doc.moveDown(0.3)
         smallText('  COMPLETED : arrivée sur le Message de fin (ou dernier bloc passé) ; ABANDONED : refus du consentement ou délai d\'abandon dépassé.', { indent: 14 })
+        smallText('  redemarrages > 0 : les réponses du fichier sont les premières données ; les questions atteintes seulement après un redémarrage ont été vues après un premier passage partiel. À signaler, ou à exclure dans une analyse de sensibilité.', { indent: 14 })
         doc.moveDown(0.6)
 
         doc.fontSize(11).fillColor(C_NAVY).font('Helvetica-Bold').text('CSV Essais RT')

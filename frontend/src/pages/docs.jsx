@@ -3057,7 +3057,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
           <div className={styles.subsection}>
             <h3 className={styles.subsectionTitle}>Structure du fichier CSV questionnaires</h3>
             <p className={styles.p}>
-              Format <em>wide</em> : <strong>une ligne par participant</strong> ayant répondu à au moins une question, colonnes dans l'ordre ci-dessous. Les colonnes marquées « option » n'apparaissent que si la case correspondante est cochée dans l'onglet Export ; les colonnes marquées « si » n'apparaissent que si l'étude s'y prête.
+              Format <em>wide</em> : <strong>une ligne par participant</strong>, y compris les passations en cours ou abandonnées sans aucune réponse enregistrée (sauf si la case « Uniquement les participants ayant terminé » est cochée), colonnes dans l'ordre ci-dessous. Les colonnes marquées « option » n'apparaissent que si la case correspondante est cochée dans l'onglet Export ; les colonnes marquées « si » n'apparaissent que si l'étude s'y prête.
             </p>
             <table className={styles.table}>
               <thead>
@@ -3078,6 +3078,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
                 <tr><td><code>&lt;code question&gt;</code></td><td>Une colonne par question, dans l'ordre de l'étude ; matrices éclatées par item (<code>BFI_item1</code>…). Si un même code existe dans plusieurs blocs, il est préfixé par le nom du bloc</td><td>Q1 = 3</td></tr>
                 <tr><td><code>time_block_&lt;n&gt;_&lt;bloc&gt;</code></td><td><em>Option « Inclure le temps par page »</em> — heure d'arrivée sur chaque bloc</td><td>2026-04-05T14:22:41Z</td></tr>
                 <tr><td><code>rt_&lt;code question&gt;</code></td><td><em>Option « Inclure le temps de réponse par question »</em> — délai en ms entre l'affichage de la page et la dernière modification de la réponse</td><td>4210</td></tr>
+                <tr><td><code>redemarrages</code></td><td>Toujours présente, en dernière colonne — nombre de fois où le participant a recommencé l'étude depuis le début (page rechargée, lien rouvert dans le même navigateur). 0 = passation d'une traite ; vide si aucune page n'a été affichée. Voir l'encadré « Redémarrages » ci-dessous</td><td>0</td></tr>
               </tbody>
             </table>
             <p className={styles.p}>
@@ -3090,7 +3091,10 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
               <li><code>ABANDONED</code> — refus du consentement, ou délai d'abandon dépassé (onglet Design, §13.3). Les réponses déjà données restent dans l'export.</li>
             </ul>
             <p className={styles.p}>
-              L'onglet <em>Sessions</em> des exports Excel / ODS reprend les mêmes colonnes de participant (jusqu'à <code>pos_&lt;bloc&gt;</code>), avec une ligne par session — y compris les participants n'ayant répondu à aucune question. Les réponses figurent dans l'onglet <em>Questions</em>.
+              L'onglet <em>Sessions</em> des exports Excel / ODS reprend les mêmes colonnes de participant (jusqu'à <code>pos_&lt;bloc&gt;</code>, puis <code>redemarrages</code>), avec une ligne par session — y compris les participants n'ayant répondu à aucune question. Les réponses figurent dans l'onglet <em>Questions</em>.
+            </p>
+            <p className={styles.p}>
+              <strong>Redémarrages :</strong> un participant qui recharge la page (ou rouvre le lien dans le même navigateur) garde son identifiant et sa condition, mais recommence l'étude depuis le début. Ses premières réponses sont conservées : ce sont elles qui figurent dans le fichier. Les questions qu'il n'a atteintes qu'après le redémarrage ont été vues après un premier passage partiel, et une tâche refaite figure deux fois dans le fichier des essais. La colonne <code>redemarrages</code> permet de repérer ces passations : signalez-les dans votre article, ou faites l'analyse avec et sans elles.
             </p>
             <div className={styles.tipBox}>
               <strong>Temps passé par page (optionnel) :</strong> dans l'onglet Export, la case <em>« Inclure le temps par page »</em> ajoute une colonne <code>time_block_&lt;n&gt;_&lt;nom du bloc&gt;</code> par bloc, contenant l'<strong>heure d'arrivée</strong> du participant sur ce bloc. Le temps passé sur un bloc est la différence entre l'arrivée sur ce bloc et l'arrivée sur le bloc suivant (ou <code>completedAt</code> pour le dernier). Utile pour repérer les abandons silencieux, les participants qui « speed-runnent », ou calculer un temps médian par section.
