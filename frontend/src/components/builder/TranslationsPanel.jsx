@@ -10,7 +10,9 @@ const { collectStrings, displayText, LANGUAGE_NAMES, DEFAULT_LANG } = catalog
 
 // Onglet « Mise en forme et langues », partie basse : traductions d'une étude, à la manière de Qualtrics.
 //
-// - La langue d'origine est celle dans laquelle l'étude est rédigée (français).
+// - La langue d'origine est celle dans laquelle l'étude est rédigée : français
+//   par défaut, ou anglais (choix ci-dessous). Elle fixe la langue des textes
+//   de la plateforme (boutons, messages, message de fin) avec le lien simple.
 // - Chaque langue ajoutée a sa colonne ; la table liste TOUS les textes vus
 //   par le·la participant·e (énoncés, choix, lignes, consignes, boutons…),
 //   groupés par bloc, avec un compteur de complétude.
@@ -22,13 +24,18 @@ const { collectStrings, displayText, LANGUAGE_NAMES, DEFAULT_LANG } = catalog
 // Stockage : study.metadata.i18n (voir lib/i18nCatalog.js). Sans langue
 // ajoutée, rien ne change pour l'étude.
 
-const ADDABLE = ['en', 'de', 'es', 'it', 'nl', 'pt']
+const ADDABLE = ['fr', 'en', 'de', 'es', 'it', 'nl', 'pt']
+// Langues d'origine possibles : celles dont la plateforme a les textes
+// (boutons, messages, message de fin — lib/runnerStrings.js).
+const ORIGINES = ['fr', 'en']
+const NOMS_ORIGINE = { fr: 'français', en: 'anglais' }
+const nomOrigine = (c) => NOMS_ORIGINE[c] || LANGUAGE_NAMES[c] || c
 
 const emptyI18n = () => ({ defaultLang: DEFAULT_LANG, languages: [], translations: {} })
 
 export default function TranslationsPanel({ study, studyId, onSaved }) {
   const saved = study?.metadata?.i18n || emptyI18n()
-  const defaultLang = saved.defaultLang || DEFAULT_LANG
+  const [defaultLang, setDefaultLang] = useState(saved.defaultLang || DEFAULT_LANG)
 
   const [languages, setLanguages] = useState(saved.languages || [])
   const [translations, setTranslations] = useState(saved.translations || {})
@@ -43,6 +50,7 @@ export default function TranslationsPanel({ study, studyId, onSaved }) {
   // Nouvelle étude chargée (autre id) : repartir des données enregistrées.
   useEffect(() => {
     const s = study?.metadata?.i18n || emptyI18n()
+    setDefaultLang(s.defaultLang || DEFAULT_LANG)
     setLanguages(s.languages || [])
     setTranslations(s.translations || {})
     setActiveLang((s.languages || [])[0] || '')
@@ -80,7 +88,7 @@ export default function TranslationsPanel({ study, studyId, onSaved }) {
 
   // Enregistre l'état donné (langues + traductions non vides). Retourne true
   // si l'enregistrement a réussi.
-  const persist = async (langs, trans, successMsg) => {
+  const persist = async (langs, trans, successMsg, origine = defaultLang) => {
     setSaving(true)
     try {
       const clean = {}
@@ -89,7 +97,7 @@ export default function TranslationsPanel({ study, studyId, onSaved }) {
         for (const [k, v] of Object.entries(trans[l] || {})) if (typeof v === 'string' && v.trim()) clean[l][k] = v
       }
       await api.patch(`/api/studies/${studyId}`, {
-        metadata: { ...(study?.metadata || {}), i18n: { defaultLang, languages: langs, translations: clean } },
+        metadata: { ...(study?.metadata || {}), i18n: { defaultLang: origine, languages: langs, translations: clean } },
       })
       setDirty(false)
       toast.success(successMsg)
@@ -107,6 +115,35 @@ export default function TranslationsPanel({ study, studyId, onSaved }) {
     languages, translations,
     languages.length ? 'Traductions enregistrées — lien par langue disponible dans « Lien participation »' : 'Traductions enregistrées',
   )
+  // Changer la langue d'origine (langue dans laquelle l'étude est rédigée).
+  // Si cette langue était une langue de traduction, elle est retirée : ses
+  // textes sont maintenant ceux de l'étude elle-même. Enregistré aussitôt.
+  const changerOrigine = async (code) => {
+    if (!code || code === defaultLang) return
+    if (dirty) { toast.error('Enregistrez d\'abord vos traductions.'); return }
+    const nom = nomOrigine(code)
+    const etaitTraduction = languages.includes(code)
+    const ok = await confirmDelete({
+      title: 'Changer la langue de l\'étude ?',
+      ton: 'attention',
+      message: <>Votre étude est rédigée en <strong>{nom}</strong> : les boutons, les messages et le message de fin de la plateforme seront en {nom}, avec le lien de participation simple.</>,
+      detail: etaitTraduction
+        ? `La langue « ${LANGUAGE_NAMES[code] || code} » est retirée des traductions, avec ses traductions : vos textes d'origine les remplacent. Les autres langues ne changent pas.`
+        : 'Vos textes et vos traductions ne changent pas. Les réponses déjà enregistrées non plus.',
+      confirmLabel: `Passer en ${nom}`,
+    })
+    if (!ok) return
+    const nextLangs = languages.filter((x) => x !== code)
+    const nextTrans = { ...translations }
+    delete nextTrans[code]
+    if (await persist(nextLangs, nextTrans, `Étude rédigée en ${nom}`, code)) {
+      setDefaultLang(code)
+      setLanguages(nextLangs)
+      setTranslations(nextTrans)
+      if (activeLang === code) setActiveLang(nextLangs[0] || '')
+    }
+  }
+
   // Langues déjà enregistrées (celles dont le lien existe dans « Lien participation »).
   const savedLanguages = Array.isArray(study?.metadata?.i18n?.languages) ? study.metadata.i18n.languages : []
 
@@ -209,9 +246,17 @@ export default function TranslationsPanel({ study, studyId, onSaved }) {
             <Tooltip text="Une même étude peut être proposée en plusieurs langues. La langue d'origine est celle dans laquelle vous rédigez l'étude. Pour chaque langue ajoutée, traduisez ici tous les textes que verra le participant. La langue est fixée par le lien de participation (?lang=en) : le participant ne la choisit pas. La mise en collecte est refusée tant qu'une langue n'est pas complète. Les codes de questions sont identiques dans toutes les langues : les données se retrouvent dans un seul export, avec une colonne « lang »." />
           </h2>
           <p style={{ fontSize: 13.5, color: 'var(--gray-600)', margin: 0, lineHeight: 1.5, maxWidth: 640 }}>
-            Langue d'origine : <strong>{LANGUAGE_NAMES[defaultLang] || defaultLang}</strong>. Ajoutez une langue,
-            traduisez chaque texte (ou exportez le fichier pour le faire traduire), puis enregistrez.
+            Ajoutez une langue, traduisez chaque texte (ou exportez le fichier pour le faire traduire), puis enregistrez.
           </p>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13.5, color: 'var(--gray-700)', marginTop: 10 }}>
+            Langue de l'étude
+            <Tooltip text="La langue dans laquelle vous avez rédigé l'étude. Elle fixe la langue des boutons, des messages et du message de fin avec le lien de participation simple. Une étude écrite directement en anglais : choisissez Anglais, il n'y a rien à traduire." />
+            <select className="form-input" style={{ width: 'auto', fontSize: 13 }} value={defaultLang} onChange={(e) => changerOrigine(e.target.value)} disabled={saving}>
+              {(ORIGINES.includes(defaultLang) ? ORIGINES : [defaultLang, ...ORIGINES]).map((c) => (
+                <option key={c} value={c}>{nomOrigine(c).charAt(0).toUpperCase() + nomOrigine(c).slice(1)}</option>
+              ))}
+            </select>
+          </label>
           {/* Où trouver le lien de la langue : il n'apparaît dans « Lien
               participation » qu'une fois la langue enregistrée. */}
           {activeLang && (
