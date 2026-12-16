@@ -7,7 +7,7 @@ const PDFDocument = require('pdfkit')
 const { computeOrderedBlocks, orderInfoForSession } = require('../lib/blockOrder')
 const { marquerAbandons } = require('../lib/abandonment')
 const { appareilDeSession } = require('../lib/device')
-const { redemarragesParParticipant } = require('../lib/redemarrages')
+const { redemarragesParParticipant, blocsDesRedemarrages } = require('../lib/redemarrages')
 const { empreinteEtude } = require('../lib/freeze')
 const { noterPremierExport } = require('../lib/deviations')
 const { versionsPourPeriode, texteVersions } = require('../lib/versions')
@@ -108,6 +108,15 @@ module.exports = async function exportRoutes(fastify) {
   // de cette mesure).
   const includeVersionFrom = (req) => req.query.studyVersion === '1' || req.query.studyVersion === 'true'
 
+  // Colonne `redemarrage_blocs` : nom du bloc où a eu lieu chaque redémarrage
+  // (le dernier bloc affiché avant de revenir au début), séparés par « | ».
+  // Vide pour une passation d'une traite.
+  function nomsBlocsRedemarrage(study, blockIds) {
+    if (!Array.isArray(blockIds) || blockIds.length === 0) return ''
+    const parId = new Map((study.blocks || []).map((b) => [b.id, String(b.settings?.name || b.label || `bloc_${(b.order ?? 0) + 1}`)]))
+    return blockIds.map((id) => parId.get(id) || id).join(' | ')
+  }
+
   async function loadResponses(studyId, { completedOnly = false, brut = false } = {}) {
     // Statuts à jour avant l'export : passations abandonnées selon le délai
     // fixé dans l'onglet Design (sans délai, rien ne change).
@@ -145,6 +154,7 @@ module.exports = async function exportRoutes(fastify) {
       }),
     ])
     const redemarrages = redemarragesParParticipant(visites)
+    const blocsRedemarrage = blocsDesRedemarrages(visites)
 
     // Garde anti-pollution prévisualisation : ne retourner que les réponses
     // associées à un *vrai* participant (= ayant une ParticipantSession allouée
@@ -183,6 +193,8 @@ module.exports = async function exportRoutes(fastify) {
         versionEtude: (s.metadata && typeof s.metadata === 'object' && Number.isInteger(s.metadata.version)) ? s.metadata.version : '',
         // Vide si aucune arrivée enregistrée (passation sans page affichée).
         redemarrages: redemarrages[s.participantId] ?? '',
+        // Bloc(s) où ont eu lieu les redémarrages (identifiants ; noms à l'export).
+        blocsRedemarrage: blocsRedemarrage[s.participantId] || [],
       }
     }
 
@@ -472,8 +484,9 @@ module.exports = async function exportRoutes(fastify) {
       ...columns.map((c) => c.header),
       ...pageTimingCols.map((c) => c.header),
       ...rtCols.map((c) => c.header),
-      // Toujours présente, en dernière colonne : ne décale pas les autres.
+      // Toujours présentes, en dernières colonnes : ne décalent pas les autres.
       'redemarrages',
+      'redemarrage_blocs',
     ]
 
     // Une ligne par passation retenue (toutes, ou seulement les terminées
@@ -528,6 +541,7 @@ module.exports = async function exportRoutes(fastify) {
         row.push(r && r.rtMs != null ? r.rtMs : '')
       }
       row.push(info.redemarrages ?? '')
+      row.push(nomsBlocsRedemarrage(study, info.blocsRedemarrage))
       return row.map(escapeCSV).join(',')
     })
 
@@ -807,6 +821,7 @@ module.exports = async function exportRoutes(fastify) {
           ]
         : []),
       { header: 'redemarrages', key: 'redemarrages', width: 14 },
+      { header: 'redemarrage_blocs', key: 'redemarrage_blocs', width: 30 },
     ]
     wsS.columns = sessionCols
     styleHeader(wsS.getRow(1))
@@ -829,6 +844,7 @@ module.exports = async function exportRoutes(fastify) {
         appareil: info.appareil ?? '',
         version_etude: info.versionEtude ?? '',
         redemarrages: info.redemarrages ?? '',
+        redemarrage_blocs: nomsBlocsRedemarrage(study, info.blocsRedemarrage),
         ...Object.fromEntries(factorNames.map((f) => [`c_${f}`, info.conds?.[f] ?? ''])),
         ...(orderInfo
           ? {
@@ -1988,6 +2004,7 @@ module.exports = async function exportRoutes(fastify) {
           'time_block_<n>_<bloc> (option « temps par page » : heure d\'arrivée sur le bloc)',
           'rt_<code question> (option « temps de réponse » : ms)',
           'redemarrages (dernière colonne : nombre de fois où le participant a recommencé l\'étude depuis le début, par ex. en rechargeant la page ; 0 = d\'une traite)',
+          'redemarrage_blocs (bloc où a eu lieu chaque redémarrage : le dernier bloc affiché avant le retour au début ; plusieurs blocs séparés par « | »)',
         ]) {
           smallText(`  ${col}`, { indent: 14 })
         }

@@ -28,4 +28,28 @@ function redemarragesParParticipant(visites) {
   return resultat
 }
 
-module.exports = { redemarragesParParticipant }
+// Bloc où chaque redémarrage a eu lieu : le dernier bloc affiché avant le
+// retour sur le premier bloc (le premier bloc lui-même si la personne a
+// rechargé la page dès le début). Colonne `redemarrage_blocs` des exports.
+// Sortie : { participantId: [blockId, …] } (un élément par redémarrage, dans
+// l'ordre ; tableau vide pour une passation d'une traite).
+function blocsDesRedemarrages(visites) {
+  const parPid = new Map()
+  for (const v of visites) {
+    if (!parPid.has(v.participantId)) parPid.set(v.participantId, [])
+    parPid.get(v.participantId).push(v)
+  }
+  const resultat = {}
+  for (const [pid, liste] of parPid) {
+    liste.sort((a, b) => new Date(a.visitedAt) - new Date(b.visitedAt))
+    const premierBloc = liste[0].blockId
+    const blocs = []
+    for (let i = 1; i < liste.length; i++) {
+      if (liste[i].blockId === premierBloc) blocs.push(liste[i - 1].blockId)
+    }
+    resultat[pid] = blocs
+  }
+  return resultat
+}
+
+module.exports = { redemarragesParParticipant, blocsDesRedemarrages }

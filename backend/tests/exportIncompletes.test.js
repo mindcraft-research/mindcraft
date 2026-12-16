@@ -70,11 +70,16 @@ describe('Export CSV : passations incomplètes', () => {
     expect(t).toContain('peut-etre')
   })
 
-  it('dernière colonne « redemarrages » : 0, 1, ou vide sans page affichée', async () => {
+  it('avant-dernière colonne « redemarrages » : 0, 1, ou vide sans page affichée', async () => {
     const t = await csv()
     const [entete, ...rangs] = t.split('\n')
-    expect(entete.split(',').at(-1)).toBe('redemarrages')
-    expect(rangs.map((l) => l.split(',').at(-1))).toEqual(['0', '1', '', ''])
+    expect(entete.split(',').slice(-2)).toEqual(['redemarrages', 'redemarrage_blocs'])
+    expect(rangs.map((l) => l.split(',').at(-2))).toEqual(['0', '1', '', ''])
+    // Bloc du redémarrage : seulement pour la passation redémarrée.
+    const blocs = rangs.map((l) => l.split(',').at(-1))
+    expect(blocs[0]).toBe('')
+    expect(blocs[1]).not.toBe('')
+    expect(blocs.slice(2)).toEqual(['', ''])
   })
 
   it('option cochée : seulement les passations terminées', async () => {

@@ -29,3 +29,20 @@ describe('redemarragesParParticipant', () => {
     expect(redemarragesParParticipant([])).toEqual({})
   })
 })
+
+describe('blocsDesRedemarrages', () => {
+  const { blocsDesRedemarrages } = require('../src/lib/redemarrages')
+
+  it('passation d’une traite : aucun bloc', () => {
+    expect(blocsDesRedemarrages([v('A', 'b1', 0), v('A', 'b2', 3)])).toEqual({ A: [] })
+  })
+
+  it('dernier bloc affiché avant chaque retour au début', () => {
+    const visites = [v('B', 'b1', 0), v('B', 'b2', 2), v('B', 'b3', 3), v('B', 'b1', 4), v('B', 'b1', 5), v('B', 'b2', 7)]
+    expect(blocsDesRedemarrages(visites)).toEqual({ B: ['b3', 'b1'] })
+  })
+
+  it('ordre reçu quelconque', () => {
+    expect(blocsDesRedemarrages([v('C', 'b1', 5), v('C', 'b2', 0), v('C', 'b2', 8)])).toEqual({ C: ['b1'] })
+  })
+})

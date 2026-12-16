@@ -3078,7 +3078,8 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
                 <tr><td><code>&lt;code question&gt;</code></td><td>Une colonne par question, dans l'ordre de l'étude ; matrices éclatées par item (<code>BFI_item1</code>…). Si un même code existe dans plusieurs blocs, il est préfixé par le nom du bloc</td><td>Q1 = 3</td></tr>
                 <tr><td><code>time_block_&lt;n&gt;_&lt;bloc&gt;</code></td><td><em>Option « Inclure le temps par page »</em> — heure d'arrivée sur chaque bloc</td><td>2026-04-05T14:22:41Z</td></tr>
                 <tr><td><code>rt_&lt;code question&gt;</code></td><td><em>Option « Inclure le temps de réponse par question »</em> — délai en ms entre l'affichage de la page et la dernière modification de la réponse</td><td>4210</td></tr>
-                <tr><td><code>redemarrages</code></td><td>Toujours présente, en dernière colonne — nombre de fois où le participant a recommencé l'étude depuis le début (page rechargée, lien rouvert dans le même navigateur). 0 = passation d'une traite ; vide si aucune page n'a été affichée. Voir l'encadré « Redémarrages » ci-dessous</td><td>0</td></tr>
+                <tr><td><code>redemarrages</code></td><td>Toujours présente, en avant-dernière colonne — nombre de fois où le participant a recommencé l'étude depuis le début (page rechargée, lien rouvert dans le même navigateur). 0 = passation d'une traite ; vide si aucune page n'a été affichée. Voir l'encadré « Redémarrages » ci-dessous</td><td>0</td></tr>
+                <tr><td><code>redemarrage_blocs</code></td><td>Toujours présente, après <code>redemarrages</code> — bloc où a eu lieu chaque redémarrage : le dernier bloc affiché avant le retour au début (plusieurs blocs séparés par « | »). Vide pour une passation d'une traite. Utile pour garder les redémarrages faits dès le début et repérer ceux faits en cours d'étude</td><td>Consentement</td></tr>
               </tbody>
             </table>
             <p className={styles.p}>
@@ -3091,7 +3092,7 @@ RESPONSE trial=5 key=Q rt_ms=3200 correct=true`}
               <li><code>ABANDONED</code> — refus du consentement, ou délai d'abandon dépassé (onglet Design, §13.3). Les réponses déjà données restent dans l'export.</li>
             </ul>
             <p className={styles.p}>
-              L'onglet <em>Sessions</em> des exports Excel / ODS reprend les mêmes colonnes de participant (jusqu'à <code>pos_&lt;bloc&gt;</code>, puis <code>redemarrages</code>), avec une ligne par session — y compris les participants n'ayant répondu à aucune question. Les réponses figurent dans l'onglet <em>Questions</em>.
+              L'onglet <em>Sessions</em> des exports Excel / ODS reprend les mêmes colonnes de participant (jusqu'à <code>pos_&lt;bloc&gt;</code>, puis <code>redemarrages</code> et <code>redemarrage_blocs</code>), avec une ligne par session — y compris les participants n'ayant répondu à aucune question. Les réponses figurent dans l'onglet <em>Questions</em>.
             </p>
             <p className={styles.p}>
               <strong>Redémarrages :</strong> un participant qui recharge la page (ou rouvre le lien dans le même navigateur) garde son identifiant et sa condition, mais recommence l'étude depuis le début. Ses premières réponses sont conservées : ce sont elles qui figurent dans le fichier. Les questions qu'il n'a atteintes qu'après le redémarrage ont été vues après un premier passage partiel, et une tâche refaite figure deux fois dans le fichier des essais. La colonne <code>redemarrages</code> permet de repérer ces passations : signalez-les dans votre article, ou faites l'analyse avec et sans elles.
