@@ -107,7 +107,7 @@ export default function ExportPanel({ studyId, studyName, studyStatus }) {
     {
       id: 'csv',
       label: 'Réponses aux questionnaires (CSV)',
-      desc: 'Format large : un participant par ligne, une colonne par code de question. Inclut les conditions expérimentales. Dernière colonne, « redemarrages » : nombre de fois où le participant a recommencé l\'étude depuis le début (0 = d\'une traite).',
+      desc: 'Format large : un participant par ligne, une colonne par code de question. Inclut les conditions expérimentales. Colonne « redemarrages » : nombre de fois où le participant a recommencé l\'étude depuis le début (0 = d\'une traite), puis « redemarrage_blocs » : le bloc où chaque redémarrage a eu lieu.',
       icon: '⬛',
       ext: '.csv',
       mime: 'text/csv',
