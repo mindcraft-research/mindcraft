@@ -215,6 +215,20 @@ export default function ParticipantPortal() {
   // messages système (le serveur confirme ensuite la langue réellement servie).
   const T0 = state === 'loading' || state === 'allocating' ? stringsFor(requestedLang || lang) : T
 
+  // Langue de la page pour le navigateur (attribut lang de <html>) : celle de
+  // la passation, et non toujours le français. Sinon le navigateur d'un·e
+  // participant·e anglophone propose de traduire une étude déjà en anglais,
+  // et sa traduction automatique, qui modifie la page, peut la faire planter.
+  // La traduction automatique est en plus bloquée sur ces pages (_document.jsx).
+  // (même règle que pour les messages : langue demandée tant que le serveur
+  // n'a pas confirmé, ou si l'étude n'a pas pu être chargée)
+  const langPage = state === 'running' || state === 'done' ? lang : (requestedLang || lang)
+  useEffect(() => {
+    const html = document.documentElement
+    html.lang = /^[a-z]{2}$/.test(langPage) ? langPage : 'fr'
+    return () => { html.lang = 'fr' }
+  }, [langPage])
+
   if (state === 'loading' || state === 'allocating') {
     return (
       <>
