@@ -49,6 +49,9 @@ export default function StudyRunner({ study, session, participantId, onComplete,
   const [currentIndex, setCurrentIndex] = useState(0)
   const [allResponses, setAllResponses] = useState({}) // blockId → responses
   const [blockPreviewDone, setBlockPreviewDone] = useState(false)
+  // Message affiché après un refus du consentement, à la place du Message de
+  // fin (réglage « Message en cas de refus » de la question de consentement).
+  const [messageRefus, setMessageRefus] = useState(null)
 
   const lslRef = useRef(null)
   const physioConfig = study?.metadata?.physio
@@ -186,9 +189,14 @@ export default function StudyRunner({ study, session, participantId, onComplete,
   // Refus du consentement : la page marque la session « abandonnée » ; arriver
   // ensuite sur le Message de fin ne la compte donc pas comme terminée.
   const refusedRef = useRef(false)
-  const skipToDebriefing = useCallback(() => {
+  const skipToDebriefing = useCallback((message) => {
     refusedRef.current = true
     onRefuse?.()
+    if (typeof message === 'string' && message.trim()) {
+      closeStructure()
+      setMessageRefus(message.trim())
+      return
+    }
     const debriefIdx = filteredBlocks.findIndex((b) => b.type === 'DEBRIEFING')
     if (debriefIdx !== -1) setCurrentIndex(debriefIdx)
     else { closeStructure(); onComplete?.() }
@@ -354,6 +362,11 @@ export default function StudyRunner({ study, session, participantId, onComplete,
       </header>
 
       <div className={styles.container}>
+        {messageRefus ? (
+          <div className={styles.card}>
+            <div className={styles.debriefContent} style={{ whiteSpace: 'pre-wrap' }}>{messageRefus}</div>
+          </div>
+        ) : (<>
         {(currentBlock.type === 'WELCOME' || currentBlock.type === 'INSTRUCTION') && (
           <InstructionBlock key={currentBlock.id} block={currentBlock} onComplete={nextBlock} />
         )}
@@ -402,6 +415,7 @@ export default function StudyRunner({ study, session, participantId, onComplete,
         )}
 
         {/* Les blocs LOGIC sont traités en navigation, jamais rendus */}
+        </>)}
       </div>
     </div>
   )
