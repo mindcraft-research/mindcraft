@@ -475,6 +475,14 @@
 
 .matrixTable th:first-child { text-align: left; }
 
+/* Option « Numéros au-dessus des libellés » */
+.matrixNum {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray-600);
+}
+
 .matrixTable td {
   padding: 10px 6px;
   text-align: center;

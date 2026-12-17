@@ -7,6 +7,9 @@ export default function MatrixQuestion({ question, value = {}, onChange, effacab
   const colLabels = question.settings?.columnLabels || []
   const startFrom = question.settings?.startFrom ?? 1
   const pinHeader = !!question.settings?.pinHeader
+  // Option « Numéros au-dessus des libellés » : numéro de chaque colonne sur
+  // une même ligne, libellé en petit dessous (comme l'échelle de Likert simple).
+  const numerosEtLibelles = !!question.settings?.numbersAboveLabels
 
   // Signature des items VISIBLES (par code). Sert de dépendance au useMemo :
   // ainsi l'affichage conditionnel par item (issue #143.10) est bien pris en
@@ -92,7 +95,14 @@ export default function MatrixQuestion({ question, value = {}, onChange, effacab
           <tr>
             <th style={{ width: '25%' }}></th>
             {Array.from({ length: cols }, (_, i) => (
-              <th key={i + startFrom}>{colLabels[i] || i + startFrom}</th>
+              <th key={i + startFrom} style={numerosEtLibelles ? { verticalAlign: 'top' } : undefined}>
+                {numerosEtLibelles ? (
+                  <>
+                    <span className={styles.matrixNum}>{i + startFrom}</span>
+                    {colLabels[i] && <span className={styles.likertLabelText} style={{ display: 'block', marginTop: 2 }}>{colLabels[i]}</span>}
+                  </>
+                ) : (colLabels[i] || i + startFrom)}
+              </th>
             ))}
             {effacable && <th style={{ width: 36 }}></th>}
           </tr>

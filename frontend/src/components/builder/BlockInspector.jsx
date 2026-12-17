@@ -1417,7 +1417,14 @@ function QuestionForm({ blockId, question, onSave, onCancel, blockQuestions = []
                 <input className="form-input" value={form.settings?.refuseLabel||'Je refuse'} onChange={(e) => setSetting('refuseLabel',e.target.value)} />
               </div>
             </div>
-            <div className={styles.infoBox}>Si le participant clique sur "Je refuse" il est automatiquement redirigé vers le bloc Message de fin.</div>
+            <div className="form-group">
+              <label className="form-label">
+                Message en cas de refus <span style={{ fontWeight: 400, color: 'var(--gray-500)' }}>(facultatif)</span>
+                <Tooltip text="Texte affiché à la personne qui refuse de participer, à la place du Message de fin. Utile quand le Message de fin contient le debriefing, qui n'a pas de sens pour quelqu'un qui n'a pas participé. Laissé vide : la personne est envoyée au Message de fin, comme avant." />
+              </label>
+              <textarea className="form-input" rows={3} value={form.settings?.refusalMessage || ''} placeholder="Ex. : Merci de votre réponse. Vous pouvez fermer cette page." onChange={(e) => setSetting('refusalMessage', e.target.value || null)} />
+            </div>
+            <div className={styles.infoBox}>Si le participant clique sur "Je refuse", il voit le message ci-dessus s'il est rempli, sinon il est redirigé vers le bloc Message de fin.</div>
           </>
         )}
 
@@ -1527,6 +1534,13 @@ function QuestionForm({ blockId, question, onSave, onCancel, blockQuestions = []
                       </div>
                     ))}
                   </div>
+                </div>
+                <div className={styles.toggleRow}>
+                  <label className={styles.toggleLabel}>
+                    Numéros au-dessus des libellés
+                    <Tooltip text="Affiche les numéros de toutes les colonnes sur une même ligne, avec les libellés en petit en dessous, comme pour une échelle de Likert simple. Utile quand seules les extrémités ont un libellé (1 = Pas du tout d'accord … 5 = Tout à fait d'accord) : sinon, une colonne affiche son libellé ou son numéro, et ils ne sont pas alignés." />
+                  </label>
+                  <Toggle value={!!form.settings?.numbersAboveLabels} onChange={(v) => setSetting('numbersAboveLabels', v || null)} />
                 </div>
               </>
             )}

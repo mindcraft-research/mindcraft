@@ -415,9 +415,11 @@ export default function QuestionBlock({ block, studyId, participantId, onComplet
   const [showErrors, setShowErrors] = useState(false)
   const questionRefs = useRef({})
 
-  const handleRefuse = () => {
+  // Refus du consentement : message propre au refus s'il est rempli
+  // (réglage de la question), sinon le Message de fin de l'étude.
+  const handleRefuse = (q) => {
     setRefuseTriggered(true)
-    onSkipToDebriefing?.()
+    onSkipToDebriefing?.(q?.settings?.refusalMessage)
   }
 
   // ── Temps limite du bloc (settings.timeLimitSec, toutes pages comprises) ──
@@ -629,7 +631,7 @@ export default function QuestionBlock({ block, studyId, participantId, onComplet
                 question={q}
                 value={responses[q.code]}
                 onChange={(val) => setResponse(q.code, val)}
-                onRefuse={q.type === 'CONSENT' ? handleRefuse : undefined}
+                onRefuse={q.type === 'CONSENT' ? () => handleRefuse(q) : undefined}
                 {...(peutEffacer(q) && TYPES_EFFACABLES_PAR_LIGNE.has(q.type) ? { effacable: true } : {})}
                 // Code aléatoire : tiré par le serveur, garanti unique dans l'étude.
                 {...(q.type === 'RANDOM_CODE' ? { studyId, participantId, isPreview } : {})}

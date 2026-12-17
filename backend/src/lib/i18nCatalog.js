@@ -22,6 +22,7 @@ const LANGUAGE_NAMES = {
 const QUESTION_SETTING_KEYS = {
   acceptLabel: 'Bouton « accepter »',
   refuseLabel: 'Bouton « refuser »',
+  refusalMessage: 'Message en cas de refus',
   commentLabel: 'Libellé du commentaire',
   caption: 'Légende',
   alt: 'Texte alternatif',
